@@ -15,11 +15,49 @@ import { TestimonialsSection } from "@/features/home/components/testimonials-sec
 import { BlogSection } from "@/features/home/components/blog-section";
 import { FaqSection } from "@/features/home/components/faq-section";
 import { fetchSiteStats } from "@/features/home/site-stats";
+import { JsonLd } from "@/components/shared/json-ld";
+import { siteConfig } from "@/lib/constants";
+import { env } from "@/lib/env";
 
 export default async function Home() {
   const stats = await fetchSiteStats();
+  const siteUrl = env.NEXT_PUBLIC_SITE_URL.replace(/\/+$/, "");
+  // Official NAP — must match Google Business Profile and other listings exactly.
+  const localBusiness = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": `${siteUrl}/#business`,
+    name: "PujariDekho",
+    description: "Book verified pandit ji for home, office and festival pujas in Noida, Greater Noida, Ghaziabad, Delhi and Gurugram.",
+    url: siteUrl,
+    logo: `${siteUrl}/brand/logo.png`,
+    image: `${siteUrl}/brand/logo.png`,
+    telephone: "+91-9211241314",
+    email: siteConfig.contact.email,
+    priceRange: "₹₹",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "7th Floor, Gaur City Center",
+      addressLocality: "Greater Noida",
+      addressRegion: "Uttar Pradesh",
+      postalCode: "201318",
+      addressCountry: "IN",
+    },
+    areaServed: siteConfig.contact.serviceAreas.map((name) => ({ "@type": "City", name })),
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "07:00",
+      closes: "22:00",
+    },
+    // Only real, approved reviews — never testimonials or typed-in numbers.
+    ...(stats?.rating && stats.rating.source === "reviews" && stats.rating.count > 0
+      ? { aggregateRating: { "@type": "AggregateRating", ratingValue: stats.rating.value, reviewCount: stats.rating.count } }
+      : {}),
+  };
   return (
     <>
+      <JsonLd data={localBusiness} />
       <HomepageBannerStrip />
       <HeroSection stats={stats} />
       <TrustNumbers />

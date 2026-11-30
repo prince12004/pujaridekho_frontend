@@ -169,7 +169,7 @@ export default function AdminMuhuratsPage() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="all">All Puja&apos;s</SelectItem>
+                <SelectItem value="all">All Pujas</SelectItem>
                 {poojas?.items.map((p) => (
                   <SelectItem key={p._id} value={p._id}>
                     {p.name}

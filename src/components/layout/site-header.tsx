@@ -63,7 +63,7 @@ export function SiteHeader() {
           <NavigationMenuList className="gap-1">
             <NavigationMenuItem>
               <NavigationMenuTrigger className="font-ui bg-transparent text-[0.92rem] font-semibold">
-                Puja&apos;s
+                Pujas
               </NavigationMenuTrigger>
               <NavigationMenuContent>
                 <MegaMenuContent

@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 
-const DEFAULT_TITLE = "Book Verified Pandit in Noida & Greater Noida | PujariDekho";
+const DEFAULT_TITLE = "Pandit in Noida & Greater Noida | Book Verified Pandit Ji – PujariDekho";
 const DEFAULT_DESCRIPTION =
-  "Book experienced, verified pandits for Griha Pravesh, Satyanarayan Katha, Rudrabhishek and more in Noida, Greater Noida, Ghaziabad, Delhi and Gurugram. Fixed prices, optional samagri kit.";
+  "Book verified pandit ji for Griha Pravesh, Satyanarayan Katha, Rudrabhishek & more in Noida, Greater Noida, Ghaziabad, Delhi & Gurugram. Fixed pricing with optional puja samagri.";
 
 interface HomeSeoOverride {
   title?: string;

@@ -59,10 +59,12 @@ export function PoojaCard({
         <MediaCardFooter>
           <div>
             <div className="flex items-baseline gap-1.5">
-              <span className="text-[11px] font-semibold text-muted-foreground">Starting at</span>
               <span className="font-heading text-lg text-secondary">₹{pooja.price.toLocaleString("en-IN")}</span>
+              <span className="text-[11px] font-semibold text-muted-foreground">+ ₹{ADVANCE_AMOUNT} booking fee</span>
             </div>
-            <div className="text-[11px] font-semibold text-muted-foreground">+ ₹{ADVANCE_AMOUNT} booking fee · Samagri optional</div>
+            <div className="text-[11px] font-semibold text-muted-foreground">
+              Total ₹{(pooja.price + ADVANCE_AMOUNT).toLocaleString("en-IN")} · Samagri optional
+            </div>
           </div>
           {comingSoon ? (
             <Button size="sm" className="font-ui font-bold" variant="outline" disabled>

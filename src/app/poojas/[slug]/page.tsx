@@ -131,11 +131,11 @@ export default async function PoojaDetailPage({ params }: { params: Promise<{ sl
               </div>
               <div className="text-right price_right">
                 {/* One fixed price only — no comparison "market price" or "% OFF". */}
-                <div className="font-heading text-3xl text-secondary">
-                  {(pooja.packages ?? []).length > 1 ? <span className="mr-1 text-sm font-semibold text-muted-foreground">From</span> : null}
-                  ₹{Number(pooja.startingPrice).toLocaleString("en-IN")}
+                <div className="font-heading text-3xl text-secondary">₹{Number(pooja.startingPrice).toLocaleString("en-IN")}</div>
+                <div className="text-xs font-semibold text-muted-foreground">
+                  {(pooja.packages ?? []).length > 1 ? "Basic package · " : ""}+ ₹{ADVANCE_AMOUNT} booking fee = ₹
+                  {(Number(pooja.startingPrice) + ADVANCE_AMOUNT).toLocaleString("en-IN")} total
                 </div>
-                <div className="text-xs font-semibold text-muted-foreground">Pandit service · + ₹{ADVANCE_AMOUNT} booking fee</div>
                 <div className="text-xs font-semibold text-muted-foreground">Samagri not included — optional kit at checkout</div>
               </div>
             </div>

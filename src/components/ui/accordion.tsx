@@ -63,7 +63,8 @@ function AccordionContent({
   return (
     <AccordionPrimitive.Content
       data-slot="accordion-content"
-      className="overflow-hidden text-sm data-open:animate-accordion-down data-closed:animate-accordion-up"
+      // data-[state=closed]:hidden keeps force-mounted (crawlable) answers hidden until opened.
+      className="overflow-hidden text-sm data-open:animate-accordion-down data-closed:animate-accordion-up data-[state=closed]:hidden"
       {...props}
     >
       <div

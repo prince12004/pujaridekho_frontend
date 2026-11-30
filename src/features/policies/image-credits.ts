@@ -2,12 +2,14 @@
 // require crediting the author and linking the licence source.
 export const imageCredits: { used: string; credit: string; link: string }[] = [
   {"used": "Samagri: Agarbatti", "credit": "RomanM82 · CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Shaolin_Monastery_-_incense_sticks_burning_pic02.jpg"},
+  {"used": "Product: Sandalwood Agarbatti Pack", "credit": "RomanM82 · CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Shaolin_Monastery_-_incense_sticks_burning_pic02.jpg"},
   {"used": "Samagri: Akshat", "credit": "cookbookman17 · CC BY 2.0", "link": "https://commons.wikimedia.org/wiki/File:Basmati_Rice_India,_raw.jpg"},
   {"used": "Samagri: Brass Plate", "credit": "Gurnoor ghuman · CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:A_large_brass_plate_02.jpg"},
   {"used": "Samagri: Copper Kalash", "credit": "Sapna Sony · CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Copper_Tibetan_Kalash,_Dehradun.jpg"},
   {"used": "Samagri: Cotton Batti", "credit": "Rajesh dangi at en.wikipedia · CC BY 2.5", "link": "https://commons.wikimedia.org/wiki/File:Cotton_wicks.jpg"},
   {"used": "Samagri: Deepak", "credit": "Arne Hückelheim · CC BY-SA 3.0", "link": "https://commons.wikimedia.org/wiki/File:DiwaliOilLampCrop.JPG"},
   {"used": "Samagri: Dhoop", "credit": "Gpkp · CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Mysore_Sandal_Dhoop,_Bengaluru_(2026)_01.jpg"},
+  {"used": "Product: Premium Dhoop Batti Pack", "credit": "Gpkp · CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Mysore_Sandal_Dhoop,_Bengaluru_(2026)_01.jpg"},
   {"used": "Samagri: Dona", "credit": "Gannu03 · CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Stitched_sal_leaves_used_as_traditional_plate_for_Dham,_Mandi_district,_Himachal_Pradesh.jpg"},
   {"used": "Samagri: Durva Grass", "credit": "Sangeetha N shet · CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Durva_grass_(Cynodon_dactylon).jpg"},
   {"used": "Samagri: Gari Gola/Dry Coconut", "credit": "Rajesh dangi at English Wikipedia · CC BY 2.5", "link": "https://commons.wikimedia.org/wiki/File:Copra_full.JPG"},
@@ -26,6 +28,7 @@ export const imageCredits: { used: string; credit: string; link: string }[] = [
   {"used": "Samagri: Shubh-Labh Door Sticker Set", "credit": "Ravishete2001 · CC BY-SA 3.0", "link": "https://commons.wikimedia.org/wiki/File:Shubh_Labh.jpeg"},
   {"used": "Samagri: Hanuman Chalisa Book & Bhajan Kit", "credit": "RahulKSaini · CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Hanuman_Chalisa_4x3.jpg"},
   {"used": "Samagri: Ganesh Visarjan Kit (Eco-Friendly)", "credit": "Adityamadhav83 · CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:A_Clay_Ganesha_idol.jpg"},
+  {"used": "Product: Ganesh Sthapana Samagri Kit", "credit": "Adityamadhav83 · CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:A_Clay_Ganesha_idol.jpg"},
   {"used": "Samagri: Baby's First Rice Ceremony Keepsake Set", "credit": "Nauzer · Public domain", "link": "https://commons.wikimedia.org/wiki/File:AnnaPrashan_(Anna_Prashan)_-_Hindu_First_Rice_Eating_Ceremony.JPG"},
   {"used": "Samagri: Additional Ritual Essentials", "credit": "suketdedhia · CC0", "link": "https://commons.wikimedia.org/wiki/File:Hindu_pooja_thali.jpg"},
   {"used": "Product: 5 Mukhi Rudraksha Mala (108 Beads)", "credit": "Rushtook · CC BY-SA 4.0", "link": "https://commons.wikimedia.org/wiki/File:Rudraksha_mala_with_36_beads_and_108_mukhi%27s.jpg"},

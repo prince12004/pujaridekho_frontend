@@ -11,7 +11,7 @@ import { useProducts } from "@/features/products/api/use-products";
 import { useBlogs } from "@/features/blog/api/use-blogs";
 
 const popularSearches = [
-  { label: "Griha Pravesh Puja", href: "/poojas/grah-pravesh-puja" },
+  { label: "Griha Pravesh Puja", href: "/poojas/griha-pravesh-puja" },
   { label: "Satyanarayan Puja", href: "/poojas/satyanarayan-katha" },
   { label: "Pandit Ji in Noida", href: "/pandits?city=noida" },
   { label: "Rudraksha Mala", href: "/products?category=rudraksha" },

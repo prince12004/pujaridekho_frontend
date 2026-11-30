@@ -8,12 +8,31 @@ import { ProductsListingClient } from "@/features/products/components/products-l
 import { buildMetadata } from "@/lib/seo";
 import { images } from "@/lib/images";
 import { env } from "@/lib/env";
+import { SERVER_API_URL } from "@/lib/server-env";
 
-export const metadata: Metadata = buildMetadata({
+const BASE_META = {
   title: "Puja Essentials & Samagri — Shop Online",
-  description: "Temple-grade puja essentials, samagri kits, murtis and more — sourced and quality-checked before they reach your home.",
+  description: "Puja samagri kits, havan samagri, incense, sindoor and more — quality-checked and delivered across Delhi NCR.",
   path: "/products",
-});
+};
+
+/** A category filter page is indexable only while that category has products. */
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ category?: string }> }): Promise<Metadata> {
+  const { category } = await searchParams;
+  const base = buildMetadata(BASE_META);
+  if (!category) return base;
+  let hasProducts = false;
+  try {
+    const res = await fetch(`${SERVER_API_URL}/products/categories`, { next: { revalidate: 300 } });
+    const cats = ((await res.json()).data ?? []) as { slug: string }[]; // only non-empty categories are returned
+    hasProducts = cats.some((c) => c.slug === category);
+  } catch {
+    hasProducts = true; // never noindex on an API hiccup
+  }
+  return hasProducts
+    ? { ...base, alternates: { canonical: `/products?category=${encodeURIComponent(category)}` } }
+    : { ...base, robots: { index: false, follow: true } };
+}
 
 export default function ProductsListingPage() {
   return (
@@ -22,7 +41,7 @@ export default function ProductsListingPage() {
       <PageBanner
         eyebrow="Puja Essentials"
         title="Everything Your Puja Needs"
-        description="Temple-grade samagri, murtis and puja essentials — delivered to your door."
+        description="Puja samagri kits, havan samagri, incense and other puja essentials — delivered to your door."
         breadcrumbItems={[{ label: "Products" }]}
         image={images.brassBells}
       />

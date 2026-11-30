@@ -10,7 +10,7 @@ export function FaqSection() {
       <Container className="max-w-[820px]">
         <SectionHeading eyebrow="Good to Know" title="Frequently Asked Questions" className="mb-8" />
         <Reveal>
-          <FaqAccordion items={faqItems} />
+          <FaqAccordion items={faqItems} withSchema />
         </Reveal>
       </Container>
     </section>

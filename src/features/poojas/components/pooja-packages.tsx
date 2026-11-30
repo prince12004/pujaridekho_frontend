@@ -55,7 +55,9 @@ export function PoojaPackages({ packages }: { packages: PoojaPackage[] }) {
             </div>
             <div>
               <div className="font-heading text-3xl text-secondary">₹{price.toLocaleString("en-IN")}</div>
-              <span className="text-xs text-muted-foreground">Pandit service · samagri not included</span>
+              <span className="block text-xs text-muted-foreground">
+                + ₹{ADVANCE_AMOUNT} booking fee = ₹{(price + ADVANCE_AMOUNT).toLocaleString("en-IN")} total · samagri not included
+              </span>
             </div>
             <ul className="flex flex-col gap-2.5">
               {pkg.features.map((feature) => (

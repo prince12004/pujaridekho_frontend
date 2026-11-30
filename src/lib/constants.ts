@@ -1,5 +1,5 @@
 export const siteConfig = {
-  name: "Pujari Dekho",
+  name: "PujariDekho",
   tagline: "Verified & Trusted",
   taglineHi: "पूजा हो तो,",
   description:
@@ -11,7 +11,7 @@ export const siteConfig = {
     email: "support@pujaridekho.com",
     partnerEmail: "partners@pujaridekho.com",
     careersEmail: "careers@pujaridekho.com",
-    officeAddress: "7th Floor Gaur City Center Greater Noida Uttar Pradesh 201318 ",
+    officeAddress: "7th Floor, Gaur City Center, Greater Noida, Uttar Pradesh – 201318",
     officeHours: "Mon–Sun, 7:00 AM – 10:00 PM IST",
   },
 } as const;

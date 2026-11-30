@@ -5,7 +5,6 @@ import Link from "next/link";
 import { CheckCircle2, Flame, Package, ShieldCheck, Star, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BookingWidget, type BookingOption } from "@/components/shared/booking-widget";
-import { images } from "@/lib/images";
 import { usePublicCities } from "@/features/cities/api/use-cities";
 import { usePoojas } from "@/features/poojas/api/use-poojas";
 import { plus } from "@/features/home/stats-format";
@@ -40,11 +39,11 @@ export function HeroSection({ stats }: { stats: SiteStats | null }) {
     <section id="book" className="relative overflow-hidden">
       <div className="absolute inset-0">
         <Image
-          src={images.heroTemple}
-          alt="Ancient Indian temple silhouetted at golden hour"
+          src="/hero/puja-setup.jpg"
+          alt="A PujariDekho pandit ji performing a puja at a family's home"
           fill
           priority
-          className="object-cover"
+          className="object-cover object-center"
           sizes="100vw"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-brand-purple-deep via-brand-purple-deep/80 to-brand-purple-deep/30" />
@@ -70,7 +69,7 @@ export function HeroSection({ stats }: { stats: SiteStats | null }) {
           <h1 className="mt-6 text-balance">
             <span className="lang-hi block text-3xl text-primary sm:text-4xl">पूजा हो तो,</span>{" "}
             <span className="block font-heading text-5xl font-bold text-brand-cream sm:text-6xl">
-              Pujari Dekho
+              PujariDekho
             </span>
           </h1>
 

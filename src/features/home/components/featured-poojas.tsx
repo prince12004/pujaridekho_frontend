@@ -36,7 +36,7 @@ export async function FeaturedPoojas() {
           description="Traditional rituals performed by verified pandits at a fixed price — add the complete samagri kit at checkout if you need it."
           action={
             <Button variant="outline" size="sm" className="font-ui font-bold sm:h-8 sm:px-2.5 sm:text-sm" asChild>
-              <Link href="/poojas">View All Puja&apos;s</Link>
+              <Link href="/poojas">View All Pujas</Link>
             </Button>
           }
           className="mb-12"

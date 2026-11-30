@@ -21,11 +21,24 @@ function estimateReadTime(html: string) {
   return `${Math.max(1, Math.ceil(words / 200))} min read`;
 }
 
+/** Hides dated or thin posts from the homepage: titles with a past year, current-year
+ * posts older than four months (their festival has passed) and very short posts. */
+function isFresh(post: PublicBlogPost & { publishedAt?: string; createdAt?: string }) {
+  const now = new Date();
+  const year = now.getFullYear();
+  const years = (post.title.match(/\b20\d{2}\b/g) ?? []).map(Number);
+  if (years.some((y) => y < year)) return false;
+  const published = new Date(post.publishedAt ?? post.createdAt ?? now);
+  if (years.includes(year) && now.getTime() - published.getTime() > 120 * 24 * 60 * 60 * 1000) return false;
+  const words = (post.content ?? "").replace(/<[^>]+>/g, " ").trim().split(/\s+/).filter(Boolean).length;
+  return words >= 300;
+}
+
 async function fetchBlogPosts(): Promise<PublicBlogPost[]> {
-  const res = await fetch(`${SERVER_API_URL}/blogs?limit=3`, { next: { revalidate: 45 } });
+  const res = await fetch(`${SERVER_API_URL}/blogs?limit=15`, { next: { revalidate: 45 } });
   if (!res.ok) return [];
   const json = await res.json();
-  return json.data?.items ?? [];
+  return ((json.data?.items ?? []) as PublicBlogPost[]).filter(isFresh).slice(0, 3);
 }
 
 export async function BlogSection() {
