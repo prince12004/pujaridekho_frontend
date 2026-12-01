@@ -24,7 +24,7 @@ export interface PublicBlogListResult {
 
 export function useBlogs(
   params: { search?: string; category?: string; page?: number; limit?: number } = {},
-  options: { enabled?: boolean } = {},
+  options: { enabled?: boolean; initialData?: PublicBlogListResult } = {},
 ) {
   return useQuery<PublicBlogListResult, Error>({
     queryKey: ["public", "blogs", params],
@@ -33,6 +33,8 @@ export function useBlogs(
       return res.data.data;
     },
     enabled: options.enabled,
+    // Server-rendered first page, so crawlers and first paint get real content.
+    initialData: options.initialData,
   });
 }
 

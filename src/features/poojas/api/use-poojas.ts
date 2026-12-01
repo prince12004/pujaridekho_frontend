@@ -22,7 +22,7 @@ export interface PublicPoojaListResult {
 
 export function usePoojas(
     params: { search?: string; category?: string; page?: number; limit?: number } = {},
-    options: { enabled?: boolean } = {},
+    options: { enabled?: boolean; initialData?: PublicPoojaListResult } = {},
 ) {
     return useQuery<PublicPoojaListResult, Error>({
         queryKey: ["public", "poojas", params],
@@ -31,6 +31,8 @@ export function usePoojas(
             return res.data.data;
         },
         enabled: options.enabled,
+        // Server-rendered first page, so crawlers and first paint get real content.
+        initialData: options.initialData,
     });
 }
 

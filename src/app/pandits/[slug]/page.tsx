@@ -39,11 +39,12 @@ async function fetchPandit(slug: string): Promise<PanditProfile | null> {
 
 function summary(p: PanditProfile) {
   const parts = [
-    p.experienceYears ? `${p.experienceYears}+ years of experience` : null,
-    p.specializations.length ? `specialises in ${p.specializations.slice(0, 3).join(", ")}` : null,
-    p.cities.length ? `serves ${p.cities.join(", ")}` : null,
+    p.experienceYears ? `${p.experienceYears}+ yrs experience` : null,
+    p.specializations.length ? p.specializations.slice(0, 2).join(", ") : null,
+    p.cities.length ? `serves ${p.cities.slice(0, 3).join(", ")}` : null,
   ].filter(Boolean);
-  return `${p.fullName} is a verified pandit on PujariDekho${parts.length ? ` — ${parts.join("; ")}` : ""}.`;
+  const text = `${p.fullName}, verified pandit on PujariDekho${parts.length ? ` — ${parts.join("; ")}` : ""}.`;
+  return text.length > 158 ? `${text.slice(0, 155).replace(/[\s,;—-]+\S*$/, "")}…` : text;
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

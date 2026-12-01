@@ -5,7 +5,8 @@ import { JsonLd, breadcrumbSchema } from "@/components/shared/json-ld";
 import { Container } from "@/components/shared/container";
 import { FeaturedBlogCard } from "@/features/blog/components/featured-blog-card";
 import { BlogListingClient } from "@/features/blog/components/blog-listing-client";
-import type { PublicBlog } from "@/features/blog/api/use-blogs";
+import type { PublicBlog, PublicBlogListResult } from "@/features/blog/api/use-blogs";
+import { fetchPublic } from "@/lib/server-fetch";
 import { buildMetadata } from "@/lib/seo";
 import { images } from "@/lib/images";
 import { env } from "@/lib/env";
@@ -26,7 +27,7 @@ async function fetchLatestPost(): Promise<PublicBlog | null> {
 }
 
 export default async function BlogListingPage() {
-  const featured = await fetchLatestPost();
+  const [featured, initial] = await Promise.all([fetchLatestPost(), fetchPublic<PublicBlogListResult>("/blogs?limit=100")]);
 
   return (
     <>
@@ -48,7 +49,7 @@ export default async function BlogListingPage() {
       )}
 
       <section className="pb-20 sm:pb-28">
-        <BlogListingClient excludeSlug={featured?.slug} />
+        <BlogListingClient excludeSlug={featured?.slug} initialData={initial} />
       </section>
 
       <CtaBanner

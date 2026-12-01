@@ -63,11 +63,17 @@ export function BlogDetailContent({
 
       <Container className="font-heading py-10">
         <div className="max-w-7xl animate-fade-up" style={{ animationDelay: "150ms" }}>
-          <div className="prose-policy" dangerouslySetInnerHTML={{ __html: content }} />
+          <div className="prose-policy" dangerouslySetInnerHTML={{ __html: withImageAlt(content, title) }} />
 
           <PrevNextNav prev={previous} next={next} className="mt-12" />
         </div>
       </Container>
     </>
   );
+}
+
+/** Images pasted into posts sometimes have no alt text; describe them with the post title. */
+function withImageAlt(html: string, title: string) {
+  const alt = title.replace(/"/g, "&quot;");
+  return html.replace(/<img\b(?![^>]*\balt=)/gi, `<img alt="${alt}"`);
 }

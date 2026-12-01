@@ -1,6 +1,31 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Security headers for every response. (CSP is limited to frame-ancestors so
+  // existing scripts — payments, analytics — keep working.)
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self), payment=(self)" },
+        ],
+      },
+      {
+        // Private pages: never cache, never index.
+        source: "/:dir(account|admin|cart|checkout|booking-checkout|orders|payment)/:path*",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
+    ];
+  },
   images: {
     // Largest variant 2048px (default 3840) — full-width banners stay sharp without huge downloads.
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],

@@ -7,7 +7,7 @@ import { SearchBar } from "@/components/shared/search-bar";
 import { Reveal } from "@/components/shared/reveal";
 import { MediaCard, MediaCardBody, MediaCardFooter } from "@/components/shared/media-card";
 import { Button } from "@/components/ui/button";
-import { usePandits, type PublicPandit } from "@/features/pandits/api/use-pandits";
+import { usePandits, type PublicPandit, type PublicPanditListResult } from "@/features/pandits/api/use-pandits";
 import { useInfiniteScrollSentinel } from "@/lib/use-infinite-scroll";
 
 /** Whole photo (never cropped, uploaded photos are framed differently); initials when there is no photo. */
@@ -38,11 +38,11 @@ function PanditPhoto({ photo, name }: { photo?: string; name: string }) {
     );
 }
 
-export function PanditsListingClient() {
+export function PanditsListingClient({ initialData }: { initialData?: PublicPanditListResult }) {
     const [search, setSearch] = useState("");
     const [page, setPage] = useState(1);
-    const [accumulated, setAccumulated] = useState<PublicPandit[]>([]);
-    const { data, isLoading } = usePandits({ search, page, limit: 12 });
+    const [accumulated, setAccumulated] = useState<PublicPandit[]>(initialData?.items ?? []);
+    const { data, isLoading } = usePandits({ search, page, limit: 12 }, { initialData: !search && page === 1 ? initialData : undefined });
 
     useEffect(() => {
         setPage(1);

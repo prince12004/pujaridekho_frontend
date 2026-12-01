@@ -4,6 +4,8 @@ import { Container } from "@/components/shared/container";
 import { CtaBanner } from "@/components/shared/cta-banner";
 import { JsonLd, breadcrumbSchema } from "@/components/shared/json-ld";
 import { PanditsListingClient } from "@/features/pandits/components/pandits-listing-client";
+import type { PublicPanditListResult } from "@/features/pandits/api/use-pandits";
+import { fetchPublic } from "@/lib/server-fetch";
 import { buildMetadata } from "@/lib/seo";
 import { images } from "@/lib/images";
 import { env } from "@/lib/env";
@@ -14,7 +16,8 @@ export const metadata: Metadata = buildMetadata({
     path: "/pandits",
 });
 
-export default function PanditsPage() {
+export default async function PanditsPage() {
+    const initial = await fetchPublic<PublicPanditListResult>("/pandits?page=1&limit=12");
     return (
         <>
             <JsonLd data={breadcrumbSchema([{ name: "Pandit Ji", path: "/pandits" }], env.NEXT_PUBLIC_SITE_URL)} />
@@ -28,7 +31,7 @@ export default function PanditsPage() {
 
             <section className="py-16 sm:py-20">
                 <Container>
-                    <PanditsListingClient />
+                    <PanditsListingClient initialData={initial} />
                 </Container>
             </section>
 

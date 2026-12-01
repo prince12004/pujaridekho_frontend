@@ -86,6 +86,12 @@ async function resolveLegacy(path: string): Promise<string | null> {
 export async function middleware(request: NextRequest) {
   if (!API_URL) return NextResponse.next();
   const path = request.nextUrl.pathname.replace(/\/+$/, "") || "/";
+  // All public URLs are lowercase; /POOJAS → /poojas instead of a 404.
+  if (path !== path.toLowerCase()) {
+    const target = new URL(path.toLowerCase(), request.nextUrl.origin);
+    target.search = request.nextUrl.search;
+    return NextResponse.redirect(target, 301);
+  }
   const rules = await loadRules();
   const rule = rules.get(path.toLowerCase());
   if (!rule) {

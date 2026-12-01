@@ -24,7 +24,7 @@ export interface PublicProductListResult {
 
 export function useProducts(
   params: { search?: string; category?: string; page?: number; limit?: number } = {},
-  options: { enabled?: boolean } = {},
+  options: { enabled?: boolean; initialData?: PublicProductListResult } = {},
 ) {
   return useQuery<PublicProductListResult, Error>({
     queryKey: ["public", "products", params],
@@ -33,6 +33,8 @@ export function useProducts(
       return res.data.data;
     },
     enabled: options.enabled,
+    // Server-rendered first page, so crawlers and first paint get real content.
+    initialData: options.initialData,
   });
 }
 

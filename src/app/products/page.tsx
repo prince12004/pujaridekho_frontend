@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { PageBanner } from "@/components/shared/page-banner";
 import { Container } from "@/components/shared/container";
 import { CtaBanner } from "@/components/shared/cta-banner";
 import { JsonLd, breadcrumbSchema } from "@/components/shared/json-ld";
 import { ProductsListingClient } from "@/features/products/components/products-listing-client";
+import type { PublicProductListResult } from "@/features/products/api/use-products";
+import { fetchPublic } from "@/lib/server-fetch";
 import { buildMetadata } from "@/lib/seo";
 import { images } from "@/lib/images";
 import { env } from "@/lib/env";
@@ -34,7 +35,9 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
     : { ...base, robots: { index: false, follow: true } };
 }
 
-export default function ProductsListingPage() {
+export default async function ProductsListingPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
+  const { category } = await searchParams;
+  const initial = await fetchPublic<PublicProductListResult>(`/products?limit=100${category ? `&category=${encodeURIComponent(category)}` : ""}`);
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Products", path: "/products" }], env.NEXT_PUBLIC_SITE_URL)} />
@@ -48,9 +51,7 @@ export default function ProductsListingPage() {
 
       <section className="py-16 sm:py-20">
         <Container>
-          <Suspense fallback={<p className="py-16 text-center text-muted-foreground">Loading products…</p>}>
-            <ProductsListingClient />
-          </Suspense>
+          <ProductsListingClient initialData={initial} initialCategory={category ?? null} />
         </Container>
       </section>
 

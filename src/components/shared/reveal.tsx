@@ -1,7 +1,12 @@
-"use client";
+import { cn } from "@/lib/utils";
 
-import { motion } from "framer-motion";
-
+/**
+ * Fade-up as the element scrolls into view — pure CSS (scroll-driven
+ * animation), no JavaScript. Content is fully visible in the server HTML, so it
+ * paints immediately (good LCP) and is never hidden from crawlers; browsers
+ * without scroll-timeline support simply show it without animating.
+ * (Previously framer-motion: everything started at opacity 0 until hydration.)
+ */
 export function Reveal({
   children,
   delay = 0,
@@ -14,14 +19,11 @@ export function Reveal({
   y?: number;
 }) {
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6, delay, ease: [0.2, 0.8, 0.2, 1] }}
+    <div
+      className={cn("reveal-on-scroll", className)}
+      style={{ "--reveal-y": `${y}px`, "--reveal-delay": `${Math.round(delay * 100)}%` } as React.CSSProperties}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

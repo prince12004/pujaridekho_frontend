@@ -7,7 +7,7 @@ import { Container } from "@/components/shared/container";
 import { SearchBar } from "@/components/shared/search-bar";
 import { CategoryPills } from "@/components/shared/category-pills";
 import { MediaCard, MediaCardBody, MediaCardImage } from "@/components/shared/media-card";
-import { useBlogCategories, useBlogs, type PublicBlog } from "@/features/blog/api/use-blogs";
+import { useBlogCategories, useBlogs, type PublicBlog, type PublicBlogListResult } from "@/features/blog/api/use-blogs";
 import { useInfiniteScrollSentinel } from "@/lib/use-infinite-scroll";
 
 const POSTS_PER_PAGE = 6;
@@ -17,11 +17,11 @@ function categoryName(post: PublicBlog) {
   return typeof post.category === "object" ? post.category?.name : post.category;
 }
 
-export function BlogListingClient({ excludeSlug }: { excludeSlug?: string }) {
+export function BlogListingClient({ excludeSlug, initialData }: { excludeSlug?: string; initialData?: PublicBlogListResult }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("All");
   const [visibleCount, setVisibleCount] = useState(POSTS_PER_PAGE);
-  const { data, isLoading } = useBlogs({ limit: 100 });
+  const { data, isLoading } = useBlogs({ limit: 100 }, { initialData });
   const { data: categories } = useBlogCategories();
 
   const posts = (data?.items ?? []).filter((post) => post.slug !== excludeSlug);

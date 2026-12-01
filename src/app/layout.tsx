@@ -8,6 +8,7 @@ import { SERVER_API_URL } from "@/lib/server-env";
 import { fetchContactSettings, fetchFooterGroups, fetchSeoSettings } from "@/features/seo-pages/api";
 import "./globals.css";
 import { ClarityAnalytics } from "@/components/shared/clarity-analytics";
+import { HOME_DESCRIPTION, HOME_TITLE } from "@/lib/constants";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -15,9 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 
-const DEFAULT_TITLE = "Pandit in Noida & Greater Noida | Book Verified Pandit Ji – PujariDekho";
-const DEFAULT_DESCRIPTION =
-  "Book verified pandit ji for Griha Pravesh, Satyanarayan Katha, Rudrabhishek & more in Noida, Greater Noida, Ghaziabad, Delhi & Gurugram. Fixed pricing with optional puja samagri.";
+const DEFAULT_TITLE = HOME_TITLE;
+const DEFAULT_DESCRIPTION = HOME_DESCRIPTION;
 
 interface HomeSeoOverride {
   title?: string;

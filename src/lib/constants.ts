@@ -1,3 +1,7 @@
+export const HOME_TITLE = "Pandit in Noida & Greater Noida | Book Verified Pandit Ji – PujariDekho";
+export const HOME_DESCRIPTION =
+  "Book verified pandit ji for Griha Pravesh, Satyanarayan Katha, Rudrabhishek & more in Noida, Greater Noida, Ghaziabad, Delhi & Gurugram. Fixed pricing with optional puja samagri.";
+
 export const siteConfig = {
   name: "PujariDekho",
   tagline: "Verified & Trusted",

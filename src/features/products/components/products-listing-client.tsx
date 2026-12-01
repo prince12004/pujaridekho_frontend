@@ -2,26 +2,34 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { SearchBar } from "@/components/shared/search-bar";
 import { FilterBar } from "@/components/shared/filter-bar";
 import { Reveal } from "@/components/shared/reveal";
 import { MediaCard, MediaCardBody, MediaCardFooter, MediaCardImage } from "@/components/shared/media-card";
 import { Button } from "@/components/ui/button";
-import { useProductCategories, useProducts } from "@/features/products/api/use-products";
+import { useProductCategories, useProducts, type PublicProductListResult } from "@/features/products/api/use-products";
 import { useInfiniteScrollSentinel } from "@/lib/use-infinite-scroll";
 
 const PER_PAGE = 9;
 const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1604882737625-4c4573c6e05f?w=600&auto=format&fit=crop";
 
-export function ProductsListingClient() {
-  const searchParams = useSearchParams();
-  const initialCategory = searchParams.get("category");
+// The category comes from the server page (not useSearchParams), so the list renders
+// on the server instead of falling back to a loading placeholder.
+export function ProductsListingClient({
+  initialData,
+  initialCategory = null,
+}: {
+  initialData?: PublicProductListResult;
+  initialCategory?: string | null;
+}) {
   const [query, setQuery] = useState("");
   const [filters, setFilters] = useState<Record<string, string>>(initialCategory ? { category: initialCategory } : {});
   const [visibleCount, setVisibleCount] = useState(PER_PAGE);
-  const { data, isLoading, error } = useProducts({ search: query, category: filters.category, limit: 100 });
+  const { data, isLoading, error } = useProducts(
+    { search: query, category: filters.category, limit: 100 },
+    { initialData: !query && (filters.category ?? null) === initialCategory ? initialData : undefined },
+  );
   const { data: categories } = useProductCategories();
 
   const items = data?.items ?? [];

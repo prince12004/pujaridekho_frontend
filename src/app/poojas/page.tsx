@@ -4,6 +4,8 @@ import { Container } from "@/components/shared/container";
 import { CtaBanner } from "@/components/shared/cta-banner";
 import { JsonLd, breadcrumbSchema } from "@/components/shared/json-ld";
 import { PoojasListingClient } from "@/features/poojas/components/poojas-listing-client";
+import type { PublicPoojaListResult } from "@/features/poojas/api/use-poojas";
+import { fetchPublic } from "@/lib/server-fetch";
 import { buildMetadata } from "@/lib/seo";
 import { images } from "@/lib/images";
 import { env } from "@/lib/env";
@@ -15,7 +17,8 @@ export const metadata: Metadata = buildMetadata({
   path: "/poojas",
 });
 
-export default function PoojasListingPage() {
+export default async function PoojasListingPage() {
+  const initial = await fetchPublic<PublicPoojaListResult>("/poojas?page=1&limit=100");
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: "Pujas", path: "/poojas" }], env.NEXT_PUBLIC_SITE_URL)} />
@@ -29,7 +32,7 @@ export default function PoojasListingPage() {
 
       <section className="py-16 sm:py-20">
         <Container>
-          <PoojasListingClient />
+          <PoojasListingClient initialData={initial} />
         </Container>
       </section>
 

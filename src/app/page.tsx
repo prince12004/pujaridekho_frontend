@@ -16,8 +16,17 @@ import { BlogSection } from "@/features/home/components/blog-section";
 import { FaqSection } from "@/features/home/components/faq-section";
 import { fetchSiteStats } from "@/features/home/site-stats";
 import { JsonLd } from "@/components/shared/json-ld";
-import { siteConfig } from "@/lib/constants";
+import { HOME_DESCRIPTION, HOME_TITLE, siteConfig } from "@/lib/constants";
+import type { Metadata } from "next";
+import { buildMetadata } from "@/lib/seo";
 import { env } from "@/lib/env";
+
+// Canonical, Open Graph and Twitter tags for the homepage (title/description come
+// from the root layout so an admin SEO override still applies).
+export function generateMetadata(): Metadata {
+  const { alternates, openGraph, twitter } = buildMetadata({ title: HOME_TITLE, description: HOME_DESCRIPTION, path: "/" });
+  return { alternates, openGraph, twitter };
+}
 
 export default async function Home() {
   const stats = await fetchSiteStats();

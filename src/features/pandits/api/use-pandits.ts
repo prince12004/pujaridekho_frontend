@@ -25,7 +25,7 @@ export interface PublicPanditListResult {
 
 export function usePandits(
     params: { search?: string; city?: string; page?: number; limit?: number } = {},
-    options: { enabled?: boolean } = {},
+    options: { enabled?: boolean; initialData?: PublicPanditListResult } = {},
 ) {
     return useQuery<PublicPanditListResult, Error>({
         queryKey: ["public", "pandits", params],
@@ -34,5 +34,7 @@ export function usePandits(
             return res.data.data;
         },
         enabled: options.enabled,
+        // Server-rendered first page, so crawlers and first paint get real content.
+        initialData: options.initialData,
     });
 }

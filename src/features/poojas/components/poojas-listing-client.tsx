@@ -6,13 +6,13 @@ import { FilterBar } from "@/components/shared/filter-bar";
 import { Reveal } from "@/components/shared/reveal";
 import { PoojaCard } from "@/features/home/components/pooja-card";
 import { usePublicCities } from "@/features/cities/api/use-cities";
-import { usePoojas } from "@/features/poojas/api/use-poojas";
+import { usePoojas, type PublicPoojaListResult } from "@/features/poojas/api/use-poojas";
 import { poojaCategories } from "@/features/poojas/data";
 
-export function PoojasListingClient() {
+export function PoojasListingClient({ initialData }: { initialData?: PublicPoojaListResult }) {
   const [query, setQuery] = useState("");
   const [filters, setFilters] = useState<Record<string, string>>({});
-  const { data, isLoading, error } = usePoojas({ search: query, page: 1, limit: 100 });
+  const { data, isLoading, error } = usePoojas({ search: query, page: 1, limit: 100 }, { initialData: query ? undefined : initialData });
   const { data: citiesData } = usePublicCities();
   const cityNames = citiesData?.map((c) => c.name) ?? [];
 

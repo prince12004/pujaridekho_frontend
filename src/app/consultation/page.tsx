@@ -9,7 +9,7 @@ import { env } from "@/lib/env";
 import { ConsultationForm } from "@/features/consultation/components/consultation-form";
 
 export const metadata: Metadata = buildMetadata({
-    title: "Book a Consultation — Kundli, Muhurat & Graha Shanti Guidance",
+    title: "Kundli, Muhurat & Graha Shanti Consultation",
     description: "Request a consultation for Kundli review, muhurat selection and Graha Shanti guidance for a fixed ₹500 fee.",
     path: "/consultation",
 });
