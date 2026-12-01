@@ -18,6 +18,7 @@ import { buildMetadata } from "@/lib/seo";
 import { images } from "@/lib/images";
 import { env } from "@/lib/env";
 
+
 export const metadata: Metadata = buildMetadata({
   title: "About Us",
   description:
