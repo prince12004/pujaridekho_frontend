@@ -1,10 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Reveal } from "@/components/shared/reveal";
-import { images } from "@/lib/images";
 import { SERVER_API_URL } from "@/lib/server-env";
 
 interface PublicCity {
@@ -27,10 +25,7 @@ export async function CitiesSection() {
 
   return (
     <section className="relative overflow-hidden py-20 sm:py-15">
-      <div className="absolute inset-x-0 top-0 h-64 opacity-[0.14]">
-        <Image src={images.citySkyline} alt="" fill className="object-cover" sizes="100vw" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-background" />
-      </div>
+      <div aria-hidden className="absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-primary/5 to-transparent" />
 
       <Container className="relative">
         <SectionHeading
