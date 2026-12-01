@@ -62,6 +62,8 @@ export function ProductsListingClient({
         <SearchBar value={query} onChange={setQuery} placeholder="Search products…" className="max-w-xs" />
       </div>
 
+      <h2 className="sr-only">All products</h2>
+
       {isLoading ? (
         <p className="py-16 text-center text-muted-foreground">Loading products…</p>
       ) : error ? (

@@ -25,6 +25,8 @@ export function FaqBrowser() {
         <SearchBar value={query} onChange={setQuery} placeholder="Search questions…" className="max-w-xs" />
       </div>
 
+      <h2 className="sr-only">Questions and answers</h2>
+
       {filtered.length === 0 ? (
         <p className="py-16 text-center text-muted-foreground">No questions match your search.</p>
       ) : (

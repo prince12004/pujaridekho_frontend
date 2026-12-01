@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod";
 
 // Indian mobile numbers are 10 digits starting with 6-9 — a plain
 // min-length check (or a bare \d{10}) happily accepts junk like

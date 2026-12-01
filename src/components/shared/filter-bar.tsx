@@ -51,7 +51,7 @@ export function FilterBar({
           value={values[filter.key] || undefined}
           onValueChange={(v) => onChange(filter.key, v)}
         >
-          <SelectTrigger className="h-10 min-w-[160px] bg-card">
+          <SelectTrigger aria-label={`Filter by ${filter.label.toLowerCase()}`} className="h-10 min-w-[160px] bg-card">
             <SelectValue placeholder={filter.placeholder} />
           </SelectTrigger>
           <SelectContent>

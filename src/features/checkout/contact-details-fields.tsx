@@ -83,9 +83,9 @@ export function ContactDetailsFields({
       <FieldSection icon={MapPinned} title="Address">
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-1.5">
-            <Label className={fieldLabelClass}>City</Label>
+            <Label htmlFor="checkout-city" className={fieldLabelClass}>City</Label>
             <Select value={watch("city")} onValueChange={(v) => setValue("city", v, { shouldValidate: true })}>
-              <SelectTrigger className={cn("w-full", inputClass)} aria-invalid={!!errors.city}>
+              <SelectTrigger id="checkout-city" className={cn("w-full", inputClass)} aria-invalid={!!errors.city}>
                 <SelectValue placeholder="Choose your city" />
               </SelectTrigger>
               <SelectContent>

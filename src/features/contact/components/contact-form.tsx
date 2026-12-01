@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import * as z from "zod";
 import { AnimatePresence, motion } from "framer-motion";
 import { CheckCircle2, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -55,7 +55,7 @@ export function ContactForm() {
             <span className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600">
               <CheckCircle2 size={30} />
             </span>
-            <h3 className="font-heading text-xl">Message Sent</h3>
+            <h2 className="font-heading text-xl">Message Sent</h2>
             <p className="max-w-sm text-sm text-muted-foreground">
               Thank you for reaching out — our team typically replies within a few hours.
             </p>
@@ -71,7 +71,7 @@ export function ContactForm() {
             onSubmit={handleSubmit(onSubmit)}
             className="flex flex-col gap-4"
           >
-            <h3 className="font-heading text-xl">Send Us a Message</h3>
+            <h2 className="font-heading text-xl">Send Us a Message</h2>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
@@ -113,11 +113,11 @@ export function ContactForm() {
             </div>
 
             <div>
-              <Label className="mb-1.5 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+              <Label htmlFor="contact-subject" className="mb-1.5 text-xs font-bold uppercase tracking-wide text-muted-foreground">
                 Subject
               </Label>
               <Select onValueChange={(v) => setValue("subject", v, { shouldValidate: true })}>
-                <SelectTrigger className="h-11 w-full bg-muted/60 px-3.5">
+                <SelectTrigger id="contact-subject" className="h-11 w-full bg-muted/60 px-3.5">
                   <SelectValue placeholder="What is this about?" />
                 </SelectTrigger>
                 <SelectContent>

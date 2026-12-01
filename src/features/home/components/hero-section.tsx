@@ -43,6 +43,7 @@ export function HeroSection({ stats }: { stats: SiteStats | null }) {
           alt="A PujariDekho pandit ji performing a puja at a family's home"
           fill
           priority
+          fetchPriority="high"
           quality={60}
           className="object-cover object-center"
           sizes="100vw"
@@ -68,7 +69,7 @@ export function HeroSection({ stats }: { stats: SiteStats | null }) {
           </div>
 
           <h1 className="mt-6 text-balance">
-            <span className="lang-hi block text-3xl text-primary sm:text-4xl">पूजा हो तो,</span>{" "}
+            <span className="lang-hi block text-3xl text-brand-saffron-light sm:text-4xl">पूजा हो तो,</span>{" "}
             <span className="block font-heading text-5xl font-bold text-brand-cream sm:text-6xl">
               PujariDekho
             </span>

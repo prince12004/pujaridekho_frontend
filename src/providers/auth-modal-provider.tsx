@@ -1,10 +1,14 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import axios from "axios";
 import { env } from "@/lib/env";
 import { CUSTOMER_ACCESS_TOKEN_KEY, CUSTOMER_REFRESH_TOKEN_KEY, clearCustomerTokens, setCustomerTokens } from "@/lib/customer-api-client";
-import { OtpLoginModal } from "@/components/auth/otp-login-modal";
+
+// Loaded on first use: it carries the animation library, which every page would
+// otherwise download up front.
+const OtpLoginModal = dynamic(() => import("@/components/auth/otp-login-modal").then((m) => m.OtpLoginModal), { ssr: false });
 
 export interface CustomerProfile {
   id: string;
@@ -33,6 +37,7 @@ export function AuthModalProvider({ children }: { children: React.ReactNode }) {
   const [status, setStatus] = useState<AuthStatus>("loading");
   const [customer, setCustomer] = useState<CustomerProfile | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalRequested, setModalRequested] = useState(false);
   const [pendingOnSuccess, setPendingOnSuccess] = useState<((customer: CustomerProfile) => void) | null>(null);
   const [prefillMobile, setPrefillMobile] = useState("");
 
@@ -57,6 +62,7 @@ export function AuthModalProvider({ children }: { children: React.ReactNode }) {
   const openLogin = useCallback((onSuccess?: (customer: CustomerProfile) => void, prefillMobileValue?: string) => {
     setPendingOnSuccess(() => onSuccess ?? null);
     setPrefillMobile(prefillMobileValue ?? "");
+    setModalRequested(true);
     setIsModalOpen(true);
   }, []);
 
@@ -94,7 +100,9 @@ export function AuthModalProvider({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
-      <OtpLoginModal open={isModalOpen} onOpenChange={setIsModalOpen} onSuccess={handleSuccess} initialMobile={prefillMobile} />
+      {modalRequested ? (
+        <OtpLoginModal open={isModalOpen} onOpenChange={setIsModalOpen} onSuccess={handleSuccess} initialMobile={prefillMobile} />
+      ) : null}
     </AuthModalContext.Provider>
   );
 }

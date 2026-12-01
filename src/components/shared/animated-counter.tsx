@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useInView } from "framer-motion";
 
 /**
  * Shows a stat string (e.g. "1,000+", "4.9★", "24×7") and, in the browser,
@@ -10,7 +9,22 @@ import { useInView } from "framer-motion";
  */
 export function AnimatedCounter({ value, duration = 1400 }: { value: string; duration?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setInView(true);
+        observer.disconnect();
+      },
+      { rootMargin: "-40px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   // Start from the real value so the server-rendered HTML (what Google, link
   // previews and no-JS visitors see) shows the actual number — never "0+".
   // The count-up animation only runs in the browser once the stat scrolls into view.

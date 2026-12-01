@@ -4,6 +4,15 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Only the ₹ sign (cut from Inter, SIL Open Font License). */
+@font-face {
+  font-family: "Rupee";
+  src: url("/fonts/inter-rupee.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+20B9;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -22,10 +31,10 @@
   --color-brand-cocoa: var(--brand-cocoa);
   --color-brand-cocoa-deep: var(--brand-cocoa-deep);
 
-  --font-sans: var(--font-inter);
-  --font-heading: var(--font-poppins);
-  --font-ui: var(--font-poppins);
-  --font-devanagari: var(--font-devanagari);
+  --font-sans: "Rupee", var(--font-inter);
+  --font-heading: "Rupee", var(--font-poppins);
+  --font-ui: "Rupee", var(--font-poppins);
+  --font-devanagari: "Noto Sans Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI", sans-serif;
   --font-mono: var(--font-geist-mono);
 
   --color-sidebar-ring: var(--sidebar-ring);
@@ -92,7 +101,8 @@
   --card-foreground: #241a30;
   --popover: #ffffff;
   --popover-foreground: #241a30;
-  --primary: #e65a1e;
+  /* Deeper saffron: white text on it, and it as small text, pass WCAG AA (4.5:1). */
+  --primary: #b8400d;
   --primary-foreground: #ffffff;
   --secondary: #2d1b4e;
   --secondary-foreground: #f8f3e8;
@@ -104,7 +114,7 @@
   --destructive-foreground: #ffffff;
   --border: #eae7e1;
   --input: #f0eeea;
-  --ring: #e65a1e;
+  --ring: #b8400d;
   --chart-1: #e65a1e;
   --chart-2: #d9a441;
   --chart-3: #6b4fa0;
@@ -525,11 +535,9 @@
    animation range a little so cards in a row still cascade. */
 @keyframes reveal-up {
   from {
-    opacity: 0;
     transform: translateY(var(--reveal-y, 24px));
   }
   to {
-    opacity: 1;
     transform: none;
   }
 }

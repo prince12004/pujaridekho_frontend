@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import * as z from "zod";
 import { CalendarDays, CheckCircle2, Flame, Loader2, MapPin, ShieldCheck, Sparkles } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -67,6 +67,7 @@ export function BookingWidget({
   className?: string;
 }) {
   const router = useRouter();
+  const fieldId = useId();
   const [isRedirecting, setIsRedirecting] = useState(false);
   const {
     register,
@@ -138,30 +139,30 @@ export function BookingWidget({
             <Sparkles size={20} />
           </span>
           <div>
-            <h3 className="font-heading text-xl leading-tight">{title}</h3>
+            <h2 className="font-heading text-xl leading-tight">{title}</h2>
             <p className="text-sm text-muted-foreground">{subtitle}</p>
           </div>
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">
           <div className="flex flex-col gap-1.5">
-            <Label className="font-ui text-xs font-bold uppercase tracking-wide text-muted-foreground">Your Name</Label>
-            <Input placeholder="Full name" className={fieldControlClass} {...register("name")} />
+            <Label htmlFor={`${fieldId}-name`} className="font-ui text-xs font-bold uppercase tracking-wide text-muted-foreground">Your Name</Label>
+            <Input placeholder="Full name" className={fieldControlClass} id={`${fieldId}-name`} {...register("name")} />
             {errors.name ? <p className="text-xs text-destructive">{errors.name.message}</p> : null}
           </div>
           <div className="flex flex-col gap-1.5">
-            <Label className="font-ui text-xs font-bold uppercase tracking-wide text-muted-foreground">Mobile</Label>
-            <Input placeholder="10-digit number" className={fieldControlClass} {...register("mobile")} />
+            <Label htmlFor={`${fieldId}-mobile`} className="font-ui text-xs font-bold uppercase tracking-wide text-muted-foreground">Mobile</Label>
+            <Input placeholder="10-digit number" className={fieldControlClass} id={`${fieldId}-mobile`} {...register("mobile")} />
             {errors.mobile ? <p className="text-xs text-destructive">{errors.mobile.message}</p> : null}
           </div>
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <Label className="font-ui gap-1.5 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+          <Label htmlFor={`${fieldId}-city`} className="font-ui gap-1.5 text-xs font-bold uppercase tracking-wide text-muted-foreground">
             <MapPin size={14} className="text-primary" /> Select City
           </Label>
           <Select onValueChange={(v) => setValue("city", v, { shouldValidate: true })}>
-            <SelectTrigger className={cn(fieldControlClass, "w-full")}>
+            <SelectTrigger id={`${fieldId}-city`} className={cn(fieldControlClass, "w-full")}>
               <SelectValue placeholder="Choose your city" />
             </SelectTrigger>
             <SelectContent>
@@ -176,24 +177,25 @@ export function BookingWidget({
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <Label className="font-ui gap-1.5 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+          <Label htmlFor={`${fieldId}-address`} className="font-ui gap-1.5 text-xs font-bold uppercase tracking-wide text-muted-foreground">
             <MapPin size={14} className="text-primary" /> Full Address
           </Label>
           <Textarea
             placeholder="House / flat no., street, area..."
             rows={2}
             className={cn(fieldControlClass, "min-h-[64px] resize-none")}
+            id={`${fieldId}-address`}
             {...register("address")}
           />
           {errors.address ? <p className="text-xs text-destructive">{errors.address.message}</p> : null}
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <Label className="font-ui gap-1.5 text-xs font-bold uppercase tracking-wide text-muted-foreground">
+          <Label htmlFor={`${fieldId}-pooja`} className="font-ui gap-1.5 text-xs font-bold uppercase tracking-wide text-muted-foreground">
             <Flame size={14} className="text-primary" /> Select Puja
           </Label>
           <Select onValueChange={(v) => setValue("pooja", v, { shouldValidate: true })}>
-            <SelectTrigger className={cn(fieldControlClass, "w-full")}>
+            <SelectTrigger id={`${fieldId}-pooja`} className={cn(fieldControlClass, "w-full")}>
               <SelectValue placeholder="Choose a puja" />
             </SelectTrigger>
             <SelectContent>

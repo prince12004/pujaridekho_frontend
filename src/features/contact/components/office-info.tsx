@@ -13,7 +13,7 @@ const items = [
 export function OfficeInfo() {
   return (
     <div className="flex flex-col gap-4 rounded-[1.75rem] border border-border bg-card p-7 shadow-sm">
-      <h3 className="font-heading text-xl">Office Information</h3>
+      <h2 className="font-heading text-xl">Office Information</h2>
       <div className="flex flex-col gap-4">
         {items.map((item) => {
           const content = (

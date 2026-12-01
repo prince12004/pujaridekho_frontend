@@ -75,6 +75,8 @@ export function PoojasListingClient({ initialData }: { initialData?: PublicPooja
         />
       </div>
 
+      <h2 className="sr-only">All pujas</h2>
+
       {isLoading ? (
         <p className="py-16 text-center text-muted-foreground">Loading poojas…</p>
       ) : error ? (

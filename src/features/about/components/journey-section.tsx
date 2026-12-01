@@ -59,7 +59,7 @@ export function JourneySection() {
                         {item.label}
                       </span>
                       {current ? (
-                        <span className="font-ui rounded-full bg-brand-gold/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-gold">
+                        <span className="font-ui rounded-full bg-brand-gold/15 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-cocoa">
                           Now
                         </span>
                       ) : null}

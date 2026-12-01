@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as z from "zod";
 import { mobileSchema } from "@/lib/validators";
 
 export const contactDetailsSchema = z.object({

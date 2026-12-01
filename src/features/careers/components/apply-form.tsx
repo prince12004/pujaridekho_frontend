@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import * as z from "zod";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, LinkIcon, Upload } from "lucide-react";
 import { Container } from "@/components/shared/container";
@@ -101,9 +101,9 @@ export function ApplyForm() {
                 </div>
 
                 <div>
-                  <Label className="mb-1.5 text-xs font-bold uppercase tracking-wide text-muted-foreground">Position</Label>
+                  <Label htmlFor="apply-position" className="mb-1.5 text-xs font-bold uppercase tracking-wide text-muted-foreground">Position</Label>
                   <Select onValueChange={(v) => setValue("position", v, { shouldValidate: true })}>
-                    <SelectTrigger className="h-11 w-full bg-muted/60 px-3.5">
+                    <SelectTrigger id="apply-position" className="h-11 w-full bg-muted/60 px-3.5">
                       <SelectValue placeholder="Select a role" />
                     </SelectTrigger>
                     <SelectContent>

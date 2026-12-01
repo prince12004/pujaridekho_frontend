@@ -71,6 +71,8 @@ export function SamagriSelector({
     >
       <button
         type="button"
+        role="switch"
+        aria-checked={expanded}
         onClick={toggleExpanded}
         className={cn(
           "flex w-full items-center justify-between gap-3 p-4 text-left transition-colors",
@@ -108,8 +110,7 @@ export function SamagriSelector({
           </span>
         </span>
         <span
-          role="switch"
-          aria-checked={expanded}
+          aria-hidden
           className={cn("relative h-6 w-11 shrink-0 rounded-full transition-colors", expanded ? "bg-white/30" : "bg-primary/25")}
         >
           <span

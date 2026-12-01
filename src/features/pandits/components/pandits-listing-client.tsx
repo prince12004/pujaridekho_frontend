@@ -63,6 +63,8 @@ export function PanditsListingClient({ initialData }: { initialData?: PublicPand
                 <SearchBar value={search} onChange={setSearch} placeholder="Search pandits…" className="max-w-xs" />
             </div>
 
+            <h2 className="sr-only">Our verified pandits</h2>
+
             {isLoading && accumulated.length === 0 ? (
                 <p className="py-16 text-center text-muted-foreground">Loading verified pandits…</p>
             ) : accumulated.length ? (

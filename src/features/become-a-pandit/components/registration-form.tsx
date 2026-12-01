@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import * as z from "zod";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, Upload } from "lucide-react";
 import { Container } from "@/components/shared/container";
@@ -107,9 +107,9 @@ export function RegistrationForm() {
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <Label className="mb-1.5 text-xs font-bold uppercase tracking-wide text-muted-foreground">City</Label>
+                    <Label htmlFor="pandit-city" className="mb-1.5 text-xs font-bold uppercase tracking-wide text-muted-foreground">City</Label>
                     <Select onValueChange={(v) => setValue("city", v, { shouldValidate: true })}>
-                      <SelectTrigger className="h-11 w-full bg-muted/60 px-3.5">
+                      <SelectTrigger id="pandit-city" className="h-11 w-full bg-muted/60 px-3.5">
                         <SelectValue placeholder="Select your city" />
                       </SelectTrigger>
                       <SelectContent>
@@ -121,9 +121,9 @@ export function RegistrationForm() {
                     {errors.city ? <p className="mt-1 text-xs text-destructive">{errors.city.message}</p> : null}
                   </div>
                   <div>
-                    <Label className="mb-1.5 text-xs font-bold uppercase tracking-wide text-muted-foreground">Experience</Label>
+                    <Label htmlFor="pandit-experience" className="mb-1.5 text-xs font-bold uppercase tracking-wide text-muted-foreground">Experience</Label>
                     <Select onValueChange={(v) => setValue("experience", v, { shouldValidate: true })}>
-                      <SelectTrigger className="h-11 w-full bg-muted/60 px-3.5">
+                      <SelectTrigger id="pandit-experience" className="h-11 w-full bg-muted/60 px-3.5">
                         <SelectValue placeholder="Years of experience" />
                       </SelectTrigger>
                       <SelectContent>

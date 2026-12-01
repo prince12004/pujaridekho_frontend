@@ -18,8 +18,8 @@ export function Breadcrumb({
     <nav aria-label="Breadcrumb" className={cn("flex items-center text-sm", className)}>
       <ol className="flex flex-wrap items-center gap-1.5">
         <li className="flex items-center gap-1.5">
-          <Link href="/" className="flex items-center text-muted-foreground transition-colors hover:text-primary">
-            <Home size={14} />
+          <Link href="/" aria-label="Home" className="flex items-center text-muted-foreground transition-colors hover:text-primary">
+            <Home size={14} aria-hidden />
           </Link>
           <ChevronRight size={13} className="text-muted-foreground/50" />
         </li>

@@ -263,7 +263,7 @@ export function SeoLandingPage({
             <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {page.reviews.map((review, i) => (
                 <figure key={i} className="rounded-2xl border border-border bg-card p-5">
-                  <div className="flex gap-0.5 text-accent" aria-label={`${review.rating} out of 5`}>
+                  <div className="flex gap-0.5 text-accent" role="img" aria-label={`${review.rating} out of 5`}>
                     {Array.from({ length: 5 }, (_, s) => (
                       <Star key={s} size={15} className={s < review.rating ? "fill-current" : "opacity-25"} />
                     ))}
