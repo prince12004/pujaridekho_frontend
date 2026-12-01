@@ -7,6 +7,12 @@ import { env } from "@/lib/env";
 import { SERVER_API_URL } from "@/lib/server-env";
 import type { PublicBlogDetail } from "@/features/blog/api/use-blogs";
 
+// Pages are built on first visit and then served from the cache (ISR,
+// refreshed in the background) instead of being rendered on every request.
+export function generateStaticParams() {
+  return [];
+}
+
 const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1604881991720-f91add269bed?w=1600&auto=format&fit=crop";
 
 async function fetchBlog(slug: string): Promise<PublicBlogDetail | null> {
@@ -57,7 +63,9 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
           headline: post.title,
           description: post.excerpt,
           image: post.coverImage ?? FALLBACK_IMAGE,
-          datePublished: post.PublishedAt,
+          datePublished: post.publishedAt ?? post.createdAt,
+          ...(post.updatedAt ? { dateModified: post.updatedAt } : {}),
+          mainEntityOfPage: `${env.NEXT_PUBLIC_SITE_URL}/blog/${post.slug}`,
           author: { "@type": "Organization", name: post.author ?? "PujariDekho Team" },
           publisher: { "@type": "Organization", name: "PujariDekho" },
         }}
@@ -69,7 +77,7 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
         category={category ?? undefined}
         coverImage={post.coverImage ?? FALLBACK_IMAGE}
         author={post.author ?? "PujariDekho Team"}
-        date={post.PublishedAt ? new Date(post.PublishedAt).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) : ""}
+        date={post.publishedAt ? new Date(post.publishedAt).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) : ""}
         readTime={estimateReadTime(post.content)}
         content={post.content}
         previous={previous ? { label: "Previous", title: previous.title, href: `/blog/${previous.slug}` } : undefined}

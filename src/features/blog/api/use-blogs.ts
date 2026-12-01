@@ -10,7 +10,9 @@ export interface PublicBlog {
   coverImage?: string;
   author?: string;
   tags: string[];
-  PublishedAt?: string;
+  publishedAt?: string;
+  createdAt?: string;
+  updatedAt?: string;
   category?: { name: string; slug: string } | string;
 }
 

@@ -12,6 +12,7 @@ const UA = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.h
 const KEY_ROUTES = ["/", "/poojas", "/pandits", "/products", "/blog", "/about", "/contact", "/faq", "/seo-pages"];
 const REDIRECTS = [
   ["/about-us", "/about"],
+  ["/About-Us", "/about"], // uppercase legacy URL: one hop, not via /about-us
   ["/poojas/grah-pravesh-puja", "/poojas/griha-pravesh-puja"],
   ["/panditji-sector-62-noida", "/pandit-in-sector-62-noida"],
   ["/blogs/read/satyanarayan-pooja-in-noida-extension", "/blog/satyanarayan-pooja-in-noida-extension"],

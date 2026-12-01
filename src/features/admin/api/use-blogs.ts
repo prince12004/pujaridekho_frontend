@@ -12,7 +12,7 @@ export interface Blog {
   author?: string;
   tags: string[];
   status: "draft" | "published";
-  PublishedAt?: string;
+  publishedAt?: string;
 }
 
 export interface BlogListResult {

@@ -11,6 +11,12 @@ import { buildMetadata } from "@/lib/seo";
 import { env } from "@/lib/env";
 import { SERVER_API_URL } from "@/lib/server-env";
 
+// Pages are built on first visit and then served from the cache (ISR,
+// refreshed in the background) instead of being rendered on every request.
+export function generateStaticParams() {
+  return [];
+}
+
 const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1604882737625-4c4573c6e05f?w=900&auto=format&fit=crop";
 
 async function fetchProduct(slug: string) {

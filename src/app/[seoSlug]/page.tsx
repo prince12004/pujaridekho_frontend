@@ -7,6 +7,12 @@ import { siteConfig } from "@/lib/constants";
 import { fetchContactSettings, fetchSeoPage, fetchSeoSettings } from "@/features/seo-pages/api";
 import { SeoLandingPage } from "@/features/seo-pages/components/seo-landing-page";
 
+// Pages are built on first visit and then served from the cache (ISR,
+// refreshed in the background) instead of being rendered on every request.
+export function generateStaticParams() {
+  return [];
+}
+
 // Location / office / service landing pages managed in Admin → SEO
 // Management, served at the site root (e.g. /pandit-in-noida). Static
 // routes (/about, /blog …) always take precedence over this dynamic segment;

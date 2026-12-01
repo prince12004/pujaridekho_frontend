@@ -86,25 +86,23 @@ async function resolveLegacy(path: string): Promise<string | null> {
 export async function middleware(request: NextRequest) {
   if (!API_URL) return NextResponse.next();
   const path = request.nextUrl.pathname.replace(/\/+$/, "") || "/";
-  // All public URLs are lowercase; /POOJAS → /poojas instead of a 404.
-  if (path !== path.toLowerCase()) {
-    const target = new URL(path.toLowerCase(), request.nextUrl.origin);
-    target.search = request.nextUrl.search;
-    return NextResponse.redirect(target, 301);
-  }
-  const rules = await loadRules();
-  const rule = rules.get(path.toLowerCase());
-  if (!rule) {
-    const legacy = await resolveLegacy(path);
-    if (!legacy) return NextResponse.next();
-    const target = new URL(legacy, request.nextUrl.origin);
-    target.search = request.nextUrl.search;
-    return NextResponse.redirect(target, 301);
-  }
+  const lower = path.toLowerCase();
+  const redirect = (to: string, status: number) => {
+    const target = to.startsWith("http") ? new URL(to) : new URL(to, request.nextUrl.origin);
+    if (!to.startsWith("http")) target.search = request.nextUrl.search;
+    return NextResponse.redirect(target, status);
+  };
 
-  const target = rule.toPath.startsWith("http") ? new URL(rule.toPath) : new URL(rule.toPath, request.nextUrl.origin);
-  if (!rule.toPath.startsWith("http")) target.search = request.nextUrl.search;
-  return NextResponse.redirect(target, rule.statusCode);
+  // Retired / legacy URLs go straight to their replacement in one hop,
+  // even when typed in uppercase (/About-Us → /about, not via /about-us).
+  const rule = (await loadRules()).get(lower);
+  if (rule) return redirect(rule.toPath, rule.statusCode);
+  const legacy = await resolveLegacy(lower);
+  if (legacy) return redirect(legacy, 301);
+
+  // All public URLs are lowercase; /POOJAS → /poojas instead of a 404.
+  if (path !== lower) return redirect(lower, 301);
+  return NextResponse.next();
 }
 
 export const config = {

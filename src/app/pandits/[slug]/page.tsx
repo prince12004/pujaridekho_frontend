@@ -10,6 +10,12 @@ import { buildMetadata } from "@/lib/seo";
 import { env } from "@/lib/env";
 import { SERVER_API_URL } from "@/lib/server-env";
 
+// Pages are built on first visit and then served from the cache (ISR,
+// refreshed in the background) instead of being rendered on every request.
+export function generateStaticParams() {
+  return [];
+}
+
 interface PanditProfile {
   _id: string;
   slug: string;

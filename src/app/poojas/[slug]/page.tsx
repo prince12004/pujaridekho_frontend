@@ -23,6 +23,12 @@ import { env } from "@/lib/env";
 import { SERVER_API_URL } from "@/lib/server-env";
 import { ADVANCE_AMOUNT } from "@/lib/booking-fees";
 
+// Pages are built on first visit and then served from the cache (ISR,
+// refreshed in the background) instead of being rendered on every request.
+export function generateStaticParams() {
+  return [];
+}
+
 async function fetchPooja(slug: string) {
   const response = await fetch(`${SERVER_API_URL}/poojas/${slug}`, {
     next: { revalidate: 45 },
@@ -86,7 +92,9 @@ export default async function PoojaDetailPage({ params }: { params: Promise<{ sl
         data={{
           "@context": "https://schema.org",
           "@type": "Service",
+          name: pooja.name,
           serviceType: pooja.name,
+          url: pageUrl,
           provider: { "@type": "Organization", name: "PujariDekho" },
           areaServed: "Delhi NCR",
           offers: { "@type": "Offer", price: pooja.startingPrice, priceCurrency: "INR", url: pageUrl },
@@ -115,7 +123,7 @@ export default async function PoojaDetailPage({ params }: { params: Promise<{ sl
         <Container className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_380px]">
           <div>
             <div className="relative hidden h-[420px] overflow-hidden rounded-3xl lg:block">
-              <img src={headingImage} alt={pooja.name} className="h-full w-full object-cover" />
+              <img src={headingImage} alt={pooja.name} fetchPriority="high" className="h-full w-full object-cover" />
             </div>
             {galleryItems.length > 0 ? <PoojaGallery images={galleryItems} alt={pooja.name} /> : null}
 
