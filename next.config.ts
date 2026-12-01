@@ -6,6 +6,11 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // Images in /public were re-validated on every visit (max-age=0).
+        source: "/:file(.*\\.(?:png|jpg|jpeg|webp|avif|svg|ico))",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }],
+      },
+      {
         source: "/:path*",
         headers: [
           { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" },
@@ -27,6 +32,9 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    // Keep optimised images for 30 days (default 60s re-encodes them constantly).
+    minimumCacheTTL: 2592000,
+    qualities: [60, 75],
     // Largest variant 2048px (default 3840) — full-width banners stay sharp without huge downloads.
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
     formats: ["image/avif", "image/webp"],

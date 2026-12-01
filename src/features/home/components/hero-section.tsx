@@ -43,6 +43,7 @@ export function HeroSection({ stats }: { stats: SiteStats | null }) {
           alt="A PujariDekho pandit ji performing a puja at a family's home"
           fill
           priority
+          quality={60}
           className="object-cover object-center"
           sizes="100vw"
         />

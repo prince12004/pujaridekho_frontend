@@ -13,6 +13,8 @@ import { HOME_DESCRIPTION, HOME_TITLE } from "@/lib/constants";
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  // Only the admin panel uses monospace — don't make every visitor download it up front.
+  preload: false,
 });
 
 

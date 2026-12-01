@@ -7,8 +7,9 @@ export function LogoMark({ light = false, className }: { light?: boolean; classN
     <Image
       src="/brand/logo.png"
       alt="PujariDekho — Aapki Har Puja Ke Pujari"
-      width={640}
-      height={129}
+      // Rendered about 200px wide at most; larger values made phones download a 1920px logo.
+      width={192}
+      height={39}
       className={cn("h-10 w-auto shrink-0", className)}
       priority
     />

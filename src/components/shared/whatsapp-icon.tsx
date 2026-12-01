@@ -1,4 +1,6 @@
+import Image from "next/image";
+
 export function WhatsappIcon({ size = 16, className }: { size?: number; className?: string }) {
-  // eslint-disable-next-line @next/next/no-img-element -- tiny inline brand icon, next/image overhead isn't warranted here
-  return <img src="/whatsapp.png" alt="" width={size} height={size} className={className} />;
+  // next/image serves a few-KB resized copy and lazy-loads it (the source PNG is 40 KB).
+  return <Image src="/whatsapp.png" alt="" width={size} height={size} className={className} />;
 }

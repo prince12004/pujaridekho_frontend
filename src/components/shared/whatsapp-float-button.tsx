@@ -12,7 +12,7 @@ export function WhatsappFloatButton() {
       aria-label="Chat with us on WhatsApp"
       className="fixed bottom-20 right-4 z-40 flex h-14 w-14 items-center justify-center rounded-full shadow-lg transition-transform hover:scale-105 md:bottom-6 md:right-6"
     >
-      <Image src="/whatsapp.png" alt="" width={500} height={500} className="h-full w-full" />
+      <Image src="/whatsapp.png" alt="" width={56} height={56} className="h-full w-full" />
     </a>
   );
 }
