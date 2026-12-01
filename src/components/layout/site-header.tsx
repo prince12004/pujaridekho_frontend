@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useAfterLoad } from "@/hooks/use-after-load";
 import Link from "next/link";
 import { Search, ShoppingCart, User } from "lucide-react";
 import {
@@ -41,7 +42,9 @@ export function SiteHeader() {
   ].filter((col) => col.links.length > 0);
   const { isLoggedIn, mobile, openLogin } = useAuthModal();
   const { count: cartCount } = useCart();
-  const { data: poojaData } = usePoojas({ limit: 8 });
+  // The menu's puja links can wait until the page itself has loaded.
+  const pageLoaded = useAfterLoad();
+  const { data: poojaData } = usePoojas({ limit: 8 }, { enabled: pageLoaded });
   const poojas = poojaData?.items ?? [];
   const poojaColumns = [
     {

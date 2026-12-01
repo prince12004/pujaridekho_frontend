@@ -15,6 +15,7 @@ import { TestimonialsSection } from "@/features/home/components/testimonials-sec
 import { BlogSection } from "@/features/home/components/blog-section";
 import { FaqSection } from "@/features/home/components/faq-section";
 import { fetchSiteStats } from "@/features/home/site-stats";
+import { fetchPublic } from "@/lib/server-fetch";
 import { JsonLd } from "@/components/shared/json-ld";
 import { HOME_DESCRIPTION, HOME_TITLE, siteConfig } from "@/lib/constants";
 import type { Metadata } from "next";
@@ -29,7 +30,13 @@ export function generateMetadata(): Metadata {
 }
 
 export default async function Home() {
-  const stats = await fetchSiteStats();
+  const [stats, poojaList, cityList] = await Promise.all([
+    fetchSiteStats(),
+    fetchPublic<{ items: { name: string; slug: string }[] }>("/poojas?limit=100"),
+    fetchPublic<{ name: string }[]>("/cities"),
+  ]);
+  const heroPoojas = poojaList?.items.map((p) => ({ label: p.name, value: p.slug }));
+  const heroCities = cityList?.map((c) => c.name);
   const siteUrl = env.NEXT_PUBLIC_SITE_URL.replace(/\/+$/, "");
   // Official NAP — must match Google Business Profile and other listings exactly.
   const localBusiness = {
@@ -68,7 +75,7 @@ export default async function Home() {
     <>
       <JsonLd data={localBusiness} />
       <HomepageBannerStrip />
-      <HeroSection stats={stats} />
+      <HeroSection stats={stats} poojas={heroPoojas} cities={heroCities} />
       <TrustNumbers />
       <FeaturedPoojas />
       {/* <FestivalPoojasSection /> */}

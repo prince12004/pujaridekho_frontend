@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { CheckCircle2, Flame, Package, ShieldCheck, Star, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -9,6 +8,11 @@ import { usePublicCities } from "@/features/cities/api/use-cities";
 import { usePoojas } from "@/features/poojas/api/use-poojas";
 import { plus } from "@/features/home/stats-format";
 import type { SiteStats } from "@/features/home/site-stats";
+
+// The hero photo is the largest thing on screen. It is pre-encoded (public/hero)
+// so the server never has to convert it while a visitor waits.
+const HERO_WIDTHS = [640, 750, 1080];
+const heroSrcSet = (ext: "avif" | "webp") => HERO_WIDTHS.map((w) => `/hero/puja-setup-${w}.${ext} ${w}w`).join(", ");
 
 const heroPoints = [
   "Identity-verified, experienced pandits",
@@ -27,27 +31,40 @@ function buildHeroBadges(stats: SiteStats | null) {
   ].filter((b): b is { icon: typeof ShieldCheck; label: string; iconClassName: string } => !!b);
 }
 
-export function HeroSection({ stats }: { stats: SiteStats | null }) {
+export function HeroSection({
+  stats,
+  poojas,
+  cities,
+}: {
+  stats: SiteStats | null;
+  /** Booking-form options from the server; fetched in the browser only if missing. */
+  poojas?: BookingOption[];
+  cities?: string[];
+}) {
   const heroBadges = buildHeroBadges(stats);
-  const { data: poojasData } = usePoojas({ limit: 100 });
+  const { data: poojasData } = usePoojas({ limit: 100 }, { enabled: !poojas });
   const poojaOptions: BookingOption[] =
-    poojasData?.items.map((p) => ({ label: p.name, value: p.slug })) ?? [];
-  const { data: citiesData } = usePublicCities();
-  const cityNames = citiesData?.map((c) => c.name) ?? [];
+    poojas ?? poojasData?.items.map((p) => ({ label: p.name, value: p.slug })) ?? [];
+  const { data: citiesData } = usePublicCities({ enabled: !cities });
+  const cityNames = cities ?? citiesData?.map((c) => c.name) ?? [];
 
   return (
     <section id="book" className="relative overflow-hidden">
       <div className="absolute inset-0">
-        <Image
-          src="/hero/puja-setup.jpg"
-          alt="A PujariDekho pandit ji performing a puja at a family's home"
-          fill
-          priority
-          fetchPriority="high"
-          quality={60}
-          className="object-cover object-center"
-          sizes="100vw"
-        />
+        <picture>
+          <source type="image/avif" srcSet={heroSrcSet("avif")} sizes="100vw" />
+          <source type="image/webp" srcSet={heroSrcSet("webp")} sizes="100vw" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- pre-encoded files, see HERO_WIDTHS */}
+          <img
+            src="/hero/puja-setup.jpg"
+            alt="A PujariDekho pandit ji performing a puja at a family's home"
+            width={1080}
+            height={1080}
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+          />
+        </picture>
         <div className="absolute inset-0 bg-gradient-to-r from-brand-purple-deep via-brand-purple-deep/80 to-brand-purple-deep/30" />
         <div className="absolute inset-0 bg-gradient-to-t from-brand-purple-deep via-transparent to-brand-purple-deep/40" />
       </div>

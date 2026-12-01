@@ -49,6 +49,7 @@ export function MediaCardImage({
         fill
         className="object-cover transition-transform duration-500 group-hover:scale-105"
         sizes={sizes}
+        quality={60}
       />
       {overlay ? <div className="absolute inset-0 bg-gradient-to-t from-brand-purple-deep/55 via-transparent" /> : null}
       {badge ? <div className="absolute left-3 top-3">{badge}</div> : null}
