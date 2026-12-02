@@ -4,7 +4,6 @@ import { Container } from "@/components/shared/container";
 import { CtaBanner } from "@/components/shared/cta-banner";
 import { JsonLd, breadcrumbSchema } from "@/components/shared/json-ld";
 import { buildMetadata } from "@/lib/seo";
-import { images } from "@/lib/images";
 import { env } from "@/lib/env";
 import { ConsultationForm } from "@/features/consultation/components/consultation-form";
 
@@ -23,7 +22,6 @@ export default function ConsultationPage() {
                 title="Book a Consultation for Your Kundli & Muhurat"
                 description="Tell us what you need — Kundli review, muhurat selection, or Graha Shanti guidance — for a fixed ₹500 consultation fee."
                 breadcrumbItems={[{ label: "Consultation" }]}
-                image={images.bowlWoodenTable}
             />
 
             <section className="py-16 sm:py-20">

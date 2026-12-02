@@ -31,6 +31,7 @@ const testimonialSchema = z.object({
   rating: z.coerce.number().min(1).max(5),
   quote: z.string().min(1, "Quote is required"),
   photo: z.string().optional(),
+  reviewUrl: z.union([z.literal(""), z.string().url("Enter a full link starting with https://")]).optional(),
   featured: z.boolean().optional(),
   status: z.enum(["draft", "published"]),
 });
@@ -52,18 +53,18 @@ export default function TestimonialsPage() {
     formState: { errors, isSubmitting },
   } = useForm<z.input<typeof testimonialSchema>, unknown, z.infer<typeof testimonialSchema>>({
     resolver: zodResolver(testimonialSchema),
-    defaultValues: { name: "", location: "", rating: 5, quote: "", photo: "", featured: false, status: "draft" },
+    defaultValues: { name: "", location: "", rating: 5, quote: "", photo: "", reviewUrl: "", featured: false, status: "draft" },
   });
 
   const openCreate = () => {
     setEditing(null);
-    reset({ name: "", location: "", rating: 5, quote: "", photo: "", featured: false, status: "draft" });
+    reset({ name: "", location: "", rating: 5, quote: "", photo: "", reviewUrl: "", featured: false, status: "draft" });
     setDialogOpen(true);
   };
 
   const openEdit = (t: Testimonial) => {
     setEditing(t);
-    reset({ name: t.name, location: t.location ?? "", rating: t.rating, quote: t.quote, photo: t.photo ?? "", featured: t.featured, status: t.status });
+    reset({ name: t.name, location: t.location ?? "", rating: t.rating, quote: t.quote, photo: t.photo ?? "", reviewUrl: t.reviewUrl ?? "", featured: t.featured, status: t.status });
     setDialogOpen(true);
   };
 
@@ -182,7 +183,13 @@ export default function TestimonialsPage() {
               {errors.quote && <p className="text-xs text-destructive">{errors.quote.message}</p>}
             </div>
             <div className="space-y-1.5">
-              <Label>Photo</Label>
+              <Label>Google review link (optional)</Label>
+              <Input placeholder="https://g.page/r/…" {...register("reviewUrl")} />
+              {errors.reviewUrl && <p className="text-xs text-destructive">{errors.reviewUrl.message}</p>}
+              <p className="text-xs text-muted-foreground">Only add the link of a real review. Customers see it as &quot;View on Google&quot;.</p>
+            </div>
+            <div className="space-y-1.5">
+              <Label>Photo (only with the customer&apos;s permission)</Label>
               <SingleImageUpload value={watch("photo") ?? ""} onChange={(url) => setValue("photo", url)} />
             </div>
             <div className="flex items-center gap-4">

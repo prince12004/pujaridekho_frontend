@@ -22,7 +22,8 @@ export function PageBanner({
     <section className={cn("relative overflow-hidden bg-brand-purple-deep py-8 sm:py-12", className)}>
       {image ? (
         <div className="absolute inset-0">
-          <Image src={image} alt="" fill className="object-cover opacity-30" sizes="100vw" />
+          {/* Pre-encoded local files are served as they are (no server-side resizing). */}
+          <Image src={image} alt="" fill unoptimized={image.startsWith("/hero/")} className="object-cover opacity-30" sizes="100vw" />
           <div className="absolute inset-0 bg-gradient-to-r from-brand-purple-deep via-brand-purple-deep/90 to-brand-purple-deep/60" />
         </div>
       ) : (

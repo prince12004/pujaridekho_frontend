@@ -3,7 +3,7 @@ import { ArrowRight, Calendar } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { PublicBlog } from "@/features/blog/api/use-blogs";
 
-const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1604881991720-f91add269bed?w=1200&auto=format&fit=crop";
+const FALLBACK_IMAGE = "/hero/puja-setup.jpg";
 
 export function FeaturedBlogCard({ post }: { post: PublicBlog }) {
   const category = typeof post.category === "object" ? post.category?.name : post.category;

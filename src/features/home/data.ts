@@ -80,7 +80,7 @@ export const blogPosts: BlogPost[] = [
 ];
 
 export const faqItems: FaqItem[] = [
-  { question: "Are all pandits on PujariDekho verified?", answer: "Yes — every pandit undergoes identity verification, background checks and a review of their ritual experience before being listed on the platform." },
+  { question: "Are all pandits on PujariDekho verified?", answer: "Yes — before a pandit is listed, they submit identity documents that our team reviews, and have a verification call with us about their ritual experience and the pujas they perform." },
   { question: "Is puja samagri included in the price?", answer: "Samagri is optional. The puja price covers the pandit ji's service; while booking you can add the complete samagri kit for that ritual and it comes with the pandit ji. If you don't add it, the pandit ji shares the list in advance so you can arrange it yourself." },
   { question: "Which cities do you currently serve?", answer: "We currently serve Noida, Greater Noida (including Greater Noida West), Ghaziabad, Delhi and Gurugram — including localities such as Indirapuram, Vaishali, Dwarka and Rohini." },
   { question: "Can I reschedule or cancel my booking?", answer: "Yes, bookings can be rescheduled or cancelled free of charge up to 24 hours before the scheduled puja time. The ₹99 booking fee is non-refundable, except when we cannot provide a pandit." },

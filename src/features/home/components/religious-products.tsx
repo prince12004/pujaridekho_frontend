@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { MediaCard, MediaCardBody, MediaCardFooter, MediaCardImage } from "@/components/shared/media-card";
 import { SERVER_API_URL } from "@/lib/server-env";
 
-const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1604882737625-4c4573c6e05f?w=900&auto=format&fit=crop";
+const FALLBACK_IMAGE = "/hero/puja-setup.jpg";
 
 interface PublicProduct {
   _id: string;

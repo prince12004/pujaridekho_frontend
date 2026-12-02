@@ -11,7 +11,7 @@ import { useBlogCategories, useBlogs, type PublicBlog, type PublicBlogListResult
 import { useInfiniteScrollSentinel } from "@/lib/use-infinite-scroll";
 
 const POSTS_PER_PAGE = 6;
-const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1604881991720-f91add269bed?w=600&auto=format&fit=crop";
+const FALLBACK_IMAGE = "/hero/puja-setup.jpg";
 
 function categoryName(post: PublicBlog) {
   return typeof post.category === "object" ? post.category?.name : post.category;

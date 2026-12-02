@@ -16,6 +16,7 @@ interface PublicPandit {
   specializations: string[];
   experienceYears: number;
   rating: number;
+  reviewCount?: number;
   languages: string[];
   completedPoojas: number;
   slug?: string;
@@ -41,14 +42,20 @@ function initialsOf(name: string) {
 export async function TopPandits() {
   const pandits = await fetchTopPandits();
   if (pandits.length === 0) return null;
+  // "Top rated" only when real, approved reviews back it up.
+  const hasReviews = pandits.some((p) => p.rating > 0 && (p.reviewCount ?? 0) > 0);
 
   return (
     <section id="pandits" className="bg-muted/40 py-20 sm:py-15">
       <Container>
         <SectionHeading
           eyebrow="Meet Our Priests"
-          title="Top Rated Pandit Ji"
-          description="Every pandit is identity-verified, experienced and rated by the families they've served."
+          title={hasReviews ? "Top Rated Pandit Ji" : "Our Verified Pandit Ji"}
+          description={
+            hasReviews
+              ? "Our pandits are identity-verified and rated by the families they've served."
+              : "Every pandit is identity-verified by our team before being listed. Ratings will appear here as families review their pujas."
+          }
           action={
             <Button variant="outline" size="sm" className="font-ui font-bold sm:h-8 sm:px-2.5 sm:text-sm" asChild>
               <Link href="/pandits">View All Pandits</Link>
@@ -70,7 +77,6 @@ export async function TopPandits() {
                         width={64}
                         height={64}
                         className="h-16 w-16 rounded-full object-cover"
-                        unoptimized
                       />
                     ) : (
                       <MonogramAvatar initials={initialsOf(pandit.fullName)} seed={i} className="h-16 w-16 text-lg" />
@@ -96,16 +102,16 @@ export async function TopPandits() {
                   </div>
                   <div>
                     <div className="flex items-center gap-1 text-sm font-bold">
-                      {pandit.rating > 0 ? (
+                      {pandit.rating > 0 && (pandit.reviewCount ?? 0) > 0 ? (
                         <>
                           {pandit.rating.toFixed(1)} <StarRating rating={pandit.rating} size={13} />
                         </>
                       ) : (
-                        <span className="text-muted-foreground">New profile</span>
+                        <span className="text-muted-foreground">No reviews yet</span>
                       )}
                     </div>
                     <div className="text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
-                      Rating
+                      {(pandit.reviewCount ?? 0) > 0 ? `${pandit.reviewCount} review${pandit.reviewCount === 1 ? "" : "s"}` : "Rating"}
                     </div>
                   </div>
                 </div>

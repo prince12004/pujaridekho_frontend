@@ -2,6 +2,7 @@ import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { HorizontalScroller } from "@/components/shared/horizontal-scroller";
 import { ReviewCard } from "@/components/shared/review-card";
+import { siteConfig } from "@/lib/constants";
 import { SERVER_API_URL } from "@/lib/server-env";
 
 interface PublicTestimonial {
@@ -10,6 +11,8 @@ interface PublicTestimonial {
   location?: string;
   rating: number;
   quote: string;
+  photo?: string;
+  reviewUrl?: string;
 }
 
 async function fetchTestimonials(): Promise<PublicTestimonial[]> {
@@ -41,12 +44,28 @@ export async function TestimonialsSection() {
                 subtitle={testimonial.location ?? ""}
                 rating={testimonial.rating}
                 quote={testimonial.quote}
+                photo={testimonial.photo}
+                reviewUrl={testimonial.reviewUrl}
                 seed={i}
                 className="h-full"
               />
             </div>
           ))}
         </HorizontalScroller>
+
+        {siteConfig.googleReviewUrl ? (
+          <p className="mt-8 text-center text-sm text-muted-foreground">
+            Booked a puja with us?{" "}
+            <a
+              href={siteConfig.googleReviewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-primary hover:underline"
+            >
+              Share your experience on Google
+            </a>
+          </p>
+        ) : null}
       </Container>
     </section>
   );

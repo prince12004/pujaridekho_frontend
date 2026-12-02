@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Loader2, ShieldCheck } from "lucide-react";
 import { SearchBar } from "@/components/shared/search-bar";
@@ -30,10 +31,16 @@ function PanditPhoto({ photo, name }: { photo?: string; name: string }) {
     return (
         <div className="relative h-64 overflow-hidden bg-muted">
             {/* Whole photo, never cropped; a blurred copy fills the sides. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={photo} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={photo} alt={name} className="relative h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]" />
+            {/* Resized by the image optimiser: a tiny copy for the blur, a card-sized one for the photo. */}
+            <Image src={photo} alt="" aria-hidden fill sizes="48px" quality={40} className="scale-110 object-cover opacity-60 blur-xl" />
+            <Image
+              src={photo}
+              alt={name}
+              fill
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+              quality={65}
+              className="object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+            />
         </div>
     );
 }

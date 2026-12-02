@@ -17,7 +17,20 @@ export function PoojaCard({
   hrefBase = "/poojas",
   comingSoon = false,
 }: {
-  pooja: Pooja | { slug: string; name: string; duration?: string; location?: string; price: number; marketPrice?: number; image: string; tag?: string };
+  pooja:
+    | Pooja
+    | {
+        slug: string;
+        name: string;
+        duration?: string;
+        location?: string;
+        price: number;
+        marketPrice?: number;
+        image: string;
+        tag?: string;
+        /** More than one package: the price shown is the lowest one. */
+        startsFrom?: boolean;
+      };
   hrefBase?: string;
   comingSoon?: boolean;
 }) {
@@ -59,11 +72,14 @@ export function PoojaCard({
         <MediaCardFooter>
           <div>
             <div className="flex items-baseline gap-1.5">
+              {"startsFrom" in pooja && pooja.startsFrom ? (
+                <span className="text-[11px] font-semibold text-muted-foreground">From</span>
+              ) : null}
               <span className="font-heading text-lg text-secondary">₹{pooja.price.toLocaleString("en-IN")}</span>
               <span className="text-[11px] font-semibold text-muted-foreground">+ ₹{ADVANCE_AMOUNT} booking fee</span>
             </div>
             <div className="text-[11px] font-semibold text-muted-foreground">
-              Total ₹{(pooja.price + ADVANCE_AMOUNT).toLocaleString("en-IN")} · Samagri optional
+              {"startsFrom" in pooja && pooja.startsFrom ? "Starting total" : "Total"} ₹{(pooja.price + ADVANCE_AMOUNT).toLocaleString("en-IN")} · Samagri optional
             </div>
           </div>
           {comingSoon ? (

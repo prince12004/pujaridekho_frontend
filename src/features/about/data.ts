@@ -14,7 +14,7 @@ export const journeyItems: TimelineItem[] = [
     icon: BadgeCheck,
     title: "Verification Process & First Pandits",
     description:
-      "We built a structured verification process — identity, ritual experience and family references — and onboarded our first verified pandits.",
+      "We built a structured verification process — identity documents and a verification call about ritual experience — and onboarded our first verified pandits.",
   },
   {
     label: "2025–26",
@@ -51,14 +51,14 @@ export const visionPoints = [
 ];
 
 export const whyChooseAbout = [
-  { icon: ShieldCheck, title: "Verification, Not Just Listing", description: "Every pandit's identity, ritual experience and references are verified before they are assigned to a booking." },
+  { icon: ShieldCheck, title: "Verification, Not Just Listing", description: "Every pandit's identity documents and ritual experience are reviewed by our team before they are listed and assigned to a booking." },
   { icon: Handshake, title: "Fixed Price, No Renegotiation", description: "The price you see at booking is the price you pay — samagri is an optional add-on, priced upfront." },
   { icon: HeartHandshake, title: "Built Around Families", description: "From choosing the muhurat to the final aarti, every step is designed around the family performing the ritual." },
   { icon: Award, title: "Accountable Service", description: "Families rate every completed puja, and a backup pandit or reschedule is arranged if a pandit cannot attend." },
 ];
 
 export const aboutFaq = [
-  { question: "How does PujariDekho verify its pandits?", answer: "Every pandit submits identity documents and details of their ritual training and experience, which our team verifies. We also check references from families they have served before assigning them to bookings." },
+  { question: "How does PujariDekho verify its pandits?", answer: "Every pandit submits identity documents and details of their ritual training and experience, which our team reviews. A verification call then confirms their experience and the pujas they are comfortable performing before they are listed and assigned to bookings." },
   { question: "Is PujariDekho affiliated with any particular temple or sect?", answer: "No — we work with pandits across traditions (Vedic, Purohit, regional) and let families choose based on the specific ritual, language and tradition they need." },
   { question: "Can I trust the pricing shown on the platform?", answer: "Yes. The price shown at the time of booking is fixed — there are no hidden charges added afterward. Samagri is optional: you can bring your own or add our samagri kit, priced upfront." },
   { question: "How can my business or temple partner with PujariDekho?", answer: "Use the Get in Touch button in the Become a Partner section above or visit our Contact page. We work with samagri suppliers, temples and community organisations." },

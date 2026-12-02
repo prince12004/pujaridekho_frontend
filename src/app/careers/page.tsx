@@ -11,7 +11,6 @@ import { HiringProcess } from "@/features/careers/components/hiring-process";
 import { ApplyForm } from "@/features/careers/components/apply-form";
 import { careersFaq } from "@/features/careers/data";
 import { buildMetadata } from "@/lib/seo";
-import { images } from "@/lib/images";
 import { env } from "@/lib/env";
 
 export const metadata: Metadata = buildMetadata({
@@ -29,7 +28,6 @@ export default function CareersPage() {
         title="Help Build a More Trustworthy Way to Book a Pandit"
         description="We're a small team solving a problem we've personally struggled with — come solve it with us."
         breadcrumbItems={[{ label: "Careers" }]}
-        image={images.citySkyline}
       />
 
       <OpenPositions />

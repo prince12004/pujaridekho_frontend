@@ -35,15 +35,11 @@ const nextConfig: NextConfig = {
     // Keep optimised images for 30 days (default 60s re-encodes them constantly).
     minimumCacheTTL: 2592000,
     qualities: [60, 75],
-    // Largest variant 2048px (default 3840) — full-width banners stay sharp without huge downloads.
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
+    // Largest variant 1920px; the thumbnail sizes (512 etc.) serve card and avatar images.
+    deviceSizes: [640, 750, 828, 1080, 1280, 1920],
+    imageSizes: [64, 128, 256, 384, 512],
     formats: ["image/avif", "image/webp"],
     remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-
       // Cloudinary media
       {
         protocol: "https",
@@ -77,7 +73,7 @@ const nextConfig: NextConfig = {
       // Product and samagri photos shipped with the website (public/products, public/samagri),
       // stored as full URLs so the mobile app can load them too.
       ...["pujaridekho.com", "www.pujaridekho.com"].flatMap((hostname) =>
-        ["/products/**", "/samagri/**"].map((pathname) => ({ protocol: "https" as const, hostname, pathname })),
+        ["/products/**", "/samagri/**", "/hero/**", "/team/**"].map((pathname) => ({ protocol: "https" as const, hostname, pathname })),
       ),
     ],
   },

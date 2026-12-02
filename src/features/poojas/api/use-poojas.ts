@@ -8,6 +8,7 @@ export interface PublicPooja {
     shortDescription?: string;
     featuredImage?: string;
     startingPrice: number;
+    packages?: { name: string; price: number }[];
     marketPrice?: number;
     category?: { name: string; slug: string } | string;
 }

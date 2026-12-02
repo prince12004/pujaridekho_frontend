@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Award, BookOpen, CalendarCheck, Languages, MapPin, ShieldCheck, Star } from "lucide-react";
@@ -109,10 +110,8 @@ export default async function PanditProfilePage({ params }: { params: Promise<{ 
           <div className="relative aspect-[4/5] w-full max-w-[360px] overflow-hidden rounded-3xl border border-border bg-muted">
             {pandit.photo ? (
               <>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={pandit.photo} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl" />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={pandit.photo} alt={pandit.fullName} className="relative h-full w-full object-contain" />
+                <Image src={pandit.photo} alt="" aria-hidden fill sizes="48px" quality={40} className="scale-110 object-cover opacity-60 blur-xl" />
+                <Image src={pandit.photo} alt={pandit.fullName} fill priority sizes="(min-width: 1024px) 360px, 90vw" quality={70} className="object-contain" />
               </>
             ) : (
               <div className="flex h-full items-center justify-center bg-gradient-to-br from-primary/15 via-brand-gold/15 to-secondary/10">

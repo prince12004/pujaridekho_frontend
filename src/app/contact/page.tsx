@@ -10,7 +10,6 @@ import { OfficeInfo } from "@/features/contact/components/office-info";
 import { MapPlaceholder } from "@/features/contact/components/map-placeholder";
 import { contactFaq } from "@/features/contact/data";
 import { buildMetadata } from "@/lib/seo";
-import { images } from "@/lib/images";
 import { env } from "@/lib/env";
 import { siteConfig } from "@/lib/constants";
 
@@ -30,7 +29,6 @@ export default function ContactPage() {
         title="Get in Touch"
         description="Questions about a booking, a pandit, or becoming a partner — reach us however is easiest for you."
         breadcrumbItems={[{ label: "Contact" }]}
-        image={images.incenseSmoke}
       />
 
       <section className="py-20 sm:py-15">

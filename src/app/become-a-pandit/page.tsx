@@ -11,7 +11,6 @@ import { EarningsSection } from "@/features/become-a-pandit/components/earnings-
 import { RegistrationForm } from "@/features/become-a-pandit/components/registration-form";
 import { panditFaq } from "@/features/become-a-pandit/data";
 import { buildMetadata } from "@/lib/seo";
-import { images } from "@/lib/images";
 import { env } from "@/lib/env";
 
 export const metadata: Metadata = buildMetadata({
@@ -30,7 +29,6 @@ export default function BecomeAPanditPage() {
         title="Bring Your Practice to More Families"
         description="Join a verified network of 10+ pandits earning steady, fairly-priced bookings across Delhi NCR."
         breadcrumbItems={[{ label: "Become a Pandit" }]}
-        image={images.brassBells}
       />
 
       <BenefitsGrid />

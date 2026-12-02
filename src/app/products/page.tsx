@@ -7,7 +7,6 @@ import { ProductsListingClient } from "@/features/products/components/products-l
 import type { PublicProductListResult } from "@/features/products/api/use-products";
 import { fetchPublic } from "@/lib/server-fetch";
 import { buildMetadata } from "@/lib/seo";
-import { images } from "@/lib/images";
 import { env } from "@/lib/env";
 import { SERVER_API_URL } from "@/lib/server-env";
 
@@ -46,7 +45,6 @@ export default async function ProductsListingPage({ searchParams }: { searchPara
         title="Everything Your Puja Needs"
         description="Puja samagri kits, havan samagri, incense and other puja essentials — delivered to your door."
         breadcrumbItems={[{ label: "Products" }]}
-        image={images.brassBells}
       />
 
       <section className="py-16 sm:py-20">

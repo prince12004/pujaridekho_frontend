@@ -23,6 +23,7 @@ export function PoojasListingClient({ initialData }: { initialData?: PublicPooja
     duration?: string;
     location?: string;
     startingPrice?: number;
+    packages?: { price: number }[];
     marketPrice?: number;
     featuredImage?: string;
     tags?: string[];
@@ -97,6 +98,7 @@ export function PoojasListingClient({ initialData }: { initialData?: PublicPooja
                   marketPrice: pooja.marketPrice,
                   image: pooja.featuredImage ?? "",
                   tag: pooja.tags?.[0],
+                  startsFrom: (pooja.packages?.length ?? 0) > 1,
                 }}
               />
             </Reveal>

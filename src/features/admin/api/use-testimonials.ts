@@ -8,6 +8,7 @@ export interface Testimonial {
   rating: number;
   quote: string;
   photo?: string;
+  reviewUrl?: string;
   featured: boolean;
   status: "draft" | "published";
 }

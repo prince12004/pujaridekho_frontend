@@ -6,7 +6,6 @@ import { JsonLd, breadcrumbSchema, faqSchema } from "@/components/shared/json-ld
 import { FaqBrowser } from "@/features/faq/components/faq-browser";
 import { allFaqs } from "@/features/faq/data";
 import { buildMetadata } from "@/lib/seo";
-import { images } from "@/lib/images";
 import { env } from "@/lib/env";
 import { siteConfig } from "@/lib/constants";
 
@@ -27,7 +26,6 @@ export default function FaqPage() {
         title="Frequently Asked Questions"
         description="Everything families ask us before their first booking — organised by topic."
         breadcrumbItems={[{ label: "FAQ" }]}
-        image={images.brassBells}
       />
 
       <section className="py-20 sm:py-15">

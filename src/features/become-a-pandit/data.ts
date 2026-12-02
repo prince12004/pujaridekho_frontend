@@ -25,7 +25,7 @@ export const documentsRequired = [
 
 export const registrationSteps: TimelineItem[] = [
   { label: "Step 1", title: "Submit Your Application", description: "Fill out the registration form below with your experience, specialization and city." },
-  { label: "Step 2", title: "Document Verification", description: "Our team reviews your submitted documents and references — typically within 2–3 business days." },
+  { label: "Step 2", title: "Document Verification", description: "Our team reviews your submitted identity documents and details — typically within 2–3 business days." },
   { label: "Step 3", title: "Verification Call", description: "A short call to confirm your ritual experience, availability and the poojas you're comfortable performing." },
   { label: "Step 4", title: "Profile Goes Live", description: "Once approved, your verified profile appears to families searching in your city — you start receiving bookings." },
 ];

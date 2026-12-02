@@ -13,9 +13,11 @@ const KEY_ROUTES = ["/", "/poojas", "/pandits", "/products", "/blog", "/about", 
 const REDIRECTS = [
   ["/about-us", "/about"],
   ["/About-Us", "/about"], // uppercase legacy URL: one hop, not via /about-us
-  ["/poojas/grah-pravesh-puja", "/poojas/griha-pravesh-puja"],
   ["/panditji-sector-62-noida", "/pandit-in-sector-62-noida"],
   ["/blogs/read/satyanarayan-pooja-in-noida-extension", "/blog/satyanarayan-pooja-in-noida-extension"],
+  ["/blog/grah-pravesh-pooja-in-greater-noida", "/blog/griha-pravesh-pooja-in-greater-noida"],
+  ["/products/grah-pravesh-samagri-kit", "/products/griha-pravesh-samagri-kit"],
+  ["/poojas/grah-pravesh-puja", "/poojas/griha-pravesh-puja"],
 ];
 const PLACEHOLDERS = [/Loading (products|poojas|pujas|verified pandits|articles)/i, /Loading…<\/p>/];
 
@@ -52,6 +54,18 @@ async function auditPage(url) {
   else if (title.length > 70) add("warn", url, `long title (${title.length} chars)`);
   if (!description) add("error", url, "missing meta description");
   else if (description.length > 170) add("warn", url, `long description (${description.length} chars)`);
+  const og = (prop) => decode(meta(body, new RegExp(`<meta property="og:${prop}" content="([^"]*)"`, "i")));
+  const tw = (name) => decode(meta(body, new RegExp(`<meta name="twitter:${name}" content="([^"]*)"`, "i")));
+  const ogTitle = og("title"), ogUrl = og("url");
+  if (!noindex) {
+    if (!ogTitle) add("error", url, "missing og:title");
+    else if (!/pujaridekho/i.test(ogTitle)) add("warn", url, `og:title has no brand name: "${ogTitle}"`);
+    if (!og("description")) add("error", url, "missing og:description");
+    if (!og("image")) add("error", url, "missing og:image");
+    if (!ogUrl) add("error", url, "missing og:url");
+    else if (canonical && ogUrl.replace(/\/$/, "") !== canonical.replace(/\/$/, "")) add("warn", url, `og:url (${ogUrl}) differs from canonical (${canonical})`);
+    if (!tw("title")) add("warn", url, "missing twitter:title");
+  }
   if (!noindex) {
     if (!canonical) add("error", url, "missing canonical");
     else if (!canonical.startsWith("https://")) add("error", url, `canonical not absolute https: ${canonical}`);
@@ -65,7 +79,7 @@ async function auditPage(url) {
   if (noAlt) add("warn", url, `${noAlt} <img> without alt attribute`);
   for (const p of PLACEHOLDERS) if (p.test(body)) add("error", url, `initial HTML shows a loading placeholder (${p.source})`);
   const links = [...body.matchAll(/href="(\/[^"#?]*)"/g)].map((m) => m[1]).filter((h) => !h.startsWith("/_next") && !/\.(png|jpe?g|svg|ico|webp|css|js)$/.test(h));
-  return { url, title, description, canonical, noindex, links };
+  return { url, title, description, ogTitle, canonical, noindex, links };
 }
 
 async function pool(items, n, fn) {
@@ -100,7 +114,7 @@ for (const p of pages) if (p.noindex && smUrls.some((u) => u.endsWith(p.url.repl
 
 // Duplicate titles / descriptions among indexable pages
 const indexable = pages.filter((p) => !p.noindex);
-for (const key of ["title", "description"]) {
+for (const key of ["title", "description", "ogTitle"]) {
   const seen = new Map();
   for (const p of indexable) if (p[key]) seen.set(p[key], [...(seen.get(p[key]) ?? []), p.url.replace(BASE, "") || "/"]);
   for (const [v, urls] of seen) if (urls.length > 1) add("warn", urls[0], `duplicate ${key} on ${urls.length} pages (${urls.slice(0, 4).join(", ")}): "${v.slice(0, 60)}"`);

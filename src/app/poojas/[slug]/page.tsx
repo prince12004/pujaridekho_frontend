@@ -139,6 +139,9 @@ export default async function PoojaDetailPage({ params }: { params: Promise<{ sl
               </div>
               <div className="text-right price_right">
                 {/* One fixed price only — no comparison "market price" or "% OFF". */}
+                {(pooja.packages ?? []).length > 1 ? (
+                  <div className="text-xs font-semibold text-muted-foreground">Starting from</div>
+                ) : null}
                 <div className="font-heading text-3xl text-secondary">₹{Number(pooja.startingPrice).toLocaleString("en-IN")}</div>
                 <div className="text-xs font-semibold text-muted-foreground">
                   {(pooja.packages ?? []).length > 1 ? "Basic package · " : ""}+ ₹{ADVANCE_AMOUNT} booking fee = ₹

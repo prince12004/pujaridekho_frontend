@@ -11,7 +11,6 @@ import { MissionVision } from "@/features/about/components/mission-vision";
 import { WhyChooseAbout } from "@/features/about/components/why-choose-about";
 import { JourneySection } from "@/features/about/components/journey-section";
 import { TeamSection } from "@/features/about/components/team-section";
-import { CustomerTrust } from "@/features/about/components/customer-trust";
 import { aboutFaq } from "@/features/about/data";
 import { fetchSiteStats, plus, stars } from "@/features/home/site-stats";
 import { buildMetadata } from "@/lib/seo";
@@ -20,9 +19,9 @@ import { env } from "@/lib/env";
 
 
 export const metadata: Metadata = buildMetadata({
-  title: "About Us",
+  title: "About Us – Verified Pandit Booking in Delhi NCR",
   description:
-    "PujariDekho connects families across Delhi NCR with verified, experienced pandits. Learn our story, mission and the team behind the platform.",
+    "PujariDekho helps families in Noida, Greater Noida, Ghaziabad, Delhi and Gurugram book verified pandit ji at fixed prices, with optional samagri. Our story and team.",
   path: "/about",
 });
 
@@ -55,7 +54,6 @@ export default async function AboutPage() {
       <WhyChooseAbout />
       <JourneySection />
       {aboutStats.length > 0 ? <StatsBand stats={aboutStats} /> : null}
-      <CustomerTrust />
       <TeamSection />
 
       <CtaBanner

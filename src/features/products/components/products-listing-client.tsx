@@ -12,7 +12,7 @@ import { useProductCategories, useProducts, type PublicProductListResult } from 
 import { useInfiniteScrollSentinel } from "@/lib/use-infinite-scroll";
 
 const PER_PAGE = 9;
-const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1604882737625-4c4573c6e05f?w=600&auto=format&fit=crop";
+const FALLBACK_IMAGE = "/hero/puja-setup.jpg";
 
 // The category comes from the server page (not useSearchParams), so the list renders
 // on the server instead of falling back to a loading placeholder.

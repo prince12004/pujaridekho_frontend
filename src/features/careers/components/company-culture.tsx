@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { Container } from "@/components/shared/container";
 import { Reveal } from "@/components/shared/reveal";
-import { images } from "@/lib/images";
 import { cultureValues } from "@/features/careers/data";
 
 export function CompanyCulture() {
@@ -10,7 +9,7 @@ export function CompanyCulture() {
       <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
         <Reveal delay={0.1} className="order-2 lg:order-1">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] shadow-lg">
-            <Image src={images.marigold} alt="Marigold flowers, a symbol of the culture we build around" fill className="object-cover" sizes="(min-width: 1024px) 40vw, 90vw" />
+            <Image src="/hero/puja-setup-1080.webp" alt="A PujariDekho pandit ji performing a puja at a family's home" fill className="object-cover" sizes="(min-width: 1024px) 40vw, 90vw" />
           </div>
         </Reveal>
         <Reveal className="order-1 lg:order-2">

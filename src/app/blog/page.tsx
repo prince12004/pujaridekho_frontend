@@ -8,7 +8,6 @@ import { BlogListingClient } from "@/features/blog/components/blog-listing-clien
 import type { PublicBlog, PublicBlogListResult } from "@/features/blog/api/use-blogs";
 import { fetchPublic } from "@/lib/server-fetch";
 import { buildMetadata } from "@/lib/seo";
-import { images } from "@/lib/images";
 import { env } from "@/lib/env";
 import { SERVER_API_URL } from "@/lib/server-env";
 
@@ -37,7 +36,6 @@ export default async function BlogListingPage() {
         title="The PujariDekho Blog"
         description="Vidhi guides, muhurat dates and festival explainers — written with pandits, not lorem ipsum."
         breadcrumbItems={[{ label: "Blog" }]}
-        image={images.marigold}
       />
 
       {featured && (

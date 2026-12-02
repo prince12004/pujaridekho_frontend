@@ -2,7 +2,6 @@ import Image from "next/image";
 import { ShieldCheck } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { Reveal } from "@/components/shared/reveal";
-import { images } from "@/lib/images";
 
 export function CompanyStory() {
   return (
@@ -46,8 +45,8 @@ export function CompanyStory() {
             />
             <div className="group relative aspect-[4/5] max-h-[560px] w-full overflow-hidden rounded-[1.75rem] shadow-[0_30px_60px_-30px_rgba(48,32,79,0.55)]">
               <Image
-                src={images.ganeshIdol}
-                alt="Ganesh idol decorated for a puja ceremony"
+                src="/hero/puja-setup-1080.webp"
+                alt="A PujariDekho pandit ji performing a puja at a family's home"
                 fill
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 sizes="(min-width: 1024px) 540px, 90vw"
@@ -60,8 +59,8 @@ export function CompanyStory() {
 
             <div className="absolute bottom-0 left-0 aspect-square w-[42%] overflow-hidden rounded-2xl border-[5px] border-background shadow-xl">
               <Image
-                src={images.candlesCircleFloor}
-                alt="Diyas arranged in a flower rangoli"
+                src="/products/satyanarayan-katha-samagri-kit.jpg"
+                alt="Samagri items from a PujariDekho kit"
                 fill
                 className="object-cover"
                 sizes="(min-width: 1024px) 230px, 40vw"

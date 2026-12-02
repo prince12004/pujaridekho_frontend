@@ -13,7 +13,7 @@ export function generateStaticParams() {
   return [];
 }
 
-const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1604881991720-f91add269bed?w=1600&auto=format&fit=crop";
+const FALLBACK_IMAGE = "/hero/puja-setup.jpg";
 
 async function fetchBlog(slug: string): Promise<PublicBlogDetail | null> {
   const response = await fetch(`${SERVER_API_URL}/blogs/${slug}`, { next: { revalidate: 45 } });
