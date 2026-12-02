@@ -22,6 +22,8 @@ const REDIRECTS = [
 const PLACEHOLDERS = [/Loading (products|poojas|pujas|verified pandits|articles)/i, /Loading…<\/p>/];
 
 const issues = [];
+// One optimised-image URL per (quality, source host) — enough to catch a setting the image server rejects.
+const imageProbes = new Map();
 const add = (level, url, msg) => issues.push({ level, url: url.replace(BASE, "") || "/", msg });
 
 async function get(url, redirect = "follow") {
@@ -79,6 +81,14 @@ async function auditPage(url) {
   if (noAlt) add("warn", url, `${noAlt} <img> without alt attribute`);
   for (const p of PLACEHOLDERS) if (p.test(body)) add("error", url, `initial HTML shows a loading placeholder (${p.source})`);
   const links = [...body.matchAll(/href="(\/[^"#?]*)"/g)].map((m) => m[1]).filter((h) => !h.startsWith("/_next") && !/\.(png|jpe?g|svg|ico|webp|css|js)$/.test(h));
+  for (const m of body.matchAll(/\/_next\/image\?url=([^"\s]+)/g)) {
+    const raw = m[0].replace(/&amp;/g, "&");
+    const q = raw.match(/[?&]q=(\d+)/)?.[1] ?? "?";
+    let host = "local";
+    try { host = new URL(decodeURIComponent(raw.match(/url=([^&]+)/)[1]), "http://x").host; } catch {}
+    const key = `${q}|${host}`;
+    if (!imageProbes.has(key)) imageProbes.set(key, { raw, page: url });
+  }
   return { url, title, description, ogTitle, canonical, noindex, links };
 }
 
@@ -128,6 +138,15 @@ await pool(linkTargets, 8, async (l) => {
     if (res.status >= 400) add("error", l, `broken internal link (status ${res.status})`);
   } catch { /* network blip */ }
 });
+
+// The image optimiser must accept every quality / source host the pages use
+for (const [key, { raw, page }] of imageProbes) {
+  try {
+    const res = await fetch(BASE + raw, { headers: { accept: "image/webp,*/*", "user-agent": UA } });
+    if (!res.ok) add("error", page, `optimised image fails (${res.status}) for quality/host ${key}: ${(await res.text()).slice(0, 80)}`);
+    else await res.arrayBuffer();
+  } catch (e) { add("error", page, `optimised image request failed for ${key}: ${e.message}`); }
+}
 
 // Retired URLs must 301 straight to their replacement
 for (const [from, to] of REDIRECTS) {

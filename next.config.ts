@@ -34,7 +34,8 @@ const nextConfig: NextConfig = {
   images: {
     // Keep optimised images for 30 days (default 60s re-encodes them constantly).
     minimumCacheTTL: 2592000,
-    qualities: [60, 75],
+    // Every quality used in <Image quality={…}> must be listed, or that image 400s.
+    qualities: [40, 60, 65, 70, 75],
     // Largest variant 1920px; the thumbnail sizes (512 etc.) serve card and avatar images.
     deviceSizes: [640, 750, 828, 1080, 1280, 1920],
     imageSizes: [64, 128, 256, 384, 512],
