@@ -19,9 +19,9 @@ export const journeyItems: TimelineItem[] = [
   {
     label: "2025–26",
     icon: Trophy,
-    title: "200+ Pujas Completed",
+    title: "Hundreds of Pujas Completed",
     description:
-      "Crossed 200 pujas across Delhi NCR, with fixed and transparent pricing on every booking.",
+      "Pujas completed across Delhi NCR, with fixed and transparent pricing on every booking.",
   },
   {
     label: "2026",
