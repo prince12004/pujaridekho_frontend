@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
-import { CheckCircle2, Loader2, Pencil } from "lucide-react";
+import { CheckCircle2, Loader2, Pencil, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -29,6 +29,8 @@ import { useMuhurat } from "@/features/admin/api/use-muhurats";
 import { BOOKING_STATUS_LABELS, BOOKING_STATUSES, PAYMENT_METHODS } from "@/features/admin/lib/booking-status";
 import { getErrorMessage } from "@/features/admin/lib/get-error-message";
 import { ADVANCE_AMOUNT } from "@/components/shared/payment-option-selector";
+import { DeleteBookingDialog } from "@/features/admin/components/delete-booking-dialog";
+import { useAdminAuth } from "@/features/admin/auth/admin-auth-context";
 import { BookingRequestsCard } from "@/features/admin/components/booking-requests-card";
 import { getPaymentState, paymentStateBadgeClass, paymentStateLabel } from "@/features/admin/lib/payment-state";
 
@@ -51,6 +53,9 @@ interface EditFormValues {
 
 export default function BookingDetailPage() {
   const params = useParams<{ id: string }>();
+  const router = useRouter();
+  const { hasPermission } = useAdminAuth();
+  const [deleteOpen, setDeleteOpen] = useState(false);
   const { data: booking, isLoading } = useBooking(params.id);
   const { data: pandits } = usePandits({ verificationStatus: "verified", limit: ALL_RECORDS_LIMIT });
   const { data: muhurat } = useMuhurat(booking?.muhuratSlot?.muhurat);
@@ -223,6 +228,11 @@ export default function BookingDetailPage() {
             <Button size="sm" variant="outline" onClick={openEdit}>
               <Pencil /> Edit Booking
             </Button>
+            {hasPermission("bookings:delete") ? (
+              <Button size="sm" variant="outline" className="text-destructive hover:text-destructive" onClick={() => setDeleteOpen(true)}>
+                <Trash2 /> Delete
+              </Button>
+            ) : null}
           </div>
         }
       />
@@ -695,6 +705,11 @@ export default function BookingDetailPage() {
           </form>
         </DialogContent>
       </Dialog>
+      <DeleteBookingDialog
+        booking={deleteOpen ? { _id: booking._id, bookingId: booking.bookingId, customerName: booking.customerSnapshot?.name } : null}
+        onClose={() => setDeleteOpen(false)}
+        onDeleted={() => router.push("/admin/bookings")}
+      />
     </div>
   );
 }

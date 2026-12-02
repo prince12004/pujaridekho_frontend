@@ -221,3 +221,16 @@ export function useAddBookingNote() {
     },
   });
 }
+
+/** Permanently deletes a booking with no payment and no performed puja (the API refuses otherwise). */
+export function useDeleteBooking() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      await adminApiClient.delete(`/bookings/${id}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin", "bookings"] });
+    },
+  });
+}

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Eye, Loader2, Plus, Search } from "lucide-react";
+import { Eye, Loader2, Plus, Search, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -30,6 +30,8 @@ import {
   paymentStateLabel,
 } from "@/features/admin/lib/payment-state";
 import { IncompleteCheckouts } from "@/features/admin/components/incomplete-checkouts";
+import { DeleteBookingDialog, type BookingToDelete } from "@/features/admin/components/delete-booking-dialog";
+import { useAdminAuth } from "@/features/admin/auth/admin-auth-context";
 import { useHomeLeads } from "@/features/admin/api/use-leads";
 import { cn } from "@/lib/utils";
 
@@ -52,6 +54,8 @@ export default function BookingsListPage() {
   const [paymentState, setPaymentState] = useState("");
   const [view, setView] = useState<"bookings" | "incomplete">("bookings");
   const [page, setPage] = useState(1);
+  const [toDelete, setToDelete] = useState<BookingToDelete | null>(null);
+  const { hasPermission } = useAdminAuth();
   const { data, isLoading } = useBookings({
     search: search || undefined,
     status: status || undefined,
@@ -284,6 +288,17 @@ export default function BookingsListPage() {
                               <Eye /> View
                             </Link>
                           </Button>
+                          {hasPermission("bookings:delete") ? (
+                            <Button
+                              variant="ghost"
+                              size="icon-sm"
+                              aria-label={`Delete booking ${booking.bookingId}`}
+                              title="Delete booking"
+                              onClick={() => setToDelete({ _id: booking._id, bookingId: booking.bookingId, customerName: booking.customerSnapshot?.name })}
+                            >
+                              <Trash2 />
+                            </Button>
+                          ) : null}
                         </TableCell>
                       </TableRow>
                     ))}
@@ -296,6 +311,7 @@ export default function BookingsListPage() {
       </Card>
       </>
       )}
+      <DeleteBookingDialog booking={toDelete} onClose={() => setToDelete(null)} />
     </div>
   );
 }
