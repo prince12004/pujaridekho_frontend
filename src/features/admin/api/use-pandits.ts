@@ -13,6 +13,7 @@ export interface Pandit {
   verificationStatus: string;
   accountStatus: "active" | "inactive";
   featured: boolean;
+  displayOrder?: number | null;
   rating: number;
   completedPoojas: number;
 }

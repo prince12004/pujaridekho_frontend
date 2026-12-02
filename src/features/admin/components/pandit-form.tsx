@@ -28,6 +28,7 @@ const panditFormSchema = z.object({
   verificationStatus: z.enum(PANDIT_VERIFICATION_STATUSES),
   accountStatus: z.enum(["active", "inactive"]),
   featured: z.boolean().optional(),
+  displayOrder: z.string().optional(),
   rating: z.coerce.number().min(0).max(5).optional(),
   completedPoojas: z.coerce.number().min(0).optional(),
 });
@@ -73,6 +74,7 @@ export function PanditForm({ pandit }: { pandit?: Pandit }) {
       verificationStatus: (pandit?.verificationStatus as PanditFormValues["verificationStatus"]) ?? "application_pending",
       accountStatus: pandit?.accountStatus ?? "active",
       featured: pandit?.featured ?? false,
+      displayOrder: pandit?.displayOrder ? String(pandit.displayOrder) : "",
       rating: pandit?.rating ?? 0,
       completedPoojas: pandit?.completedPoojas ?? 0,
     },
@@ -85,6 +87,8 @@ export function PanditForm({ pandit }: { pandit?: Pandit }) {
         cities: fromCsv(values.cities),
         specializations: fromCsv(values.specializations),
         languages: fromCsv(values.languages),
+        // "" -> not ranked (null); otherwise a whole number from 1
+        displayOrder: values.displayOrder?.trim() ? Math.max(1, Math.round(Number(values.displayOrder))) : null,
       };
       if (pandit) {
         await updateMutation.mutateAsync({ id: pandit._id, input: payload });
@@ -169,6 +173,11 @@ export function PanditForm({ pandit }: { pandit?: Pandit }) {
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" {...register("featured")} /> Featured on homepage
             </label>
+          </div>
+          <div className="space-y-1.5">
+            <Label>Display order</Label>
+            <Input type="number" min={1} step={1} placeholder="1 = shown first" {...register("displayOrder")} />
+            <p className="text-xs text-muted-foreground">Order on the website (Pandit Ji page and homepage). Leave empty to show after the numbered pandits.</p>
           </div>
           <div className="space-y-1.5 md:col-span-2">
             <Label>Bio</Label>
