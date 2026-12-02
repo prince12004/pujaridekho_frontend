@@ -16,6 +16,8 @@ export interface Pandit {
   displayOrder?: number | null;
   rating: number;
   completedPoojas: number;
+  /** Phone contacts uploaded from the pandit app (only sent to admins allowed to see contacts). */
+  contactCount?: number;
 }
 
 export interface PanditListResult {
@@ -150,4 +152,52 @@ export function useConvertPanditApplication() {
       queryClient.invalidateQueries({ queryKey: ["admin", "pandits"] });
     },
   });
+}
+
+export interface PanditContact {
+  id: string;
+  name: string;
+  mobile: string;
+  uploadedAt: string;
+}
+
+export interface PanditContactsResult {
+  items: PanditContact[];
+  /** Matches for the current search. */
+  total: number;
+  /** All contacts saved for this pandit, whatever the search. */
+  totalSaved: number;
+  lastUploadedAt: string | null;
+  page: number;
+  limit: number;
+  totalPages: number;
+}
+
+/** Name + mobile numbers uploaded from the pandit's phone (needs the "pandit_contacts:view" permission). */
+export function usePanditContacts(id: string | undefined, params: { page?: number; search?: string }) {
+  return useQuery({
+    queryKey: ["admin", "pandit", id, "contacts", params],
+    queryFn: async () => {
+      const res = await adminApiClient.get<{ data: PanditContactsResult }>(`/pandits/${id}/contacts`, {
+        params: { page: params.page, search: params.search || undefined, limit: 25 },
+      });
+      return res.data.data;
+    },
+    enabled: !!id,
+    retry: false,
+    placeholderData: (previous) => previous,
+  });
+}
+
+/** Downloads every contact of the pandit as a CSV file. */
+export async function downloadPanditContactsCsv(id: string) {
+  const res = await adminApiClient.get(`/pandits/${id}/contacts/export`, { responseType: "blob" });
+  const disposition = String(res.headers["content-disposition"] ?? "");
+  const filename = disposition.match(/filename="([^"]+)"/)?.[1] ?? "pandit-contacts.csv";
+  const url = URL.createObjectURL(res.data as Blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
 }

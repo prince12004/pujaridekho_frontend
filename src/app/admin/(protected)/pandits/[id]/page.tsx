@@ -15,6 +15,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
 import { PanditForm } from "@/features/admin/components/pandit-form";
+import { PanditContactsCard } from "@/features/admin/components/pandit-contacts-card";
 import { usePandit, useSetPanditPassword } from "@/features/admin/api/use-pandits";
 import { useCrmInquiries, useUpdateCrmInquiry, computeCrmInquiryDue } from "@/features/admin/api/use-crm-inquiries";
 import { getErrorMessage } from "@/features/admin/lib/get-error-message";
@@ -142,6 +143,8 @@ export default function EditPanditPage() {
           )}
         </CardContent>
       </Card>
+
+      <PanditContactsCard panditId={params.id} panditName={pandit.fullName} />
 
       <Dialog open={passwordOpen} onOpenChange={setPasswordOpen}>
         <DialogContent>

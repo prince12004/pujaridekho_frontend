@@ -70,6 +70,7 @@ export default function PanditsListPage() {
                     <TableHead>Mobile</TableHead>
                     <TableHead>Cities</TableHead>
                     <TableHead>Rating</TableHead>
+                    {data?.items.some((p) => p.contactCount !== undefined) ? <TableHead>Contacts</TableHead> : null}
                     <TableHead>Verification</TableHead>
                     <TableHead className="text-right">Actions</TableHead>
                   </TableRow>
@@ -77,7 +78,7 @@ export default function PanditsListPage() {
                 <TableBody>
                   {data?.items.length === 0 && (
                     <TableRow>
-                      <TableCell colSpan={6} className="text-center text-muted-foreground">
+                      <TableCell colSpan={7} className="text-center text-muted-foreground">
                         No pandits found.
                       </TableCell>
                     </TableRow>
@@ -100,6 +101,11 @@ export default function PanditsListPage() {
                           <Star className="size-3.5 fill-brand-gold text-brand-gold" /> {pandit.rating.toFixed(1)}
                         </span>
                       </TableCell>
+                      {pandit.contactCount !== undefined ? (
+                        <TableCell className="text-muted-foreground">{pandit.contactCount.toLocaleString("en-IN")}</TableCell>
+                      ) : data?.items.some((p) => p.contactCount !== undefined) ? (
+                        <TableCell />
+                      ) : null}
                       <TableCell>
                         <Badge variant={pandit.verificationStatus === "verified" ? "default" : "outline"}>
                           {pandit.verificationStatus.replace(/_/g, " ")}
