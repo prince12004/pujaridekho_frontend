@@ -9,6 +9,7 @@ export interface MyBooking {
   festival?: { _id: string; name: string; featuredImage?: string };
   pandit?: { _id: string; fullName: string; mobile?: string; photo?: string; verificationStatus?: string } | null;
   package?: { name?: string; price?: number };
+  pujaItems?: { name: string; packageName?: string; quantity: number; subtotal: number }[];
   poojaDate: string;
   poojaTime?: string;
   city?: string;

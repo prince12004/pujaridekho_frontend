@@ -27,6 +27,8 @@ export interface BookingListItem {
   serviceType: string;
   pooja?: { _id: string; name: string; slug: string };
   festival?: { _id: string; name: string; slug: string };
+  /** The pujas of an offline booking; pricing.packagePrice is the sum of the subtotals. */
+  pujaItems?: { _id: string; pooja: string; name: string; packageName?: string; quantity: number; unitPrice: number; listPrice?: number; subtotal: number }[];
   pandit?: { _id: string; fullName: string; mobile: string } | null;
   poojaDate: string;
   poojaTime?: string;

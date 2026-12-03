@@ -128,7 +128,7 @@ export default function BookingDetailPage({ params }: { params: Promise<{ id: st
   return (
     <div className="space-y-6">
       <AccountPageHeader
-        title={booking.pooja?.name ?? booking.festival?.name ?? "Pooja Booking"}
+        title={booking.pujaItems?.length ? booking.pujaItems.map((p) => p.name).join(" + ") : (booking.pooja?.name ?? booking.festival?.name ?? "Pooja Booking")}
         description={`Booking #${booking.bookingId}`}
         actions={<Badge variant={badgeToneForStatus(booking.status)}>{BOOKING_STATUS_LABELS[booking.status] ?? booking.status}</Badge>}
       />
@@ -174,6 +174,14 @@ export default function BookingDetailPage({ params }: { params: Promise<{ id: st
             <DetailRow label="Address" value={booking.address ?? "—"} />
             {booking.gotra && <DetailRow label="Gotra" value={booking.gotra} />}
             {booking.package?.name && <DetailRow label="Package" value={booking.package.name} />}
+            {((booking.pujaItems?.length ?? 0) > 1 || (booking.pujaItems?.[0]?.quantity ?? 1) > 1) &&
+              booking.pujaItems!.map((p, i) => (
+                <DetailRow
+                  key={i}
+                  label={`Puja ${i + 1}`}
+                  value={`${p.name}${p.packageName ? ` · ${p.packageName}` : ""}${p.quantity > 1 ? ` × ${p.quantity}` : ""} — ₹${p.subtotal.toLocaleString("en-IN")}`}
+                />
+              ))}
             {booking.selectedSamagri.length > 0 && (
               <DetailRow label="Samagri" value={booking.selectedSamagri.map((s) => s.name).join(", ")} />
             )}

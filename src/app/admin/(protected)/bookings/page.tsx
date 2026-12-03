@@ -252,6 +252,14 @@ export default function BookingsListPage() {
                           {booking.pooja?.name ??
                             booking.festival?.name ??
                             booking.serviceType}
+                          {(booking.pujaItems?.length ?? 0) > 1 ? (
+                            <span
+                              className="ml-1.5 rounded-full bg-primary/10 px-1.5 py-0.5 text-[11px] font-semibold text-primary"
+                              title={booking.pujaItems!.map((p) => p.name).join(", ")}
+                            >
+                              +{booking.pujaItems!.length - 1} more
+                            </span>
+                          ) : null}
                         </TableCell>
                         <TableCell className="text-muted-foreground">
                           {new Date(booking.poojaDate).toLocaleDateString(

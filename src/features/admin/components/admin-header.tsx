@@ -79,7 +79,7 @@ export function AdminHeader({ onOpenMobileNav }: { onOpenMobileNav: () => void }
             <div className="relative hidden md:block">
               <Search className="absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder="Search poojas, pandits, bookings..."
+                placeholder="Search Poojas, Pandits, Bookings..."
                 className="w-56 pl-8"
                 value={searchQuery}
                 onChange={(e) => {

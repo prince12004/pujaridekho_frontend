@@ -88,7 +88,9 @@ export default function BookingDetailPage() {
     );
   }
 
-  const serviceName = booking.pooja?.name ?? booking.festival?.name ?? "—";
+  const serviceName = booking.pujaItems?.length
+    ? booking.pujaItems.map((p) => p.name).join(" + ")
+    : (booking.pooja?.name ?? booking.festival?.name ?? "—");
 
   const samagriCatalogue: { name: string; price: number }[] =
     booking.pooja?.samagriTemplate?.includedItems.map((item) => ({ name: item.itemName, price: item.estimatedPrice })) ??
@@ -319,7 +321,34 @@ export default function BookingDetailPage() {
                 )}
               </div>
 
-              {booking.package?.name && (
+              {(booking.pujaItems?.length ?? 0) > 0 && (
+                <div className="overflow-x-auto rounded-lg border border-border">
+                  <p className="px-3 pt-2 font-semibold">Pujas in this booking ({booking.pujaItems!.length})</p>
+                  <table className="w-full min-w-[480px] text-sm">
+                    <thead>
+                      <tr className="text-left text-xs text-muted-foreground">
+                        <th className="px-3 py-2 font-semibold">Puja</th>
+                        <th className="px-3 py-2 font-semibold">Package</th>
+                        <th className="px-3 py-2 text-right font-semibold">Qty</th>
+                        <th className="px-3 py-2 text-right font-semibold">Price</th>
+                        <th className="px-3 py-2 text-right font-semibold">Subtotal</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {booking.pujaItems!.map((p) => (
+                        <tr key={p._id} className="border-t border-border">
+                          <td className="px-3 py-2 font-medium">{p.name}</td>
+                          <td className="px-3 py-2 text-muted-foreground">{p.packageName ?? "—"}</td>
+                          <td className="px-3 py-2 text-right">{p.quantity}</td>
+                          <td className="px-3 py-2 text-right">₹{p.unitPrice.toLocaleString("en-IN")}</td>
+                          <td className="px-3 py-2 text-right font-semibold text-primary">₹{p.subtotal.toLocaleString("en-IN")}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              {booking.package?.name && !booking.pujaItems?.length && (
                 <div className="flex items-center justify-between rounded-lg border border-border px-3 py-2">
                   <span>
                     Package: <span className="font-semibold">{booking.package.name}</span>
@@ -674,7 +703,14 @@ export default function BookingDetailPage() {
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
               <div className="space-y-1.5">
                 <Label>Package price (₹)</Label>
-                <Input type="number" {...registerEdit("packagePrice", { valueAsNumber: true })} />
+                <Input
+                  type="number"
+                  {...registerEdit("packagePrice", { valueAsNumber: true })}
+                  readOnly={(booking.pujaItems?.length ?? 0) > 1 || (booking.pujaItems?.[0]?.quantity ?? 1) > 1}
+                />
+                {(booking.pujaItems?.length ?? 0) > 1 || (booking.pujaItems?.[0]?.quantity ?? 1) > 1 ? (
+                  <p className="text-xs text-muted-foreground">Total of the pujas in this booking. Use the discount to adjust the amount.</p>
+                ) : null}
               </div>
               <div className="space-y-1.5">
                 <Label>Market price (₹)</Label>
