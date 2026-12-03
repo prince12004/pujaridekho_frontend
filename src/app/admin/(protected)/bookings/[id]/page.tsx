@@ -276,7 +276,7 @@ export default function BookingDetailPage() {
             <CardContent className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
               <div>
                 <p className="text-xs text-muted-foreground">Name</p>
-                <p className="font-medium">{booking.customerSnapshot?.name}</p>
+                <p className="font-medium capitalize">{booking.customerSnapshot?.name}</p>
               </div>
               <div>
                 <p className="text-xs text-muted-foreground">Mobile</p>

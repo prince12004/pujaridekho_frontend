@@ -242,13 +242,13 @@ export default function BookingsListPage() {
                           {formatDateTime(booking.createdAt)}
                         </TableCell>
                         <TableCell>
-                          <div className="font-medium">{booking.customerSnapshot?.name}</div>
+                          <div className="font-medium capitalize">{booking.customerSnapshot?.name}</div>
                           <div className="text-xs text-muted-foreground">{booking.customerSnapshot?.mobile}</div>
                         </TableCell>
-                        <TableCell className="text-muted-foreground">
+                        <TableCell className="capitalize text-muted-foreground">
                           {booking.city ?? "—"}
                         </TableCell>
-                        <TableCell className="text-muted-foreground">
+                        <TableCell className="capitalize text-muted-foreground">
                           {booking.pooja?.name ??
                             booking.festival?.name ??
                             booking.serviceType}
