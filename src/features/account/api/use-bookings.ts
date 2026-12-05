@@ -32,6 +32,12 @@ export interface MyBooking {
     reachedOtpPlain?: string | null;
     reachedOtpVerified?: boolean;
     reachedAt?: string | null;
+    paymentMethod?: string | null;
+    paymentStatus?: string;
+    collectedAmount?: number;
+    companyDueAmount?: number;
+    depositStatus?: string;
+    completedAt?: string | null;
   };
 }
 

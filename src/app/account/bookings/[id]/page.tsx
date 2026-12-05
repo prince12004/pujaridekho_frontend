@@ -50,11 +50,12 @@ export default function BookingDetailPage({ params }: { params: Promise<{ id: st
   if (isError || !booking) return <AccountErrorState onRetry={() => refetch()} />;
 
   const booking_ = booking;
+  const panditPaymentCompleted = booking_.panditExecution?.paymentStatus === "verified";
   // Mirrors the backend's own definition of "counts toward paid" (payments.service.ts /
   // admin-bookings.service.ts): every non-failed payment, not just "success" —
   // keeps this in sync with booking.paymentStatus instead of drifting from it.
   const paidAmount = booking_.payments.filter((p) => p.status !== "failed").reduce((sum, p) => sum + p.amount, 0);
-  const balanceDue = Math.max((booking_.pricing?.finalAmount ?? 0) - paidAmount, 0);
+  const balanceDue = panditPaymentCompleted ? 0 : Math.max((booking_.pricing?.finalAmount ?? 0) - paidAmount, 0);
   const eligibleForRequest = ELIGIBLE_FOR_REQUEST.includes(booking_.status);
   const canReschedule = eligibleForRequest && !booking_.rescheduleRequest;
   const canCancel = eligibleForRequest && !booking_.cancelRequest;
@@ -238,6 +239,12 @@ export default function BookingDetailPage({ params }: { params: Promise<{ id: st
           <DetailRow label="Total Amount" value={formatCurrency(booking.pricing?.finalAmount)} />
           <DetailRow label="Paid" value={formatCurrency(paidAmount)} />
           <DetailRow label="Balance Due" value={formatCurrency(balanceDue)} />
+          {booking.panditExecution?.paymentMethod && (
+            <DetailRow
+              label="Payment to Pandit"
+              value={booking.panditExecution.paymentStatus === "verified" ? "Completed" : "Confirmation pending"}
+            />
+          )}
           {balanceDue > 0 && !["cancelled", "refunded", "refund_requested"].includes(booking.status) && (
             <Button onClick={handlePayBalance} disabled={isPaying} className="mt-1 font-ui font-bold">
               {isPaying ? "Redirecting..." : `Pay Balance ${formatCurrency(balanceDue)}`}
