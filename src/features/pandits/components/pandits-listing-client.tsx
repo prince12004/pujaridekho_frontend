@@ -45,6 +45,14 @@ function PanditPhoto({ photo, name }: { photo?: string; name: string }) {
     );
 }
 
+function ratingSummary(pandit: PublicPandit) {
+    const reviewCount = pandit.reviewCount ?? 0;
+    if (pandit.rating <= 0) return "Rating: —";
+    const source = reviewCount > 0 ? "Rating" : "Admin rating";
+    const reviews = reviewCount > 0 ? ` (${reviewCount} review${reviewCount === 1 ? "" : "s"})` : "";
+    return `${source}: ${pandit.rating.toFixed(1)} ★${reviews}`;
+}
+
 export function PanditsListingClient({ initialData }: { initialData?: PublicPanditListResult }) {
     const [search, setSearch] = useState("");
     const [page, setPage] = useState(1);
@@ -91,11 +99,7 @@ export function PanditsListingClient({ initialData }: { initialData?: PublicPand
                                         {pandit.cities.length > 0 && <div>Serves: {pandit.cities.join(", ")}</div>}
                                         {pandit.languages.length > 0 && <div>Languages: {pandit.languages.join(", ")}</div>}
                                         {pandit.experienceYears ? <div>Experience: {pandit.experienceYears} years</div> : null}
-                                        <div>
-                                            {pandit.rating > 0
-                                                ? `Rating: ${pandit.rating.toFixed(1)} ★ (${pandit.reviewCount} review${pandit.reviewCount === 1 ? "" : "s"})`
-                                                : "Rating: —"}
-                                        </div>
+                                        <div>{ratingSummary(pandit)}</div>
                                     </div>
                                     <MediaCardFooter>
                                         <Link href={`/pandits/${pandit.slug}`} className="flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline">

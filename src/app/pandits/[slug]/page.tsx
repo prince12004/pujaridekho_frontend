@@ -136,8 +136,12 @@ export default async function PanditProfilePage({ params }: { params: Promise<{ 
               <Stat icon={Award} label="Experience" value={pandit.experienceYears ? `${pandit.experienceYears} years` : "—"} />
               <Stat
                 icon={Star}
-                label="Rating"
-                value={pandit.reviewCount > 0 ? `${pandit.rating.toFixed(1)} ★ (${pandit.reviewCount})` : "—"}
+                label={pandit.reviewCount > 0 || pandit.rating === 0 ? "Rating" : "Admin rating"}
+                value={
+                  pandit.rating > 0
+                    ? `${pandit.rating.toFixed(1)} ★${pandit.reviewCount > 0 ? ` (${pandit.reviewCount})` : ""}`
+                    : "—"
+                }
               />
             </dl>
 

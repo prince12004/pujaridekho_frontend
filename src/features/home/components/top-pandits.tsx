@@ -99,16 +99,25 @@ export async function TopPandits() {
                   </div>
                   <div>
                     <div className="flex items-center gap-1 text-sm font-bold">
-                      {pandit.rating > 0 && (pandit.reviewCount ?? 0) > 0 ? (
+                      {pandit.rating > 0 ? (
                         <>
                           {pandit.rating.toFixed(1)} <StarRating rating={pandit.rating} size={13} />
+                          {(pandit.reviewCount ?? 0) > 0 && (
+                            <span className="text-xs font-medium text-muted-foreground">
+                              ({pandit.reviewCount})
+                            </span>
+                          )}
                         </>
                       ) : (
                         <span className="text-muted-foreground">—</span>
                       )}
                     </div>
                     <div className="text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
-                      {(pandit.reviewCount ?? 0) > 0 ? `${pandit.reviewCount} review${pandit.reviewCount === 1 ? "" : "s"}` : "Rating"}
+                      {(pandit.reviewCount ?? 0) > 0
+                        ? `${pandit.reviewCount} review${pandit.reviewCount === 1 ? "" : "s"}`
+                        : pandit.rating > 0
+                          ? "Admin rating"
+                          : "Rating"}
                     </div>
                   </div>
                 </div>
