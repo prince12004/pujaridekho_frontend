@@ -2,15 +2,17 @@
 
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Download, Loader2, Phone, Search, ShieldAlert } from "lucide-react";
+import { Download, Loader2, Phone, Search, ShieldAlert, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { AdminPagination } from "@/features/admin/components/admin-pagination";
-import { downloadPanditContactsCsv, usePanditContacts } from "@/features/admin/api/use-pandits";
+import { downloadPanditContactsCsv, useDeletePanditContacts, usePanditContacts } from "@/features/admin/api/use-pandits";
 import { getErrorMessage } from "@/features/admin/lib/get-error-message";
+import { useAdminAuth } from "@/features/admin/auth/admin-auth-context";
 
 const PAGE_SIZE = 25;
 
@@ -29,10 +31,14 @@ function formatMobile(mobile: string) {
  * exporting the list is recorded in the audit log.
  */
 export function PanditContactsCard({ panditId, panditName }: { panditId: string; panditName: string }) {
+  const { hasPermission } = useAdminAuth();
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [exporting, setExporting] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<{ contactId?: string; name?: string; all?: boolean } | null>(null);
+  const deleteContacts = useDeletePanditContacts();
+  const canManageContacts = hasPermission("pandits:manage");
 
   // Search after a short pause, from page 1.
   useEffect(() => {
@@ -58,6 +64,31 @@ export function PanditContactsCard({ panditId, panditName }: { panditId: string;
     }
   };
 
+  const onDelete = async () => {
+    if (!deleteTarget) return;
+    try {
+      const result = await deleteContacts.mutateAsync({
+        panditId,
+        contactId: deleteTarget.contactId,
+      });
+      toast.success(
+        deleteTarget.all
+          ? `${result.deletedCount} contact${result.deletedCount === 1 ? "" : "s"} deleted`
+          : "Contact deleted",
+      );
+      if (deleteTarget.all) {
+        setSearchInput("");
+        setSearch("");
+        setPage(1);
+      } else if (data?.items.length === 1 && page > 1) {
+        setPage((current) => current - 1);
+      }
+      setDeleteTarget(null);
+    } catch (err) {
+      toast.error(getErrorMessage(err, "Could not delete the contact"));
+    }
+  };
+
   return (
     <Card className="mt-4">
       <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3">
@@ -72,10 +103,17 @@ export function PanditContactsCard({ panditId, panditName }: { panditId: string;
           </p>
         </div>
         {data && data.totalSaved > 0 ? (
-          <Button variant="outline" size="sm" onClick={onExport} disabled={exporting}>
-            {exporting ? <Loader2 className="mr-2 size-4 animate-spin" /> : <Download className="mr-2 size-4" />}
-            Export CSV
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            {canManageContacts && (
+              <Button variant="destructive" size="sm" onClick={() => setDeleteTarget({ all: true })}>
+                <Trash2 className="mr-2 size-4" /> Delete all
+              </Button>
+            )}
+            <Button variant="outline" size="sm" onClick={onExport} disabled={exporting}>
+              {exporting ? <Loader2 className="mr-2 size-4 animate-spin" /> : <Download className="mr-2 size-4" />}
+              Export CSV
+            </Button>
+          </div>
         ) : null}
       </CardHeader>
       <CardContent>
@@ -117,12 +155,13 @@ export function PanditContactsCard({ panditId, panditName }: { panditId: string;
                     <TableHead>Name</TableHead>
                     <TableHead>Mobile</TableHead>
                     <TableHead>Uploaded</TableHead>
+                    {canManageContacts && <TableHead className="w-12" />}
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {data?.items.length === 0 ? (
                     <TableRow>
-                      <TableCell colSpan={4} className="text-center text-muted-foreground">
+                      <TableCell colSpan={canManageContacts ? 5 : 4} className="text-center text-muted-foreground">
                         No contacts match &quot;{search}&quot;.
                       </TableCell>
                     </TableRow>
@@ -137,6 +176,21 @@ export function PanditContactsCard({ panditId, panditName }: { panditId: string;
                         </a>
                       </TableCell>
                       <TableCell className="text-muted-foreground">{formatDateTime(c.uploadedAt)}</TableCell>
+                      {canManageContacts && (
+                        <TableCell>
+                          <Button
+                            type="button"
+                            size="icon"
+                            variant="ghost"
+                            aria-label={`Delete ${c.name}`}
+                            title={`Delete ${c.name}`}
+                            disabled={deleteContacts.isPending}
+                            onClick={() => setDeleteTarget({ contactId: c.id, name: c.name })}
+                          >
+                            <Trash2 className="size-4 text-destructive" />
+                          </Button>
+                        </TableCell>
+                      )}
                     </TableRow>
                   ))}
                 </TableBody>
@@ -146,6 +200,29 @@ export function PanditContactsCard({ panditId, panditName }: { panditId: string;
           </>
         )}
       </CardContent>
+      <Dialog open={deleteTarget !== null} onOpenChange={(open) => (!open ? setDeleteTarget(null) : undefined)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>
+              {deleteTarget?.all ? "Delete all pandit app contacts?" : `Delete ${deleteTarget?.name ?? "this contact"}?`}
+            </DialogTitle>
+            <DialogDescription>
+              {deleteTarget?.all
+                ? `This permanently deletes all ${data?.totalSaved ?? 0} contacts uploaded by ${panditName}. The pandit may upload them again from the app.`
+                : "This permanently deletes this contact from the pandit app contact list."}
+            </DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setDeleteTarget(null)} disabled={deleteContacts.isPending}>
+              Cancel
+            </Button>
+            <Button variant="destructive" onClick={onDelete} disabled={deleteContacts.isPending}>
+              {deleteContacts.isPending ? <Loader2 className="mr-2 size-4 animate-spin" /> : <Trash2 className="mr-2 size-4" />}
+              Delete
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </Card>
   );
 }

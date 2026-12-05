@@ -202,3 +202,18 @@ export async function downloadPanditContactsCsv(id: string) {
   a.click();
   URL.revokeObjectURL(url);
 }
+
+export function useDeletePanditContacts() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ panditId, contactId }: { panditId: string; contactId?: string }) => {
+      const path = `/pandits/${panditId}/contacts${contactId ? `/${contactId}` : ""}`;
+      const res = await adminApiClient.delete<{ data: { deletedCount: number } }>(path);
+      return res.data.data;
+    },
+    onSuccess: (_result, { panditId }) => {
+      queryClient.invalidateQueries({ queryKey: ["admin", "pandit", panditId, "contacts"] });
+      queryClient.invalidateQueries({ queryKey: ["admin", "pandits"] });
+    },
+  });
+}
