@@ -48,9 +48,8 @@ function PanditPhoto({ photo, name }: { photo?: string; name: string }) {
 function ratingSummary(pandit: PublicPandit) {
     const reviewCount = pandit.reviewCount ?? 0;
     if (pandit.rating <= 0) return "Rating: —";
-    const source = reviewCount > 0 ? "Rating" : "Admin rating";
     const reviews = reviewCount > 0 ? ` (${reviewCount} review${reviewCount === 1 ? "" : "s"})` : "";
-    return `${source}: ${pandit.rating.toFixed(1)} ★${reviews}`;
+    return `Rating: ${pandit.rating.toFixed(1)} ★${reviews}`;
 }
 
 export function PanditsListingClient({ initialData }: { initialData?: PublicPanditListResult }) {

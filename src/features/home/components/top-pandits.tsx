@@ -112,13 +112,7 @@ export async function TopPandits() {
                         <span className="text-muted-foreground">—</span>
                       )}
                     </div>
-                    <div className="text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
-                      {(pandit.reviewCount ?? 0) > 0
-                        ? `${pandit.reviewCount} review${pandit.reviewCount === 1 ? "" : "s"}`
-                        : pandit.rating > 0
-                          ? "Admin rating"
-                          : "Rating"}
-                    </div>
+                    <div className="text-[10px] font-bold uppercase tracking-wide text-muted-foreground">Rating</div>
                   </div>
                 </div>
 
