@@ -40,6 +40,7 @@ import {
   Store,
   FileCode2,
   BellRing,
+  Wallet,
 } from "lucide-react";
 
 export interface AdminNavItem {
@@ -153,6 +154,7 @@ export const ADMIN_NAV: AdminNavSection[] = [
     title: "Insights",
     items: [
       { label: "Reports", href: "/admin/reports", icon: BarChart3, permission: "reports:view" },
+      { label: "Collections & Settlements", href: "/admin/collections", icon: Wallet, permission: "finance:view" },
       { label: "Notifications", href: "/admin/notifications", icon: Bell },
       { label: "Push Notifications", href: "/admin/push", icon: BellRing, permission: "notifications:send" },
     ],

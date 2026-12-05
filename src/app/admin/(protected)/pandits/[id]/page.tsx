@@ -16,6 +16,7 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "
 import { AdminPageHeader } from "@/features/admin/components/page-header";
 import { PanditForm } from "@/features/admin/components/pandit-form";
 import { PanditContactsCard } from "@/features/admin/components/pandit-contacts-card";
+import { PanditFinancialDetails } from "@/features/admin/components/pandit-financial-details";
 import { usePandit, useSetPanditPassword } from "@/features/admin/api/use-pandits";
 import { useCrmInquiries, useUpdateCrmInquiry, computeCrmInquiryDue } from "@/features/admin/api/use-crm-inquiries";
 import { getErrorMessage } from "@/features/admin/lib/get-error-message";
@@ -89,6 +90,7 @@ export default function EditPanditPage() {
         }
       />
       <PanditForm pandit={pandit} />
+      <PanditFinancialDetails panditId={pandit._id} />
 
       <Card className="mt-4">
         <CardHeader>

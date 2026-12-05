@@ -31,6 +31,7 @@ const panditFormSchema = z.object({
   displayOrder: z.string().optional(),
   rating: z.coerce.number().min(0).max(5).optional(),
   completedPoojas: z.coerce.number().min(0).optional(),
+  commissionPercent: z.coerce.number().min(0).max(100).optional(),
 });
 
 type PanditFormValues = z.infer<typeof panditFormSchema>;
@@ -77,6 +78,7 @@ export function PanditForm({ pandit }: { pandit?: Pandit }) {
       displayOrder: pandit?.displayOrder ? String(pandit.displayOrder) : "",
       rating: pandit?.rating ?? 0,
       completedPoojas: pandit?.completedPoojas ?? 0,
+      commissionPercent: pandit?.commissionPercent ?? 0,
     },
   });
 
@@ -147,6 +149,11 @@ export function PanditForm({ pandit }: { pandit?: Pandit }) {
           <div className="space-y-1.5">
             <Label>Completed poojas</Label>
             <Input type="number" min={0} {...register("completedPoojas")} />
+          </div>
+          <div className="space-y-1.5">
+            <Label>Pandit&apos;s share (%)</Label>
+            <Input type="number" min={0} max={100} step={0.01} {...register("commissionPercent")} />
+            <p className="text-xs text-muted-foreground">Admin commission is calculated as the remainder of the puja amount.</p>
           </div>
           <div className="space-y-1.5">
             <Label>Rating (0–5)</Label>

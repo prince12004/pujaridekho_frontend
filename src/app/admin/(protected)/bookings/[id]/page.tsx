@@ -520,6 +520,16 @@ export default function BookingDetailPage() {
                     <span className="text-xs text-muted-foreground">{new Date(payment.recordedAt).toLocaleString("en-IN")}</span>
                   </div>
                 ))}
+                {booking.panditExecution?.paymentProofUrl && (
+                  <a
+                    className="inline-flex text-sm font-medium text-primary underline-offset-4 hover:underline"
+                    href={booking.panditExecution.paymentProofUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    View pandit-submitted payment proof
+                  </a>
+                )}
               </div>
 
               <div className="flex flex-wrap items-end gap-2 border-t border-border pt-3">

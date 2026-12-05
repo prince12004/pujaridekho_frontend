@@ -36,6 +36,7 @@ export interface BookingListItem {
   paymentStatus: string;
   lastPaymentAttemptStatus?: "initiated" | "success" | "failed" | null;
   paymentAttempts?: BookingPaymentAttempt[];
+  panditExecution?: { paymentProofUrl?: string | null };
   pricing?: Record<string, number | string | undefined>;
   bookingChannel: "online" | "offline";
   bookingSource: string;

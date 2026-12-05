@@ -16,6 +16,7 @@ export interface Pandit {
   displayOrder?: number | null;
   rating: number;
   completedPoojas: number;
+  commissionPercent?: number;
   /** Phone contacts uploaded from the pandit app (only sent to admins allowed to see contacts). */
   contactCount?: number;
 }
