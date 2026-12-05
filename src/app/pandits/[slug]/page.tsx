@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Award, BookOpen, CalendarCheck, Languages, MapPin, ShieldCheck, Star } from "lucide-react";
+import { Award, BookOpen, Languages, MapPin, ShieldCheck, Star } from "lucide-react";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { Container } from "@/components/shared/container";
 import { JsonLd, breadcrumbSchema } from "@/components/shared/json-ld";
@@ -29,7 +29,6 @@ interface PanditProfile {
   specializations: string[];
   cities: string[];
   serviceAreas?: string[];
-  completedPoojas: number;
   rating: number;
   reviewCount: number;
 }
@@ -135,11 +134,6 @@ export default async function PanditProfilePage({ params }: { params: Promise<{ 
 
             <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               <Stat icon={Award} label="Experience" value={pandit.experienceYears ? `${pandit.experienceYears} years` : "—"} />
-              <Stat
-                icon={CalendarCheck}
-                label="Pujas completed"
-                value={String(pandit.completedPoojas)}
-              />
               <Stat
                 icon={Star}
                 label="Rating"

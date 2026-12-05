@@ -65,19 +65,21 @@ export async function TopPandits() {
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {pandits.map((pandit, i) => (
             <Reveal key={pandit._id} delay={(i % 3) * 0.08}>
-              <div className="flex h-full flex-col gap-4 rounded-2xl border border-border bg-card p-6 shadow-sm transition-shadow hover:shadow-md">
+              <div className="flex h-full flex-col gap-4 rounded-2xl border border-l-4 border-border border-l-primary/65 bg-gradient-to-r from-primary/[0.025] via-card to-card p-6 shadow-sm transition-shadow hover:shadow-md">
                 <div className="flex items-center gap-4">
-                  <div className="relative">
+                  <div className="relative flex size-20 shrink-0 items-center justify-center">
+                    <span aria-hidden className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/20 via-brand-gold/30 to-secondary/15" />
+                    <span aria-hidden className="absolute inset-1 rounded-full border border-brand-gold/50" />
                     {pandit.photo ? (
                       <Image
                         src={pandit.photo}
                         alt={pandit.fullName}
                         width={64}
                         height={64}
-                        className="h-16 w-16 rounded-full object-cover"
+                        className="relative h-16 w-16 rounded-full border-2 border-card object-cover shadow-sm"
                       />
                     ) : (
-                      <MonogramAvatar initials={initialsOf(pandit.fullName)} seed={i} className="h-16 w-16 text-lg" />
+                      <MonogramAvatar initials={initialsOf(pandit.fullName)} seed={i} className="relative h-16 w-16 border-2 border-card text-lg shadow-sm" />
                     )}
                     <span className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-card bg-primary text-white">
                       <CheckCheck size={11} />
