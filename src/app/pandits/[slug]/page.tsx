@@ -137,7 +137,7 @@ export default async function PanditProfilePage({ params }: { params: Promise<{ 
               <Stat
                 icon={Star}
                 label="Rating"
-                value={pandit.reviewCount > 0 ? `${pandit.rating.toFixed(1)} ★ (${pandit.reviewCount})` : "No reviews yet"}
+                value={pandit.reviewCount > 0 ? `${pandit.rating.toFixed(1)} ★ (${pandit.reviewCount})` : "—"}
               />
             </dl>
 

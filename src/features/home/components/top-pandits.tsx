@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CheckCheck, MessageCircle } from "lucide-react";
+import { CheckCheck, MapPin } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Reveal } from "@/components/shared/reveal";
@@ -16,7 +16,7 @@ interface PublicPandit {
   experienceYears: number;
   rating: number;
   reviewCount?: number;
-  languages: string[];
+  cities: string[];
   slug?: string;
 }
 
@@ -65,7 +65,7 @@ export async function TopPandits() {
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {pandits.map((pandit, i) => (
             <Reveal key={pandit._id} delay={(i % 3) * 0.08}>
-              <div className="flex h-full flex-col gap-4 rounded-2xl border border-l-4 border-border border-l-primary/65 bg-gradient-to-r from-primary/[0.025] via-card to-card p-6 shadow-sm transition-shadow hover:shadow-md">
+              <div className="flex flex-col gap-4 rounded-2xl border border-l-4 border-border border-l-primary/65 bg-gradient-to-r from-primary/[0.025] via-card to-card p-5 shadow-sm transition-shadow hover:shadow-md">
                 <div className="flex items-center gap-4">
                   <div className="relative flex size-20 shrink-0 items-center justify-center">
                     <span aria-hidden className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/20 via-brand-gold/30 to-secondary/15" />
@@ -104,7 +104,7 @@ export async function TopPandits() {
                           {pandit.rating.toFixed(1)} <StarRating rating={pandit.rating} size={13} />
                         </>
                       ) : (
-                        <span className="text-muted-foreground">No reviews yet</span>
+                        <span className="text-muted-foreground">—</span>
                       )}
                     </div>
                     <div className="text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
@@ -113,14 +113,23 @@ export async function TopPandits() {
                   </div>
                 </div>
 
-                {pandit.languages.length > 0 && (
-                  <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
-                    <MessageCircle size={14} className="text-primary" /> {pandit.languages.join(", ")}
-                  </div>
-                )}
-
-                <div className="mt-auto flex justify-end">
-                  <Button size="sm" variant="outline" className="main_books font-ui font-bold" asChild>
+                <div className="mt-auto flex items-center justify-between gap-3 border-t border-dashed border-border pt-3">
+                  {pandit.cities.length > 0 ? (
+                    <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+                      <MapPin size={14} className="mr-1 shrink-0 text-primary" />
+                      {pandit.cities.slice(0, 2).map((city) => (
+                        <span key={city} className="rounded-full border border-border bg-muted/50 px-2.5 py-1 text-xs text-muted-foreground">
+                          {city}
+                        </span>
+                      ))}
+                      {pandit.cities.length > 2 && (
+                        <span className="px-1 py-1 text-xs font-semibold text-primary">+{pandit.cities.length - 2} areas</span>
+                      )}
+                    </div>
+                  ) : (
+                    <span aria-hidden className="flex-1" />
+                  )}
+                  <Button size="sm" variant="outline" className="main_books shrink-0 font-ui font-bold" asChild>
                     <Link href={pandit.slug ? `/pandits/${pandit.slug}` : "/pandits"}>View Profile</Link>
                   </Button>
                 </div>
