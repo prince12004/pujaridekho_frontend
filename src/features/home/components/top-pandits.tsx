@@ -87,9 +87,6 @@ export async function TopPandits() {
                   </div>
                   <div>
                     <h3 className="font-heading text-base leading-snug">{pandit.fullName}</h3>
-                    <p className="text-xs font-bold text-primary">
-                      {pandit.specializations.length > 0 ? pandit.specializations.join(", ") : "Verified Ritual Specialist"}
-                    </p>
                   </div>
                 </div>
 

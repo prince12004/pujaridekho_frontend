@@ -14,7 +14,7 @@ export interface SiteStats {
 
 export async function fetchSiteStats(): Promise<SiteStats | null> {
   try {
-    const res = await fetch(`${SERVER_API_URL}/stats`, { next: { revalidate: 600 } });
+    const res = await fetch(`${SERVER_API_URL}/stats`, { next: { revalidate: 60 } });
     if (!res.ok) return null;
     return (await res.json()).data as SiteStats;
   } catch {
