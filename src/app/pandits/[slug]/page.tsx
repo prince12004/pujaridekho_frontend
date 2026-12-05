@@ -137,8 +137,8 @@ export default async function PanditProfilePage({ params }: { params: Promise<{ 
               <Stat icon={Award} label="Experience" value={pandit.experienceYears ? `${pandit.experienceYears} years` : "—"} />
               <Stat
                 icon={CalendarCheck}
-                label="Pujas on PujariDekho"
-                value={pandit.completedPoojas > 0 ? String(pandit.completedPoojas) : "New"}
+                label="Pujas completed"
+                value={String(pandit.completedPoojas)}
               />
               <Stat
                 icon={Star}

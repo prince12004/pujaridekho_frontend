@@ -94,7 +94,7 @@ export function PanditsListingClient({ initialData }: { initialData?: PublicPand
                                         <div>
                                             {pandit.rating > 0
                                                 ? `Rating: ${pandit.rating.toFixed(1)} ★ (${pandit.reviewCount} review${pandit.reviewCount === 1 ? "" : "s"})`
-                                                : "New on PujariDekho — no reviews yet"}
+                                                : "No reviews yet"}
                                         </div>
                                     </div>
                                     <MediaCardFooter>
