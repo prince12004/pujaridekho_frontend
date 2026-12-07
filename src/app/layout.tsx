@@ -7,6 +7,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { SERVER_API_URL } from "@/lib/server-env";
 import { fetchContactSettings, fetchFooterGroups, fetchSeoSettings } from "@/features/seo-pages/api";
 import "./globals.css";
+import { NetworkStatus } from "@/components/shared/network-status";
 import { ClarityAnalytics } from "@/components/shared/clarity-analytics";
 import { HOME_DESCRIPTION, HOME_TITLE } from "@/lib/constants";
 
@@ -67,6 +68,7 @@ export default async function RootLayout({
             {children}
           </ConditionalPublicChrome>
           <Toaster />
+          <NetworkStatus />
         </AppProviders>
         <ClarityAnalytics />
       </body>
