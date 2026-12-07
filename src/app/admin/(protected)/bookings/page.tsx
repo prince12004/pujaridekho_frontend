@@ -30,6 +30,8 @@ import {
   paymentStateLabel,
 } from "@/features/admin/lib/payment-state";
 import { IncompleteCheckouts } from "@/features/admin/components/incomplete-checkouts";
+import { DateFilter, EMPTY_DATE_FILTER } from "@/features/admin/components/date-filter";
+import { dateRangeFor } from "@/features/admin/lib/date-presets";
 import { DeleteBookingDialog, type BookingToDelete } from "@/features/admin/components/delete-booking-dialog";
 import { useAdminAuth } from "@/features/admin/auth/admin-auth-context";
 import { useHomeLeads } from "@/features/admin/api/use-leads";
@@ -52,13 +54,18 @@ export default function BookingsListPage() {
   const [city, setCity] = useState("");
   const [pooja, setPooja] = useState("");
   const [paymentState, setPaymentState] = useState("");
-  const [view, setView] = useState<"bookings" | "incomplete">("bookings");
+  const [view, setView] = useState<"bookings" | "awaiting" | "incomplete">("bookings");
   const [page, setPage] = useState(1);
   const [toDelete, setToDelete] = useState<BookingToDelete | null>(null);
+  const [dates, setDates] = useState(EMPTY_DATE_FILTER);
+  const [dateField, setDateField] = useState<"poojaDate" | "createdAt">("poojaDate");
   const { hasPermission } = useAdminAuth();
   const { data, isLoading } = useBookings({
     search: search || undefined,
-    status: status || undefined,
+    status: view === "awaiting" ? undefined : status || undefined,
+    stage: view === "awaiting" ? "awaiting_payment" : "confirmed",
+    ...dateRangeFor(dates.preset, dates.from, dates.to),
+    dateField,
     bookingChannel: channel || undefined,
     city: city || undefined,
     pooja: pooja || undefined,
@@ -73,7 +80,7 @@ export default function BookingsListPage() {
     <div>
       <AdminPageHeader
         title="Bookings"
-        description="Every online and offline booking — paid or not — newest first."
+        description="Confirmed online and offline bookings, newest first. Enquiries are managed separately."
         actions={
           <Button asChild>
             <Link href="/admin/bookings/offline/new">
@@ -88,9 +95,23 @@ export default function BookingsListPage() {
           type="button"
           size="sm"
           variant={view === "bookings" ? "default" : "ghost"}
-          onClick={() => setView("bookings")}
+          onClick={() => {
+            setView("bookings");
+            setPage(1);
+          }}
         >
-          All Bookings{data ? ` (${data.total})` : ""}
+          Confirmed Bookings{data && view === "bookings" ? ` (${data.total})` : ""}
+        </Button>
+        <Button
+          type="button"
+          size="sm"
+          variant={view === "awaiting" ? "default" : "ghost"}
+          onClick={() => {
+            setView("awaiting");
+            setPage(1);
+          }}
+        >
+          Awaiting Payment{data && view === "awaiting" ? ` (${data.total})` : ""}
         </Button>
         <Button
           type="button"
@@ -128,7 +149,7 @@ export default function BookingsListPage() {
           className="h-8 rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none"
         >
           <option value="">All statuses</option>
-          {BOOKING_STATUSES.map((s) => (
+          {BOOKING_STATUSES.filter((s) => s !== "pending_payment").map((s) => (
             <option key={s} value={s}>
               {BOOKING_STATUS_LABELS[s]}
             </option>
@@ -191,6 +212,25 @@ export default function BookingsListPage() {
             </option>
           ))}
         </select>
+        <select
+          aria-label="Which date"
+          value={dateField}
+          onChange={(e) => {
+            setDateField(e.target.value as "poojaDate" | "createdAt");
+            setPage(1);
+          }}
+          className="h-8 rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none"
+        >
+          <option value="poojaDate">By pooja date</option>
+          <option value="createdAt">By booked-on date</option>
+        </select>
+        <DateFilter
+          value={dates}
+          onChange={(v) => {
+            setDates(v);
+            setPage(1);
+          }}
+        />
       </div>
 
       <Card>

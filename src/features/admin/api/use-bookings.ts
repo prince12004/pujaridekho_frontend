@@ -86,6 +86,10 @@ export function useBookings(
     city?: string;
     pooja?: string;
     paymentState?: string;
+  stage?: "confirmed" | "awaiting_payment";
+  dateField?: "poojaDate" | "createdAt";
+  from?: string;
+  to?: string;
     page?: number;
   } = {},
 ) {

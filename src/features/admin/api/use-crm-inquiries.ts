@@ -61,6 +61,10 @@ export interface CrmInquiriesParams {
   status?: string;
   assignedTo?: string;
   panditId?: string;
+  source?: string;
+  followUp?: string;
+  from?: string;
+  to?: string;
   page?: number;
   limit?: number;
 }
@@ -126,6 +130,31 @@ export function useDeleteCrmInquiry() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["crm", "inquiries"] });
+    },
+  });
+}
+
+export function useCreateCrmInquiry() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (input: Record<string, unknown>) => {
+      const res = await crmApiClient.post<{ data: { id: string } }>("/crm-inquiries", input);
+      return res.data.data;
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["crm", "inquiries"] }),
+  });
+}
+
+export function useConvertCrmInquiry() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const res = await crmApiClient.post<{ data: { bookingId: string; _id: string } }>(`/crm-inquiries/${id}/convert`);
+      return res.data.data;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["crm", "inquiries"] });
+      queryClient.invalidateQueries({ queryKey: ["admin", "bookings"] });
     },
   });
 }

@@ -69,6 +69,10 @@ export const ADMIN_NAV: AdminNavSection[] = [
     ],
   },
   {
+    title: "Enquiries",
+    items: [{ label: "Enquiries", href: "/admin/crm/inquiries", icon: Contact, permission: "crm:view" }],
+  },
+  {
     title: "Pujas",
     items: [
       { label: "All Pujas", href: "/admin/poojas", icon: Sparkles, permission: "poojas:view" },
@@ -90,13 +94,12 @@ export const ADMIN_NAV: AdminNavSection[] = [
     items: [
       { label: "Customers", href: "/admin/customers", icon: Users, permission: "customers:view" },
       { label: "Consultations", href: "/admin/consultations", icon: MessageCircleQuestion, permission: "consultations:manage" },
-      { label: "Homepage Enquiries", href: "/admin/leads", icon: Inbox, permission: "consultations:manage" },
+      { label: "Homepage Form Leads", href: "/admin/leads", icon: Inbox, permission: "consultations:manage" },
     ],
   },
   {
     title: "CRM",
     items: [
-      { label: "Inquiries / Leads", href: "/admin/crm/inquiries", icon: Contact, permission: "crm:view" },
       { label: "Salespeople", href: "/admin/crm/salespeople", icon: UserCog, permission: "crm:manage" },
     ],
   },

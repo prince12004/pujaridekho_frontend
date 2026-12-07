@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { AdminPagination, paginateClient } from "@/features/admin/components/admin-pagination";
+import { DeleteRecordButton } from "@/features/admin/components/delete-record-button";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
 import {
   useConvertPanditApplication,
@@ -121,6 +122,7 @@ export default function PanditApplicationsPage() {
                             <UserCheck /> Convert
                           </Button>
                         )}
+                        <DeleteRecordButton path={`/pandits/applications/${app._id}`} name={`the application of ${app.fullName}`} note="A pandit profile already created from it is not affected." />
                       </TableCell>
                     </TableRow>
                   ))}

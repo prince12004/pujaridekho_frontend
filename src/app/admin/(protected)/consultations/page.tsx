@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { ALL_RECORDS_LIMIT, AdminPagination, paginateClient } from "@/features/admin/components/admin-pagination";
+import { DeleteRecordButton } from "@/features/admin/components/delete-record-button";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
 import { useConsultations, useUpdateConsultation } from "@/features/admin/api/use-consultations";
 import { usePandits } from "@/features/admin/api/use-pandits";
@@ -84,12 +85,13 @@ export default function ConsultationsPage() {
                     <TableHead>Payment</TableHead>
                     <TableHead>Status</TableHead>
                     <TableHead>Assigned Pandit</TableHead>
+                    <TableHead className="text-right">Delete</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {consultations?.length === 0 && (
                     <TableRow>
-                      <TableCell colSpan={7} className="text-center text-muted-foreground">
+                      <TableCell colSpan={8} className="text-center text-muted-foreground">
                         No consultation requests yet.
                       </TableCell>
                     </TableRow>
@@ -131,6 +133,9 @@ export default function ConsultationsPage() {
                             </option>
                           ))}
                         </select>
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <DeleteRecordButton path={`/consultations/${c._id}`} name={`the consultation from ${c.name}`} />
                       </TableCell>
                     </TableRow>
                   ))}

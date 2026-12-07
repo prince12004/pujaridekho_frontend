@@ -5,6 +5,7 @@ import { Loader2, Inbox } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { AdminPagination, paginateClient } from "@/features/admin/components/admin-pagination";
+import { DeleteRecordButton } from "@/features/admin/components/delete-record-button";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
 import { useHomeLeads } from "@/features/admin/api/use-leads";
 
@@ -16,7 +17,7 @@ export default function HomeLeadsPage() {
   return (
     <div>
       <AdminPageHeader
-        title="Homepage Enquiries"
+        title="Homepage Form Leads"
         description="Everyone who submitted the 'Book Your Puja' form on the homepage."
       />
 
@@ -38,6 +39,7 @@ export default function HomeLeadsPage() {
                     <TableHead>Puja</TableHead>
                     <TableHead>Preferred Date</TableHead>
                     <TableHead>Submitted On</TableHead>
+                    <TableHead className="text-right">Delete</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -53,6 +55,9 @@ export default function HomeLeadsPage() {
                       </TableCell>
                       <TableCell className="text-muted-foreground">
                         {new Date(lead.createdAt).toLocaleString("en-IN")}
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <DeleteRecordButton path={`/leads/${lead._id}`} name={`the form submitted by ${lead.name}`} />
                       </TableCell>
                     </TableRow>
                   ))}

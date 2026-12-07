@@ -3,63 +3,73 @@
 import { useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
-import { Eye, Loader2, Search, Trash2 } from "lucide-react";
+import { Eye, Loader2, Plus, Search } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { DateFilter, EMPTY_DATE_FILTER } from "@/features/admin/components/date-filter";
+import { DeleteRecordButton } from "@/features/admin/components/delete-record-button";
+import { EnquiryFormDialog } from "@/features/admin/components/enquiry-form-dialog";
+import { useAdminAuth } from "@/features/admin/auth/admin-auth-context";
+import { dateRangeFor, istToday } from "@/features/admin/lib/date-presets";
+import { crmApiClient } from "@/lib/crm-api-client";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
-import { useCrmInquiries, useDeleteCrmInquiry } from "@/features/admin/api/use-crm-inquiries";
+import { useCrmInquiries } from "@/features/admin/api/use-crm-inquiries";
 import { useCrmSalespeople } from "@/features/admin/api/use-crm-salespeople";
-import { getErrorMessage } from "@/features/admin/lib/get-error-message";
 
 const STATUS_LABELS: Record<string, string> = {
-  inquiry: "Inquiry",
+  inquiry: "Open",
   confirmed: "Confirmed",
   notConverted: "Not Converted",
 };
 
 export default function CrmInquiriesPage() {
   const [search, setSearch] = useState("");
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState("inquiry");
   const [assignedTo, setAssignedTo] = useState("");
+  const [source, setSource] = useState("");
+  const [followUp, setFollowUp] = useState("");
+  const [dates, setDates] = useState(EMPTY_DATE_FILTER);
   const [page, setPage] = useState(1);
-  const [deleteTarget, setDeleteTarget] = useState<{ id: string; clientName: string } | null>(null);
+  const [adding, setAdding] = useState(false);
+  const canManage = useAdminAuth().hasPermission("crm:manage");
 
   const { data: salespeople } = useCrmSalespeople();
-  const deleteMutation = useDeleteCrmInquiry();
-
-  const onDelete = async () => {
-    if (!deleteTarget) return;
-    try {
-      await deleteMutation.mutateAsync(deleteTarget.id);
-      toast.success("Inquiry deleted");
-      setDeleteTarget(null);
-    } catch (err) {
-      toast.error(getErrorMessage(err));
-    }
-  };
   const { data, isLoading } = useCrmInquiries({
-    search: search || undefined,
+    search: search.trim() || undefined,
     status: status || undefined,
     assignedTo: assignedTo || undefined,
+    source: source || undefined,
+    followUp: followUp || undefined,
+    ...dateRangeFor(dates.preset, dates.from, dates.to),
     page,
     limit: 20,
   });
+  const today = istToday();
 
   const totalPages = data ? Math.max(1, Math.ceil(data.total / data.limit)) : 1;
 
   return (
     <div>
-      <AdminPageHeader title="CRM Inquiries" description="Leads worked by the sales team, from first inquiry through booking confirmation." />
+      <AdminPageHeader
+        title="Enquiries"
+        description="People asking about a puja. They reach Bookings only when you convert them."
+        actions={
+          canManage ? (
+            <Button onClick={() => setAdding(true)}>
+              <Plus /> Add Enquiry
+            </Button>
+          ) : undefined
+        }
+      />
 
       <div className="mb-4 flex flex-wrap gap-2">
         <div className="relative">
           <Search className="absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
           <Input
-            placeholder="Search by name / phone..."
+            placeholder="Search name / phone / puja..."
             className="w-64 pl-8"
             value={search}
             onChange={(e) => {
@@ -77,7 +87,7 @@ export default function CrmInquiriesPage() {
           className="h-8 rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none"
         >
           <option value="">All statuses</option>
-          <option value="inquiry">Inquiry</option>
+          <option value="inquiry">Open</option>
           <option value="confirmed">Confirmed</option>
           <option value="notConverted">Not Converted</option>
         </select>
@@ -97,6 +107,22 @@ export default function CrmInquiriesPage() {
             </option>
           ))}
         </select>
+        <select aria-label="Source" value={source} onChange={(e) => { setSource(e.target.value); setPage(1); }} className="h-8 rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none">
+          <option value="">All sources</option>
+          <option value="website">Website</option>
+          <option value="whatsapp">WhatsApp</option>
+          <option value="instagram">Instagram</option>
+          <option value="facebook">Facebook</option>
+          <option value="other">Phone / other</option>
+        </select>
+        <select aria-label="Follow-up" value={followUp} onChange={(e) => { setFollowUp(e.target.value); setPage(1); }} className="h-8 rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none">
+          <option value="">Any follow-up</option>
+          <option value="overdue">Follow-up overdue</option>
+          <option value="today">Follow-up today</option>
+          <option value="upcoming">Follow-up upcoming</option>
+          <option value="none">No follow-up set</option>
+        </select>
+        <DateFilter value={dates} onChange={(v) => { setDates(v); setPage(1); }} />
       </div>
 
       <Card>
@@ -113,7 +139,8 @@ export default function CrmInquiriesPage() {
                     <TableHead>Client</TableHead>
                     <TableHead>Phone</TableHead>
                     <TableHead>Puja</TableHead>
-                    <TableHead>Date</TableHead>
+                    <TableHead>Puja Date</TableHead>
+                    <TableHead>Follow-up</TableHead>
                     <TableHead>Status</TableHead>
                     <TableHead>Assigned To</TableHead>
                     <TableHead>Source</TableHead>
@@ -123,8 +150,8 @@ export default function CrmInquiriesPage() {
                 <TableBody>
                   {data?.data.length === 0 && (
                     <TableRow>
-                      <TableCell colSpan={8} className="text-center text-muted-foreground">
-                        No inquiries found.
+                      <TableCell colSpan={9} className="text-center text-muted-foreground">
+                        No enquiries found.
                       </TableCell>
                     </TableRow>
                   )}
@@ -139,6 +166,15 @@ export default function CrmInquiriesPage() {
                       <TableCell className="text-muted-foreground">{inquiry.pujaName}</TableCell>
                       <TableCell className="text-muted-foreground">
                         {inquiry.pujaDate ? new Date(inquiry.pujaDate).toLocaleDateString("en-IN") : "—"}
+                      </TableCell>
+                      <TableCell
+                        className={
+                          inquiry.status === "inquiry" && inquiry.nextCallDate && inquiry.nextCallDate.slice(0, 10) < today
+                            ? "font-medium text-destructive"
+                            : "text-muted-foreground"
+                        }
+                      >
+                        {inquiry.nextCallDate ? new Date(inquiry.nextCallDate).toLocaleDateString("en-IN") : "—"}
                       </TableCell>
                       <TableCell>
                         <Badge variant={inquiry.status === "confirmed" ? "default" : inquiry.status === "notConverted" ? "destructive" : "secondary"}>
@@ -159,14 +195,9 @@ export default function CrmInquiriesPage() {
                             <Eye /> View
                           </Link>
                         </Button>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="text-destructive hover:text-destructive"
-                          onClick={() => setDeleteTarget({ id: inquiry.id, clientName: inquiry.clientName })}
-                        >
-                          <Trash2 /> Delete
-                        </Button>
+                        {canManage ? (
+                          <DeleteRecordButton client={crmApiClient} path={`/crm-inquiries/${inquiry.id}`} name={`the enquiry from ${inquiry.clientName}`} />
+                        ) : null}
                       </TableCell>
                     </TableRow>
                   ))}
@@ -193,25 +224,7 @@ export default function CrmInquiriesPage() {
         </CardContent>
       </Card>
 
-      <Dialog open={Boolean(deleteTarget)} onOpenChange={(open) => !open && setDeleteTarget(null)}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Delete this inquiry?</DialogTitle>
-            <DialogDescription>
-              This permanently deletes {deleteTarget?.clientName}&apos;s inquiry, its linked Booking record (if confirmed), and any
-              pandit slot reservation. This cannot be undone.
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setDeleteTarget(null)}>
-              Cancel
-            </Button>
-            <Button variant="destructive" onClick={onDelete} disabled={deleteMutation.isPending}>
-              {deleteMutation.isPending ? "Deleting..." : "Delete"}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      {adding ? <EnquiryFormDialog onClose={() => setAdding(false)} /> : null}
     </div>
   );
 }

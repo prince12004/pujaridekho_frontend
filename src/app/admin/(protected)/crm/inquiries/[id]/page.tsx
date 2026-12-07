@@ -3,20 +3,25 @@
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { ArrowLeft, Loader2, Trash2 } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, Loader2, Pencil } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { ConvertEnquiryButton } from "@/features/admin/components/convert-enquiry-button";
+import { DeleteRecordButton } from "@/features/admin/components/delete-record-button";
+import { EnquiryFormDialog } from "@/features/admin/components/enquiry-form-dialog";
+import { useAdminAuth } from "@/features/admin/auth/admin-auth-context";
+import { crmApiClient } from "@/lib/crm-api-client";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
-import { useCrmInquiry, useUpdateCrmInquiry, useDeleteCrmInquiry } from "@/features/admin/api/use-crm-inquiries";
+import { useCrmInquiry, useUpdateCrmInquiry } from "@/features/admin/api/use-crm-inquiries";
 import { useCrmSalespeople } from "@/features/admin/api/use-crm-salespeople";
 import { useCrmActivityLogs } from "@/features/admin/api/use-crm-activity-log";
 import { getErrorMessage } from "@/features/admin/lib/get-error-message";
 
 const STATUS_LABELS: Record<string, string> = {
-  inquiry: "Inquiry",
+  inquiry: "Open",
   confirmed: "Confirmed",
   notConverted: "Not Converted",
 };
@@ -28,11 +33,11 @@ export default function CrmInquiryDetailPage() {
   const { data: salespeople } = useCrmSalespeople();
   const { data: activityLogs, isLoading: logsLoading } = useCrmActivityLogs(params.id);
   const updateMutation = useUpdateCrmInquiry();
-  const deleteMutation = useDeleteCrmInquiry();
 
   const [status, setStatus] = useState("");
   const [assignedTo, setAssignedTo] = useState("");
-  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const canManage = useAdminAuth().hasPermission("crm:manage");
 
   const [packagePrice, setPackagePrice] = useState("");
   const [samagriIncluded, setSamagriIncluded] = useState(false);
@@ -82,16 +87,6 @@ export default function CrmInquiryDetailPage() {
     }
   };
 
-  const onDelete = async () => {
-    try {
-      await deleteMutation.mutateAsync(inquiry.id);
-      toast.success("Inquiry deleted");
-      router.push("/admin/crm/inquiries");
-    } catch (err) {
-      toast.error(getErrorMessage(err));
-    }
-  };
-
   // Computed, never entered directly — the backend derives the same way on save.
   const computedTotal = Number(packagePrice || 0) + (samagriIncluded ? Number(samagriPrice || 0) : 0);
   const computedRemaining = Math.max(computedTotal - (tokenStatus === "received" ? Number(tokenAmount || 0) : 0), 0);
@@ -116,7 +111,7 @@ export default function CrmInquiryDetailPage() {
   return (
     <div>
       <Button variant="ghost" size="sm" className="mb-2" onClick={() => router.push("/admin/crm/inquiries")}>
-        <ArrowLeft /> Back to inquiries
+        <ArrowLeft /> Back to enquiries
       </Button>
 
       <AdminPageHeader
@@ -127,38 +122,31 @@ export default function CrmInquiryDetailPage() {
             <Badge variant={inquiry.status === "confirmed" ? "default" : inquiry.status === "notConverted" ? "destructive" : "secondary"}>
               {STATUS_LABELS[inquiry.status] ?? inquiry.status}
             </Badge>
-            <Button variant="outline" size="sm" className="text-destructive hover:text-destructive" onClick={() => setDeleteOpen(true)}>
-              <Trash2 /> Delete
-            </Button>
+            {canManage ? (
+              <>
+                <Button variant="outline" size="sm" onClick={() => setEditing(true)}>
+                  <Pencil /> Edit
+                </Button>
+                {!inquiry.websiteBookingId && inquiry.status !== "notConverted" ? <ConvertEnquiryButton enquiry={inquiry} /> : null}
+                <DeleteRecordButton
+                  client={crmApiClient}
+                  path={`/crm-inquiries/${inquiry.id}`}
+                  name={`the enquiry from ${inquiry.clientName}`}
+                  onDeleted={() => router.push("/admin/crm/inquiries")}
+                />
+              </>
+            ) : null}
           </div>
         }
       />
 
-      <Dialog open={deleteOpen} onOpenChange={setDeleteOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Delete this inquiry?</DialogTitle>
-            <DialogDescription>
-              This permanently deletes the inquiry{inquiry.websiteBookingId ? ", its linked Booking record, and any pandit slot reservation" : ""}.
-              This cannot be undone.
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setDeleteOpen(false)}>
-              Cancel
-            </Button>
-            <Button variant="destructive" onClick={onDelete} disabled={deleteMutation.isPending}>
-              {deleteMutation.isPending ? "Deleting..." : "Delete"}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      {editing ? <EnquiryFormDialog enquiry={inquiry} onClose={() => setEditing(false)} /> : null}
 
       <div className="grid gap-4 md:grid-cols-3">
         <div className="space-y-4 md:col-span-2">
           <Card>
             <CardHeader>
-              <CardTitle>Inquiry Details</CardTitle>
+              <CardTitle>Enquiry Details</CardTitle>
             </CardHeader>
             <CardContent className="space-y-2 text-sm">
               <Row label="Puja" value={inquiry.pujaName} />
@@ -166,11 +154,16 @@ export default function CrmInquiryDetailPage() {
               <Row label="Puja time" value={inquiry.pujaTime ?? "—"} />
               <Row label="Address" value={inquiry.address ?? "—"} />
               <Row label="Source" value={inquiry.source} />
-              <Row label="Notes" value={inquiry.notes ?? "—"} />
-              <Row label="Next call date" value={inquiry.nextCallDate ? new Date(inquiry.nextCallDate).toLocaleDateString("en-IN") : "—"} />
+              <Row label="Remarks" value={inquiry.notes ?? "—"} />
+              <Row label="Follow-up on" value={inquiry.nextCallDate ? new Date(inquiry.nextCallDate).toLocaleDateString("en-IN") : "—"} />
               <Row label="Total payment status" value={inquiry.totalAmountStatus} />
               <Row label="Transaction ID" value={inquiry.transactionId ?? "—"} />
-              <Row label="Website booking ID" value={inquiry.websiteBookingId ?? "—"} />
+              <Row label="Booking ID" value={inquiry.websiteBookingId ?? "Not converted yet"} />
+              {inquiry.websiteBookingId ? (
+                <Link href="/admin/bookings" className="inline-block text-primary">
+                  Open Bookings and search {inquiry.websiteBookingId}
+                </Link>
+              ) : null}
             </CardContent>
           </Card>
 
@@ -327,16 +320,21 @@ export default function CrmInquiryDetailPage() {
               <CardTitle>Status</CardTitle>
             </CardHeader>
             <CardContent>
-              <select
-                value={status}
-                onChange={(e) => onStatusChange(e.target.value)}
-                disabled={updateMutation.isPending}
-                className="h-9 w-full rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none"
-              >
-                <option value="inquiry">Inquiry</option>
-                <option value="confirmed">Confirmed</option>
-                <option value="notConverted">Not Converted</option>
-              </select>
+              {inquiry.status === "confirmed" ? (
+                <p className="text-sm text-muted-foreground">
+                  {inquiry.websiteBookingId ? "Converted. Manage it from Bookings." : "Marked confirmed, but no booking yet: use Convert to booking."}
+                </p>
+              ) : (
+                <select
+                  value={status}
+                  onChange={(e) => onStatusChange(e.target.value)}
+                  disabled={updateMutation.isPending || !canManage}
+                  className="h-9 w-full rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none"
+                >
+                  <option value="inquiry">Open</option>
+                  <option value="notConverted">Not Converted</option>
+                </select>
+              )}
             </CardContent>
           </Card>
 

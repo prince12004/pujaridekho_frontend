@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { AdminPagination, paginateClient } from "@/features/admin/components/admin-pagination";
+import { DeleteRecordButton } from "@/features/admin/components/delete-record-button";
 import { useHomeLeads } from "@/features/admin/api/use-leads";
 
 // Customers who filled the checkout form and pressed "Book Now" but never
@@ -60,6 +61,7 @@ export function IncompleteCheckouts() {
                     <TableHead>Pooja Date</TableHead>
                     <TableHead>Est. Amount</TableHead>
                     <TableHead>Status</TableHead>
+                    <TableHead className="text-right">Delete</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -105,6 +107,9 @@ export function IncompleteCheckouts() {
                             Not booked · Unpaid
                           </Badge>
                         )}
+                      </TableCell>
+                      <TableCell className="text-right">
+                        <DeleteRecordButton path={`/leads/${lead._id}`} name={`the checkout of ${lead.name}`} />
                       </TableCell>
                     </TableRow>
                   ))}

@@ -13,6 +13,8 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { DeleteRecordButton } from "@/features/admin/components/delete-record-button";
+import { crmApiClient } from "@/lib/crm-api-client";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
 import {
   type CrmSalesPerson,
@@ -142,6 +144,7 @@ export default function CrmSalespeoplePage() {
                       <Button variant="ghost" size="sm" onClick={() => toggleActive(sp)} disabled={updateMutation.isPending}>
                         {sp.active ? "Deactivate" : "Activate"}
                       </Button>
+                      <DeleteRecordButton client={crmApiClient} path={`/crm-salespeople/${sp.id}`} name={`the salesperson ${sp.name}`} />
                     </TableCell>
                   </TableRow>
                 ))}

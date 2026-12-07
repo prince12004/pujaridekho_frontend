@@ -14,6 +14,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { AdminPagination } from "@/features/admin/components/admin-pagination";
+import { DeleteRecordButton } from "@/features/admin/components/delete-record-button";
+import { useAdminAuth } from "@/features/admin/auth/admin-auth-context";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
 import { useCreateCustomer, useCustomers } from "@/features/admin/api/use-customers";
 import { getErrorMessage } from "@/features/admin/lib/get-error-message";
@@ -32,6 +34,7 @@ export default function CustomersPage() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const { data, isLoading } = useCustomers({ search: search || undefined, page });
   const createMutation = useCreateCustomer();
+  const isSuperAdmin = useAdminAuth().hasPermission("*");
 
   const {
     register,
@@ -89,12 +92,13 @@ export default function CustomersPage() {
                     <TableHead>Email</TableHead>
                     <TableHead>Status</TableHead>
                     <TableHead>Joined</TableHead>
+                    <TableHead className="text-right">Delete</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {data?.items.length === 0 && (
                     <TableRow>
-                      <TableCell colSpan={5} className="text-center text-muted-foreground">
+                      <TableCell colSpan={6} className="text-center text-muted-foreground">
                         No customers found.
                       </TableCell>
                     </TableRow>
@@ -109,6 +113,11 @@ export default function CustomersPage() {
                       </TableCell>
                       <TableCell className="text-muted-foreground">
                         {new Date(customer.createdAt).toLocaleDateString("en-IN")}
+                      </TableCell>
+                      <TableCell className="text-right">
+                        {isSuperAdmin ? (
+                          <DeleteRecordButton path={`/customers/${customer._id}`} name={`${customer.name} (${customer.mobile})`} note="Customers with bookings or orders are kept." />
+                        ) : null}
                       </TableCell>
                     </TableRow>
                   ))}
