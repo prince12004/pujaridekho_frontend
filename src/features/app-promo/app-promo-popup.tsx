@@ -7,13 +7,31 @@ import { promoVisible, useAppOffer } from "@/features/app-promo/use-app-offer";
 import { StoreButtons } from "@/features/app-promo/app-promo-banner";
 
 const SEEN_KEY = "pd_app_promo_seen";
-const QUIET_HOURS = 24;
 const DELAY_MS = 2000;
+
+const cookieName = `${SEEN_KEY}`;
+function dismissedFor(campaign: string) {
+  try {
+    if (localStorage.getItem(SEEN_KEY) === campaign) return true;
+  } catch {
+    /* storage blocked: fall through to the cookie */
+  }
+  return document.cookie.split("; ").some((c) => c === `${cookieName}=${encodeURIComponent(campaign)}`);
+}
+function rememberDismissed(campaign: string) {
+  try {
+    localStorage.setItem(SEEN_KEY, campaign);
+  } catch {
+    /* private mode */
+  }
+  document.cookie = `${cookieName}=${encodeURIComponent(campaign)}; max-age=31536000; path=/; SameSite=Lax`;
+}
 
 /**
  * Offer pop-up: appears about 2 seconds after the site opens, or as soon as the visitor
  * scrolls (whichever comes first). Centred card on desktop, bottom sheet on phones.
- * Shown once a day on the home and puja list pages.
+ * Once closed it stays closed for good (localStorage plus a one-year cookie), until the
+ * admin starts a new campaign in Settings.
  */
 export function AppPromoPopup() {
   const pathname = usePathname();
@@ -21,14 +39,11 @@ export function AppPromoPopup() {
   const [open, setOpen] = useState(false);
   const onPage = pathname === "/" || pathname === "/poojas";
   const eligible = onPage && promoVisible(offer, "popup");
+  const campaign = offer?.promo.campaignId || "1";
 
   useEffect(() => {
     if (!eligible) return;
-    try {
-      if (Date.now() - Number(localStorage.getItem(SEEN_KEY) ?? 0) < QUIET_HOURS * 3_600_000) return;
-    } catch {
-      return;
-    }
+    if (dismissedFor(campaign)) return;
     const show = () => setOpen(true);
     const timer = window.setTimeout(show, DELAY_MS);
     const onScroll = () => {
@@ -39,7 +54,7 @@ export function AppPromoPopup() {
       window.clearTimeout(timer);
       window.removeEventListener("scroll", onScroll);
     };
-  }, [eligible]);
+  }, [eligible, campaign]);
 
   useEffect(() => {
     if (!open) return;
@@ -51,11 +66,7 @@ export function AppPromoPopup() {
   if (!open || !offer) return null;
   function close() {
     setOpen(false);
-    try {
-      localStorage.setItem(SEEN_KEY, String(Date.now()));
-    } catch {
-      /* private mode: it will simply show again later */
-    }
+    rememberDismissed(campaign);
   }
   return (
     <div className="fixed inset-0 z-[95] flex items-end justify-center bg-black/50 p-3 md:items-center" onClick={close}>

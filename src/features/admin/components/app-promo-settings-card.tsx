@@ -93,6 +93,16 @@ export function AppPromoSettingsCard() {
             <Input id="promo-end" type="date" value={form.endDate ?? ""} onChange={(e) => set("endDate", e.target.value)} />
           </div>
           <div className="space-y-1.5 md:col-span-2">
+            <Label htmlFor="promo-campaign">Pop-up campaign</Label>
+            <div className="flex gap-2">
+              <Input id="promo-campaign" value={form.campaignId} onChange={(e) => set("campaignId", e.target.value)} />
+              <Button type="button" variant="outline" onClick={() => set("campaignId", String(Date.now()))}>
+                Show again to everyone
+              </Button>
+            </div>
+            <p className="text-xs text-muted-foreground">A visitor who closes the pop-up never sees it again. Press the button and save to start a new campaign, so it shows once more to everyone.</p>
+          </div>
+          <div className="space-y-1.5 md:col-span-2">
             <Label htmlFor="promo-scheme">App link start (for “Open in app”)</Label>
             <Input id="promo-scheme" value={form.deepLinkScheme} onChange={(e) => set("deepLinkScheme", e.target.value)} placeholder="pujaridekho://" />
             <p className="text-xs text-muted-foreground">Leave empty until the app team confirms the link the app opens. Puja pages then try the app first and fall back to the store.</p>

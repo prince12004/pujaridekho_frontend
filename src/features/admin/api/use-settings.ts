@@ -33,6 +33,7 @@ export interface AppPromoSettings {
   startDate?: string | null;
   endDate?: string | null;
   deepLinkScheme: string;
+  campaignId: string;
 }
 
 export interface AppPlatformSettings {

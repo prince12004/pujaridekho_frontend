@@ -20,6 +20,7 @@ export interface AppOffer {
     startDate?: string | null;
     endDate?: string | null;
     deepLinkScheme: string;
+    campaignId?: string;
   };
   stores: { android: string; ios: string };
 }
