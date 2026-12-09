@@ -14,11 +14,25 @@ export interface SiteSettings {
   maintenanceMode: boolean;
   maintenanceMessage: string;
   statsOffsets: { verifiedPandits: number; poojas: number; families: number };
+  appPromo?: AppPromoSettings;
   app: {
     android: AppPlatformSettings;
     ios: AppPlatformSettings;
     updateMessage: string;
   };
+}
+
+export interface AppPromoSettings {
+  enabled: boolean;
+  title: string;
+  description: string;
+  imageUrl: string;
+  googlePlayText: string;
+  appStoreText: string;
+  locations: string[];
+  startDate?: string | null;
+  endDate?: string | null;
+  deepLinkScheme: string;
 }
 
 export interface AppPlatformSettings {

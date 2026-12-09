@@ -1,3 +1,4 @@
+import { AppPromoBanner } from "@/features/app-promo/app-promo-banner";
 import type { Metadata } from "next";
 import { PageBanner } from "@/components/shared/page-banner";
 import { Container } from "@/components/shared/container";
@@ -30,6 +31,7 @@ export default async function PoojasListingPage() {
         image={images.ganeshIdol}
       />
 
+      <AppPromoBanner location="poojas" />
       <section className="py-16 sm:py-20">
         <Container>
           <PoojasListingClient initialData={initial} />

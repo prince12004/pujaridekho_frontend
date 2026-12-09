@@ -20,7 +20,7 @@ export interface MyBooking {
   specialInstructions?: string;
   status: string;
   paymentStatus: string;
-  pricing: { packagePrice?: number; marketPrice?: number; samagriCharges?: number; finalAmount?: number; advanceAmount?: number };
+  pricing: { couponCode?: string; couponDiscount?: number; discountComponent?: string; packagePrice?: number; marketPrice?: number; samagriCharges?: number; finalAmount?: number; advanceAmount?: number };
   payments: { amount: number; method: string; status: string; recordedAt: string }[];
   selectedSamagri: { name: string; price: number }[];
   timeline: { status: string; note?: string; changedAt: string }[];

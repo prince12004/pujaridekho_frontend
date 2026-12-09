@@ -263,6 +263,19 @@ export default function BookingDetailPage() {
                 <p className="font-medium capitalize">{booking.bookingSource.replace(/_/g, " ")}</p>
               </div>
               <div>
+                <p className="text-xs text-muted-foreground">Booked from</p>
+                <p className="font-medium">{{ website: "Website", android_app: "Android app", ios_app: "iOS app" }[booking.bookingPlatform ?? "website"] ?? booking.bookingPlatform}</p>
+              </div>
+              {booking.pricing?.couponCode ? (
+                <div>
+                  <p className="text-xs text-muted-foreground">Coupon</p>
+                  <p className="font-medium">
+                    {String(booking.pricing.couponCode)} · −₹{Number(booking.pricing.couponDiscount ?? 0).toLocaleString("en-IN")}
+                    <span className="ml-1 text-xs capitalize text-muted-foreground">({String(booking.pricing.discountComponent ?? "total")})</span>
+                  </p>
+                </div>
+              ) : null}
+              <div>
                 <p className="text-xs text-muted-foreground">Created</p>
                 <p className="font-medium">{new Date(booking.createdAt).toLocaleString("en-IN")}</p>
               </div>

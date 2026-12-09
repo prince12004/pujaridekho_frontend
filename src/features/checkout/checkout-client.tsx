@@ -6,13 +6,15 @@ import Link from "next/link";
 import { useForm, type FieldErrors } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
-import { CalendarDays, ChevronDown, ChevronUp, Loader2, MapPinned, Pencil, Sparkles, User, X } from "lucide-react";
+import { CalendarDays, ChevronDown, ChevronUp, Loader2, MapPinned, Pencil, Sparkles, Tag, User, X } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { PaymentOptionSelector, ADVANCE_AMOUNT, type PaymentOption } from "@/components/shared/payment-option-selector";
 import { BookingPolicyNote } from "@/components/shared/booking-policy-note";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { AppPromoBanner } from "@/features/app-promo/app-promo-banner";
 import { useAuthModal } from "@/providers/auth-modal-provider";
 import { useMuhuratsForDate } from "@/lib/muhurat";
 import { apiClient } from "@/lib/api-client";
@@ -36,6 +38,15 @@ async function captureCheckoutDetails(payload: Record<string, unknown>): Promise
     return undefined;
   }
 }
+
+interface AppliedCoupon {
+  code: string;
+  component: "total" | "pandit" | "samagri";
+  discount: number;
+  description: string | null;
+}
+
+const COUPON_LINE_LABEL = { total: "Coupon discount", pandit: "Pandit fee discount", samagri: "Samagri discount" } as const;
 
 function detailsSignature(details: CheckoutPrefill, extra: unknown[]) {
   return JSON.stringify([
@@ -157,6 +168,10 @@ export function CheckoutClient() {
   const [isEditing, setIsEditing] = useState(false);
   const [showSamagriDetails, setShowSamagriDetails] = useState(false);
   const checkoutLeadIdRef = useRef<string | undefined>(undefined);
+  const [couponInput, setCouponInput] = useState("");
+  const [coupon, setCoupon] = useState<AppliedCoupon | null>(null);
+  const [couponError, setCouponError] = useState("");
+  const [isApplyingCoupon, setIsApplyingCoupon] = useState(false);
   // A booking already created in this session for these exact details —
   // reused if the payment hand-off fails and the customer retries, instead
   // of creating a duplicate booking.
@@ -228,7 +243,68 @@ export function CheckoutClient() {
   const distanceCharge = 0;
 
   const platformFee = ADVANCE_AMOUNT;
-  const estimatedTotal = poojaPrice + samagriTotal + distanceCharge + platformFee;
+  const couponDiscount = coupon?.discount ?? 0;
+  const estimatedTotal = poojaPrice + samagriTotal + distanceCharge + platformFee - couponDiscount;
+
+  // The server works out the discount from its own prices; this only asks it.
+  async function requestCoupon(code: string): Promise<AppliedCoupon> {
+    const token = getCustomerAccessToken();
+    const res = await apiClient.post(
+      "/coupons/quote",
+      {
+        code,
+        serviceType: type,
+        poojaSlug: slug,
+        city: prefill?.city ?? "",
+        packageName: prefill?.selectedPackage?.name,
+        selectedSamagri: (prefill?.selectedSamagri ?? []).map((i) => ({ name: i.name })),
+      },
+      { headers: token ? { Authorization: `Bearer ${token}` } : undefined },
+    );
+    const d = res.data.data;
+    return { code: d.code, component: d.component, discount: d.discount, description: d.description };
+  }
+
+  async function applyCoupon(codeOverride?: string) {
+    const code = (codeOverride ?? couponInput).trim();
+    if (!code) {
+      setCouponError("Enter a coupon code");
+      return;
+    }
+    setCouponError("");
+    setIsApplyingCoupon(true);
+    try {
+      const applied = await requestCoupon(code);
+      setCoupon(applied);
+      setCouponInput("");
+      toast.success(`${applied.code} applied: you save ₹${applied.discount.toLocaleString("en-IN")}`);
+    } catch (err) {
+      const status = (err as { response?: { status?: number } })?.response?.status;
+      if (status === 401 && !isLoggedIn) {
+        // Some coupons depend on who is booking, so ask the customer to log in, then try again.
+        setIsApplyingCoupon(false);
+        openLogin(() => void applyCoupon(code), prefill?.mobile);
+        return;
+      }
+      setCouponError(getErrorMessage(err, "Couldn't apply this coupon"));
+    } finally {
+      setIsApplyingCoupon(false);
+    }
+  }
+
+  // Prices or city changed under an applied coupon: ask the server again.
+  const couponCode = coupon?.code;
+  const requoteKey = `${poojaPrice}|${samagriTotal}|${prefill?.city}`;
+  useEffect(() => {
+    if (!couponCode) return;
+    requestCoupon(couponCode)
+      .then(setCoupon)
+      .catch((err) => {
+        setCoupon(null);
+        setCouponError(getErrorMessage(err, "This coupon no longer applies to your booking"));
+      });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [requoteKey]);
   const advanceAmount = ADVANCE_AMOUNT;
 
   async function captureDetails(details: CheckoutPrefill) {
@@ -289,7 +365,7 @@ export function CheckoutClient() {
   async function proceedToPayment(details: CheckoutPrefill) {
     setIsBooking(true);
     const amountToPay = paymentOption === "advance" ? advanceAmount : estimatedTotal;
-    const signature = detailsSignature(details, [type, slug]);
+    const signature = detailsSignature(details, [type, slug, coupon?.code]);
     let bookingId = createdBookingRef.current?.signature === signature ? createdBookingRef.current.id : undefined;
 
     try {
@@ -308,6 +384,7 @@ export function CheckoutClient() {
             selectedSamagri: details.selectedSamagri ?? [],
             packageName: details.selectedPackage?.name,
             checkoutLeadId: checkoutLeadIdRef.current,
+            couponCode: coupon?.code,
           },
           { headers: { Authorization: `Bearer ${getCustomerAccessToken()}` } },
         );
@@ -316,6 +393,11 @@ export function CheckoutClient() {
       }
     } catch (err) {
       toast.error(getErrorMessage(err, "Couldn't create your booking. Please try again."));
+      // A coupon that stopped working (used up, expired) is dropped so the price on screen matches what will be charged.
+      if (coupon && (err as { response?: { status?: number } })?.response?.status === 400) {
+        setCouponError(getErrorMessage(err, ""));
+        setCoupon(null);
+      }
       setIsBooking(false);
       return;
     }
@@ -382,6 +464,8 @@ export function CheckoutClient() {
         </div>
         <CheckoutSteps current={showEditForm ? 1 : 2} />
       </div>
+
+      <AppPromoBanner location="checkout" wrap={false} className="mt-6" />
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_400px]">
         <div id="checkout-your-details" className="scroll-mt-24 overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
@@ -468,6 +552,62 @@ export function CheckoutClient() {
                 <span className="text-muted-foreground">Booking fee</span>
                 <span className="font-semibold text-foreground">₹{platformFee.toLocaleString("en-IN")}</span>
               </div>
+              {coupon ? (
+                <div className="flex items-center justify-between text-emerald-700">
+                  <span>
+                    {COUPON_LINE_LABEL[coupon.component]} ({coupon.code})
+                  </span>
+                  <span className="font-semibold">-₹{coupon.discount.toLocaleString("en-IN")}</span>
+                </div>
+              ) : null}
+            </div>
+
+            <div className="mt-4 border-t border-border pt-4">
+              {coupon ? (
+                <div className="flex items-center justify-between gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
+                  <span className="flex items-center gap-1.5">
+                    <Tag size={14} /> <strong>{coupon.code}</strong> applied
+                  </span>
+                  <button type="button" onClick={() => setCoupon(null)} className="text-xs font-bold underline">
+                    Remove
+                  </button>
+                </div>
+              ) : (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    void applyCoupon();
+                  }}
+                  className="flex flex-col gap-1.5"
+                >
+                  <Label htmlFor="coupon-code" className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+                    Have a coupon?
+                  </Label>
+                  <div className="flex gap-2">
+                    <Input
+                      id="coupon-code"
+                      value={couponInput}
+                      onChange={(e) => {
+                        setCouponInput(e.target.value.toUpperCase());
+                        setCouponError("");
+                      }}
+                      placeholder="Enter coupon code"
+                      autoComplete="off"
+                      className="uppercase"
+                      aria-invalid={Boolean(couponError)}
+                      aria-describedby={couponError ? "coupon-error" : undefined}
+                    />
+                    <Button type="submit" variant="outline" disabled={isApplyingCoupon}>
+                      {isApplyingCoupon ? <Loader2 size={14} className="animate-spin" /> : "Apply"}
+                    </Button>
+                  </div>
+                  {couponError ? (
+                    <p id="coupon-error" role="alert" className="text-xs text-destructive">
+                      {couponError}
+                    </p>
+                  ) : null}
+                </form>
+              )}
             </div>
 
             <div className="mt-4 flex items-center justify-between border-t border-border pt-3.5">

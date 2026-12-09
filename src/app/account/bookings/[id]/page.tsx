@@ -223,7 +223,7 @@ export default function BookingDetailPage({ params }: { params: Promise<{ id: st
               <KeyRound className="size-5" />
             </span>
             <div>
-              <p className="font-heading text-sm font-bold text-secondary">Pandit Arrival Code</p>
+              <p className="font-heading text-sm font-bold text-secondary">Pandit ji Arrival Code</p>
               <p className="text-sm text-muted-foreground">
                 Share this code with your Pandit when they arrive, so they can confirm they&apos;ve reached:{" "}
                 <span className="font-heading text-base font-bold tracking-widest text-primary">{reachedOtp}</span>
@@ -236,6 +236,12 @@ export default function BookingDetailPage({ params }: { params: Promise<{ id: st
       <Card>
         <CardContent className="space-y-3 p-5">
           <p className="font-heading text-sm font-bold text-secondary">Payment</p>
+          {booking.pricing?.couponCode && booking.pricing.couponDiscount ? (
+            <DetailRow
+              label={`${{ pandit: "Pandit fee discount", samagri: "Samagri discount" }[booking.pricing.discountComponent ?? ""] ?? "Coupon discount"} (${booking.pricing.couponCode})`}
+              value={`-${formatCurrency(booking.pricing.couponDiscount)}`}
+            />
+          ) : null}
           <DetailRow label="Total Amount" value={formatCurrency(booking.pricing?.finalAmount)} />
           <DetailRow label="Paid" value={formatCurrency(paidAmount)} />
           <DetailRow label="Balance Due" value={formatCurrency(balanceDue)} />

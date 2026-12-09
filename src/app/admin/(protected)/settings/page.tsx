@@ -1,5 +1,6 @@
 "use client";
 
+import { AppPromoSettingsCard } from "@/features/admin/components/app-promo-settings-card";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
@@ -250,6 +251,8 @@ export default function SettingsPage() {
           </Button>
         </div>
       </form>
+
+      <AppPromoSettingsCard />
     </div>
   );
 }

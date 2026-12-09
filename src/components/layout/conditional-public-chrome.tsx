@@ -1,5 +1,6 @@
 "use client";
 
+import { AppPromoPopup } from "@/features/app-promo/app-promo-popup";
 import { usePathname } from "next/navigation";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -39,6 +40,7 @@ export function ConditionalPublicChrome({
       <SiteFooter groups={footerGroups} contactSettings={contactSettings} copy={footerCopy} />
       <StickyMobileCta />
       <WhatsappFloatButton />
+      <AppPromoPopup />
     </>
   );
 }

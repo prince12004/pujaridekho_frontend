@@ -1,3 +1,4 @@
+import { AppPromoBanner } from "@/features/app-promo/app-promo-banner";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Clock, MapPin, ShieldCheck, Sparkles, User, PackageX } from "lucide-react";
@@ -117,6 +118,8 @@ export default async function PoojaDetailPage({ params }: { params: Promise<{ sl
       <Container className="pt-6">
         <Breadcrumb items={[{ label: "Pujas", href: "/poojas" }, { label: pooja.name }]} />
       </Container>
+
+      <AppPromoBanner location="pooja_detail" openPath={`pooja/${pooja.slug}`} />
 
       <section className="py-8">
         <PoojaBookingProvider>

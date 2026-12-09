@@ -110,6 +110,7 @@ export const ADMIN_NAV: AdminNavSection[] = [
       { label: "Product Categories", href: "/admin/product-categories", icon: Tags, permission: "ecommerce:manage" },
       { label: "Orders", href: "/admin/orders", icon: PackageCheck, permission: "ecommerce:manage" },
       { label: "Coupons", href: "/admin/coupons", icon: Ticket, permission: "coupons:manage" },
+      { label: "Coupon Usage & Analytics", href: "/admin/coupons/redemptions", icon: BarChart3, permission: "coupons:manage" },
     ],
   },
   {

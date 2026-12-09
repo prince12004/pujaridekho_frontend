@@ -40,6 +40,7 @@ export interface BookingListItem {
   pricing?: Record<string, number | string | undefined>;
   bookingChannel: "online" | "offline";
   bookingSource: string;
+  bookingPlatform?: "website" | "android_app" | "ios_app";
   createdAt: string;
   address?: string;
   city?: string;

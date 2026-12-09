@@ -1,5 +1,6 @@
 "use client";
 
+import { AppPromoBanner } from "@/features/app-promo/app-promo-banner";
 import { useState } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
@@ -194,6 +195,10 @@ export function SiteFooter({
             ))}
           </Container>
         ) : null}
+
+        <Container className="relative pb-4">
+          <AppPromoBanner location="footer" wrap={false} className="border border-white/10" />
+        </Container>
 
         {/* Link columns: collapsible on mobile, open on desktop. Links stay in
             the HTML either way so search engines always see them. */}
