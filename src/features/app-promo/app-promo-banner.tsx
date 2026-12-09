@@ -66,7 +66,7 @@ export function OpenInAppButton({ offer, path }: { offer: AppOffer; path: string
   );
 }
 
-/** "Get FLAT ₹20 OFF" promotion. `location` must be one the admin has switched on. */
+/** "Get 20% OFF" promotion. `location` must be one the admin has switched on. */
 export function AppPromoBanner({ location, openPath, className, wrap = true }: { location: string; openPath?: string; className?: string; wrap?: boolean }) {
   const { data: offer } = useAppOffer();
   if (!offer || !promoVisible(offer, location)) return null;
