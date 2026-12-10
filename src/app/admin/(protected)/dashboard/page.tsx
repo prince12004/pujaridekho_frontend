@@ -158,7 +158,7 @@ export default function AdminDashboardPage() {
                 <div>
                   <p className="text-sm font-medium">{booking.bookingId}</p>
                   <p className="text-xs text-muted-foreground">
-                    {booking.customerSnapshot?.name} · {booking.pooja?.name ?? booking.festival?.name ?? booking.status}
+                    {booking.customerSnapshot?.name} · {booking.pooja?.name ?? booking.festival?.name ?? booking.pujaItems?.[0]?.name ?? booking.status}
                   </p>
                 </div>
                 <Badge variant="outline">{BOOKING_STATUS_LABELS[booking.status] ?? booking.status}</Badge>

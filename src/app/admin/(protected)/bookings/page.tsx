@@ -291,6 +291,7 @@ export default function BookingsListPage() {
                         <TableCell className="capitalize text-muted-foreground">
                           {booking.pooja?.name ??
                             booking.festival?.name ??
+                            booking.pujaItems?.[0]?.name ??
                             booking.serviceType}
                           {(booking.pujaItems?.length ?? 0) > 1 ? (
                             <span

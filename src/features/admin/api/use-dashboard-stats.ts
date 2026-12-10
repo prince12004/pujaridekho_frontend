@@ -20,6 +20,7 @@ export interface DashboardData {
     bookingId: string;
     customerSnapshot: { name: string; mobile: string };
     pooja?: { name: string };
+    pujaItems?: { name: string }[];
     festival?: { name: string };
     status: string;
     poojaDate: string;

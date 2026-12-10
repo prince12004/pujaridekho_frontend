@@ -114,7 +114,7 @@ export default function AccountDashboardPage() {
                       <span className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Upcoming</span>
                     </div>
                     <p className="font-heading mt-2 truncate text-lg font-bold text-secondary md:text-xl">
-                      {data.nextBooking.pooja?.name ?? data.nextBooking.festival?.name ?? "Upcoming Pooja"}
+                      {data.nextBooking.pooja?.name ?? data.nextBooking.festival?.name ?? data.nextBooking.pujaItems?.[0]?.name ?? "Upcoming Pooja"}
                     </p>
 
                     <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-muted-foreground">
@@ -210,7 +210,7 @@ export default function AccountDashboardPage() {
               {data.recentActivity.recentBooking && (
                 <ActivityRow
                   icon={CalendarCheck}
-                  label={data.recentActivity.recentBooking.pooja?.name ?? data.recentActivity.recentBooking.festival?.name ?? "Pooja Booking"}
+                  label={data.recentActivity.recentBooking.pooja?.name ?? data.recentActivity.recentBooking.festival?.name ?? data.recentActivity.recentBooking.pujaItems?.[0]?.name ?? "Pooja Booking"}
                   sub={`${BOOKING_STATUS_LABELS[data.recentActivity.recentBooking.status] ?? data.recentActivity.recentBooking.status} · ${formatDate(data.recentActivity.recentBooking.createdAt)}`}
                   href={`/account/bookings/${data.recentActivity.recentBooking._id}`}
                 />

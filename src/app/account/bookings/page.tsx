@@ -77,7 +77,7 @@ export default function MyBookingsPage() {
                       <span className="text-xs text-muted-foreground">#{booking.bookingId}</span>
                     </div>
                     <p className="truncate font-heading text-base font-bold text-secondary">
-                      {booking.pooja?.name ?? booking.festival?.name ?? "Pooja Booking"}
+                      {booking.pooja?.name ?? booking.festival?.name ?? booking.pujaItems?.[0]?.name ?? "Pooja Booking"}
                     </p>
                     <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
                       <span className="inline-flex items-center gap-1">

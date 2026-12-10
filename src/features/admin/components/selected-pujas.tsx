@@ -11,12 +11,18 @@ import { resolvePackagePrice } from "@/lib/pooja-pricing";
 /** One puja chosen for an offline booking. */
 export interface PujaRow {
   key: string;
-  pooja: Pooja;
+  /** null = "Other": a puja typed by hand. */
+  pooja: Pooja | null;
+  customName: string;
   packageName: string;
   quantity: string;
   /** A price the admin typed; null = use the catalogue price of the package (for the booking's city). */
   price: string | null;
 }
+
+export const OTHER_PUJA = "__other__";
+
+export const rowName = (row: PujaRow) => row.pooja?.name ?? (row.customName.trim() || "Other puja");
 
 export function defaultPackageName(pooja: Pooja) {
   const packages = pooja.packages ?? [];
@@ -24,8 +30,8 @@ export function defaultPackageName(pooja: Pooja) {
 }
 
 export function catalogPrice(row: PujaRow, city?: string) {
-  const pkg = row.pooja.packages?.find((p) => p.name === row.packageName);
-  return pkg ? resolvePackagePrice(pkg, city) : (row.pooja.startingPrice ?? 0);
+  const pkg = row.pooja?.packages?.find((p) => p.name === row.packageName);
+  return pkg ? resolvePackagePrice(pkg, city) : (row.pooja?.startingPrice ?? 0);
 }
 
 export function unitPriceOf(row: PujaRow, city?: string) {
@@ -45,6 +51,7 @@ export function SelectedPujas({
   showPicker,
   onShowPicker,
   onAdd,
+  onAddOther,
   onChange,
   onRemove,
   error,
@@ -58,6 +65,7 @@ export function SelectedPujas({
   showPicker: boolean;
   onShowPicker: (show: boolean) => void;
   onAdd: (pooja: Pooja) => void;
+  onAddOther: () => void;
   onChange: (key: string, patch: Partial<PujaRow>) => void;
   onRemove: (key: string) => void;
   error: string | null;
@@ -81,6 +89,7 @@ export function SelectedPujas({
               id="puja-select"
               value=""
               onChange={(e) => {
+                if (e.target.value === OTHER_PUJA) return onAddOther();
                 const chosen = options.find((p) => p._id === e.target.value);
                 if (chosen) onAdd(chosen);
               }}
@@ -92,6 +101,7 @@ export function SelectedPujas({
                   {p.name} — ₹{p.startingPrice}
                 </option>
               ))}
+              <option value={OTHER_PUJA}>Other (Enter Custom Puja Name)</option>
             </select>
             {search && options.length === 0 ? <p className="text-xs text-muted-foreground">No pooja matches “{search}”.</p> : null}
           </div>
@@ -115,15 +125,34 @@ export function SelectedPujas({
               </TableHeader>
               <TableBody>
                 {rows.map((row) => {
-                  const packages = row.pooja.packages ?? [];
+                  const packages = row.pooja?.packages ?? [];
+                  const name = rowName(row);
                   const listed = catalogPrice(row, city);
                   return (
                     <TableRow key={row.key}>
-                      <TableCell className="font-medium whitespace-normal">{row.pooja.name}</TableCell>
+                      <TableCell className="font-medium whitespace-normal">
+                        {row.pooja ? (
+                          row.pooja.name
+                        ) : (
+                          <div className="min-w-48 space-y-1">
+                            <Label htmlFor={`custom-${row.key}`} className="text-xs">
+                              Puja Name
+                            </Label>
+                            <Input
+                              id={`custom-${row.key}`}
+                              autoFocus
+                              maxLength={120}
+                              placeholder="E.g. Singh Janmdin Puja"
+                              value={row.customName}
+                              onChange={(e) => onChange(row.key, { customName: e.target.value })}
+                            />
+                          </div>
+                        )}
+                      </TableCell>
                       <TableCell>
                         {packages.length ? (
                           <select
-                            aria-label={`Package for ${row.pooja.name}`}
+                            aria-label={`Package for ${name}`}
                             value={row.packageName}
                             // A new package brings its own price.
                             onChange={(e) => onChange(row.key, { packageName: e.target.value, price: null })}
@@ -136,7 +165,7 @@ export function SelectedPujas({
                             ))}
                           </select>
                         ) : (
-                          <span className="text-muted-foreground">Standard</span>
+                          <span className="text-muted-foreground">{row.pooja ? "Standard" : "Custom"}</span>
                         )}
                       </TableCell>
                       <TableCell>
@@ -145,7 +174,7 @@ export function SelectedPujas({
                           min={1}
                           max={99}
                           step={1}
-                          aria-label={`Quantity of ${row.pooja.name}`}
+                          aria-label={`Quantity of ${name}`}
                           value={row.quantity}
                           onChange={(e) => onChange(row.key, { quantity: e.target.value })}
                         />
@@ -154,11 +183,12 @@ export function SelectedPujas({
                         <Input
                           type="number"
                           min={0}
-                          aria-label={`Price of ${row.pooja.name}`}
-                          value={row.price ?? String(listed)}
+                          aria-label={`Price of ${name}`}
+                          placeholder={row.pooja ? undefined : "Price"}
+                          value={row.price ?? (row.pooja ? String(listed) : "")}
                           onChange={(e) => onChange(row.key, { price: e.target.value })}
                         />
-                        {row.price !== null && Number(row.price) !== listed ? (
+                        {row.pooja && row.price !== null && Number(row.price) !== listed ? (
                           <button type="button" className="mt-1 text-xs text-primary hover:underline" onClick={() => onChange(row.key, { price: null })}>
                             Use list price {rupees(listed)}
                           </button>
@@ -170,10 +200,10 @@ export function SelectedPujas({
                           type="button"
                           variant="ghost"
                           size="icon-sm"
-                          aria-label={`Remove ${row.pooja.name}`}
+                          aria-label={`Remove ${name}`}
                           title="Remove"
                           onClick={() => {
-                            if (window.confirm(`Remove "${row.pooja.name}" from this booking?`)) onRemove(row.key);
+                            if (window.confirm(`Remove "${name}" from this booking?`)) onRemove(row.key);
                           }}
                         >
                           <Trash2 />

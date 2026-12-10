@@ -262,10 +262,13 @@ export default function BookingDetailPage() {
                 <p className="text-xs text-muted-foreground">Source</p>
                 <p className="font-medium capitalize">{booking.bookingSource.replace(/_/g, " ")}</p>
               </div>
-              <div>
-                <p className="text-xs text-muted-foreground">Booked from</p>
-                <p className="font-medium">{{ website: "Website", android_app: "Android app", ios_app: "iOS app" }[booking.bookingPlatform ?? "website"] ?? booking.bookingPlatform}</p>
-              </div>
+              {/* Offline bookings are taken by the admin, so there is no website/app to show. */}
+              {booking.bookingChannel !== "offline" ? (
+                <div>
+                  <p className="text-xs text-muted-foreground">Booked from</p>
+                  <p className="font-medium">{{ website: "Website", android_app: "Android app", ios_app: "iOS app" }[booking.bookingPlatform ?? "website"] ?? booking.bookingPlatform}</p>
+                </div>
+              ) : null}
               {booking.pricing?.couponCode ? (
                 <div>
                   <p className="text-xs text-muted-foreground">Coupon</p>

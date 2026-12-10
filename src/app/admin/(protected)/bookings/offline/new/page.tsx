@@ -23,7 +23,7 @@ import { usePandits } from "@/features/admin/api/use-pandits";
 import { BOOKING_SERVICE_TYPES, BOOKING_SOURCES, PAYMENT_METHODS } from "@/features/admin/lib/booking-status";
 import { getErrorMessage } from "@/features/admin/lib/get-error-message";
 import { ADVANCE_AMOUNT } from "@/components/shared/payment-option-selector";
-import { SelectedPujas, catalogPrice, defaultPackageName, unitPriceOf, type PujaRow } from "@/features/admin/components/selected-pujas";
+import { SelectedPujas, catalogPrice, defaultPackageName, rowName, unitPriceOf, type PujaRow } from "@/features/admin/components/selected-pujas";
 
 const offlineBookingSchema = z.object({
   customerName: z.string().min(1, "Required"),
@@ -101,8 +101,15 @@ export default function CreateOfflineBookingPage() {
   const addPuja = (pooja: Pooja) => {
     setRows((current) => [
       ...current,
-      { key: `${pooja._id}-${Date.now()}`, pooja, packageName: defaultPackageName(pooja), quantity: "1", price: null },
+      { key: `${pooja._id}-${Date.now()}`, pooja, customName: "", packageName: defaultPackageName(pooja), quantity: "1", price: null },
     ]);
+    setPoojaSearch("");
+    setAddingAnother(false);
+    setPujaError(null);
+  };
+
+  const addOtherPuja = () => {
+    setRows((current) => [...current, { key: `other-${Date.now()}`, pooja: null, customName: "", packageName: "", quantity: "1", price: null }]);
     setPoojaSearch("");
     setAddingAnother(false);
     setPujaError(null);
@@ -114,9 +121,13 @@ export default function CreateOfflineBookingPage() {
     if (!hasItems) return null;
     for (const row of rows) {
       const quantity = Number(row.quantity);
-      if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) return `${row.pooja.name}: quantity must be a whole number from 1 to 99.`;
-      if (row.price !== null && (row.price.trim() === "" || Number(row.price) < 0)) return `${row.pooja.name}: enter a valid price.`;
-      if (row.pooja.packages?.length && !row.packageName) return `${row.pooja.name}: select a package.`;
+      if (!row.pooja) {
+        if (row.customName.trim().length < 2) return "Enter the Puja Name for the \"Other\" puja.";
+        if (row.price === null || row.price.trim() === "") return `${rowName(row)}: enter the price.`;
+      }
+      if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99) return `${rowName(row)}: quantity must be a whole number from 1 to 99.`;
+      if (row.price !== null && (row.price.trim() === "" || Number(row.price) < 0)) return `${rowName(row)}: enter a valid price.`;
+      if (row.pooja?.packages?.length && !row.packageName) return `${rowName(row)}: select a package.`;
     }
     if (discount > itemsTotal) return "The discount can't be more than the total of the selected pujas.";
     return null;
@@ -144,8 +155,9 @@ export default function CreateOfflineBookingPage() {
         // The server prices the selected pujas and works out their total.
         items: hasItems
           ? rows.map((row) => ({
-              pooja: row.pooja._id,
-              packageName: row.pooja.packages?.length ? row.packageName : undefined,
+              pooja: row.pooja?._id,
+              customName: row.pooja ? undefined : row.customName.trim(),
+              packageName: row.pooja?.packages?.length ? row.packageName : undefined,
               quantity: Number(row.quantity),
               unitPrice: row.price === null ? undefined : Number(row.price),
             }))
@@ -254,6 +266,7 @@ export default function CreateOfflineBookingPage() {
                   showPicker={rows.length === 0 || addingAnother}
                   onShowPicker={setAddingAnother}
                   onAdd={addPuja}
+                  onAddOther={addOtherPuja}
                   onChange={(key, patch) => {
                     setRows((current) => current.map((row) => (row.key === key ? { ...row, ...patch } : row)));
                     setPujaError(null);
