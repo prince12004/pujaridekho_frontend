@@ -5,7 +5,6 @@ import { Container } from "@/components/shared/container";
 import { SectionHeading } from "@/components/shared/section-heading";
 import { Reveal } from "@/components/shared/reveal";
 import { Button } from "@/components/ui/button";
-import { StarRating } from "@/components/shared/star-rating";
 import { MonogramAvatar } from "@/components/shared/monogram-avatar";
 import { SERVER_API_URL } from "@/lib/server-env";
 
@@ -13,15 +12,12 @@ interface PublicPandit {
   _id: string;
   fullName: string;
   photo?: string;
-  experienceYears: number;
-  rating: number;
-  reviewCount?: number;
   cities: string[];
   slug?: string;
 }
 
-async function fetchTopPandits(): Promise<PublicPandit[]> {
-  const res = await fetch(`${SERVER_API_URL}/pandits?limit=6`, { next: { revalidate: 45 } });
+async function fetchFeaturedPandits(): Promise<PublicPandit[]> {
+  const res = await fetch(`${SERVER_API_URL}/pandits?limit=100`, { next: { revalidate: 45 } });
   if (!res.ok) return [];
   const json = await res.json();
   return json.data?.items ?? [];
@@ -38,22 +34,15 @@ function initialsOf(name: string) {
 }
 
 export async function TopPandits() {
-  const pandits = await fetchTopPandits();
+  const pandits = await fetchFeaturedPandits();
   if (pandits.length === 0) return null;
-  // "Top rated" only when real, approved reviews back it up.
-  const hasReviews = pandits.some((p) => p.rating > 0 && (p.reviewCount ?? 0) > 0);
-
   return (
     <section id="pandits" className="bg-muted/40 py-20 sm:py-15">
       <Container>
         <SectionHeading
           eyebrow="Meet Our Priests"
-          title={hasReviews ? "Top Rated Pandit Ji" : "Our Verified Pandit Ji"}
-          description={
-            hasReviews
-              ? "Our pandits are identity-verified and rated by the families they've served."
-              : "Every pandit is identity-verified by our team before being listed. Ratings will appear here as families review their pujas."
-          }
+          title="Featured Pandits"
+          description="Every pandit is identity-verified by our team before being listed."
           action={
             <Button variant="outline" size="sm" className="font-ui font-bold sm:h-8 sm:px-2.5 sm:text-sm" asChild>
               <Link href="/pandits">View All Pandits</Link>
@@ -87,32 +76,7 @@ export async function TopPandits() {
                   </div>
                   <div>
                     <h3 className="font-heading text-base leading-snug">{pandit.fullName}</h3>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2 border-y border-dashed border-border py-3">
-                  <div>
-                    <div className="text-sm font-bold">{pandit.experienceYears} yrs</div>
-                    <div className="text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
-                      Experience
-                    </div>
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-1 text-sm font-bold">
-                      {pandit.rating > 0 ? (
-                        <>
-                          {pandit.rating.toFixed(1)} <StarRating rating={pandit.rating} size={13} />
-                          {(pandit.reviewCount ?? 0) > 0 && (
-                            <span className="text-xs font-medium text-muted-foreground">
-                              ({pandit.reviewCount})
-                            </span>
-                          )}
-                        </>
-                      ) : (
-                        <span className="text-muted-foreground">—</span>
-                      )}
-                    </div>
-                    <div className="text-[10px] font-bold uppercase tracking-wide text-muted-foreground">Rating</div>
+                    <span className="text-xs font-semibold text-primary">Featured Pandit</span>
                   </div>
                 </div>
 
@@ -126,7 +90,7 @@ export async function TopPandits() {
                         </span>
                       ))}
                       {pandit.cities.length > 2 && (
-                        <span className="px-1 py-1 text-xs font-semibold text-primary">+{pandit.cities.length - 2} areas</span>
+                        <span className="px-1 py-1 text-xs font-semibold text-primary">&amp; more</span>
                       )}
                     </div>
                   ) : (

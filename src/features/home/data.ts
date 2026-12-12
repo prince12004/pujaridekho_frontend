@@ -97,7 +97,7 @@ export const processSteps: ProcessStep[] = [
 export const whyChooseItems: WhyChooseItem[] = [
   { title: "Verified Pandits", description: "Every priest is identity-checked and reviewed before listing." },
   { title: "Transparent Pricing", description: "One fixed price, shown upfront — no last-minute additions." },
-  { title: "Experienced Priests", description: "Average 15+ years performing traditional Vedic rituals." },
+  { title: "Experienced Priests", description: "Priests experienced in traditional Vedic rituals." },
   { title: "Complete Puja Samagri", description: "Temple-grade materials arranged and delivered with the pandit." },
   { title: "Secure Payments", description: "Encrypted, PCI-compliant checkout on every booking." },
   { title: "Call & WhatsApp Support", description: "Real people on call or WhatsApp to help with your booking." },

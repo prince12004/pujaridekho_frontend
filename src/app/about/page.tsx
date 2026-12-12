@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { PageBanner } from "@/components/shared/page-banner";
-import { StatsBand } from "@/components/shared/stats-band";
 import { CtaBanner } from "@/components/shared/cta-banner";
 import { FaqAccordion } from "@/components/shared/faq-accordion";
 import { Container } from "@/components/shared/container";
@@ -12,7 +11,6 @@ import { WhyChooseAbout } from "@/features/about/components/why-choose-about";
 import { JourneySection } from "@/features/about/components/journey-section";
 import { TeamSection } from "@/features/about/components/team-section";
 import { aboutFaq } from "@/features/about/data";
-import { fetchSiteStats, plus, stars } from "@/features/home/site-stats";
 import { buildMetadata } from "@/lib/seo";
 import { images } from "@/lib/images";
 import { env } from "@/lib/env";
@@ -25,17 +23,7 @@ export const metadata: Metadata = buildMetadata({
   path: "/about",
 });
 
-export default async function AboutPage() {
-  // Live numbers (same source as the homepage) so the two pages never disagree.
-  const stats = await fetchSiteStats();
-  const aboutStats = stats
-    ? [
-        stats.verifiedPandits > 0 ? { value: plus(stats.verifiedPandits), label: "Verified Pandits" } : null,
-        stats.poojasCompleted > 0 ? { value: plus(stats.poojasCompleted), label: "Pujas Completed" } : null,
-        stats.cities > 0 ? { value: String(stats.cities), label: "Cities Served" } : null,
-        stats.rating ? { value: stars(stats.rating.value), label: "Average Rating" } : null,
-      ].filter((s): s is { value: string; label: string } => !!s)
-    : [];
+export default function AboutPage() {
   return (
     <>
       <JsonLd
@@ -53,7 +41,6 @@ export default async function AboutPage() {
       <MissionVision />
       <WhyChooseAbout />
       <JourneySection />
-      {aboutStats.length > 0 ? <StatsBand stats={aboutStats} /> : null}
       <TeamSection />
 
       <CtaBanner

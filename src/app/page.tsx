@@ -1,7 +1,6 @@
 import { HomepageBannerStrip } from "@/features/home/components/homepage-banner-strip";
 import { HeroSection } from "@/features/home/components/hero-section";
 import { AppPromoBanner } from "@/features/app-promo/app-promo-banner";
-import { TrustNumbers } from "@/features/home/components/trust-numbers";
 import { FeaturedPoojas } from "@/features/home/components/featured-poojas";
 // import { FestivalPoojasSection } from "@/features/home/components/festival-poojas";
 import { ShopCategories } from "@/features/home/components/shop-categories";
@@ -76,9 +75,8 @@ export default async function Home() {
     <>
       <JsonLd data={localBusiness} />
       <HomepageBannerStrip />
-      <HeroSection stats={stats} poojas={heroPoojas} cities={heroCities} />
+      <HeroSection poojas={heroPoojas} cities={heroCities} />
       <AppPromoBanner location="home" />
-      <TrustNumbers />
       <FeaturedPoojas />
       {/* <FestivalPoojasSection /> */}
       <ShopCategories />

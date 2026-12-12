@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { apiClient } from "@/lib/api-client";
 import { getCustomerAccessToken } from "@/lib/customer-api-client";
@@ -47,4 +48,46 @@ export function promoVisible(offer: AppOffer | undefined, location: string) {
   // Someone who has already used the offer shouldn't be told to go and claim it.
   if (offer.eligible === false) return false;
   return Boolean(offer.stores.android || offer.stores.ios);
+}
+
+const SEEN_KEY = "pd_app_promo_seen";
+const DISMISS_EVENT = "pd-app-promo-dismissed";
+
+function isDismissed(campaign: string) {
+  try {
+    if (localStorage.getItem(SEEN_KEY) === campaign) return true;
+  } catch {
+    /* storage blocked: fall through to the cookie */
+  }
+  return document.cookie.split("; ").some((c) => c === `${SEEN_KEY}=${encodeURIComponent(campaign)}`);
+}
+
+/**
+ * Closing the offer hides it everywhere for good (localStorage plus a one-year cookie),
+ * until the admin starts a new campaign in Settings.
+ */
+export function dismissPromo(campaign: string) {
+  try {
+    localStorage.setItem(SEEN_KEY, campaign);
+  } catch {
+    /* private mode */
+  }
+  document.cookie = `${SEEN_KEY}=${encodeURIComponent(campaign)}; max-age=31536000; path=/; SameSite=Lax`;
+  window.dispatchEvent(new Event(DISMISS_EVENT));
+}
+
+function subscribe(onChange: () => void) {
+  window.addEventListener(DISMISS_EVENT, onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener(DISMISS_EVENT, onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
+export const campaignOf = (offer: AppOffer | undefined) => offer?.promo.campaignId || "1";
+
+/** True once this visitor has closed the current campaign (always true during server rendering). */
+export function usePromoDismissed(campaign: string) {
+  return useSyncExternalStore(subscribe, () => isDismissed(campaign), () => true);
 }

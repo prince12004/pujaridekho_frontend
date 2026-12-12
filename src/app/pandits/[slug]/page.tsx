@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Award, BookOpen, Languages, MapPin, ShieldCheck, Star } from "lucide-react";
+import { BookOpen, Languages, MapPin, ShieldCheck } from "lucide-react";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { Container } from "@/components/shared/container";
 import { JsonLd, breadcrumbSchema } from "@/components/shared/json-ld";
@@ -45,7 +45,6 @@ async function fetchPandit(slug: string): Promise<PanditProfile | null> {
 
 function summary(p: PanditProfile) {
   const parts = [
-    p.experienceYears ? `${p.experienceYears}+ yrs experience` : null,
     p.specializations.length ? p.specializations.slice(0, 2).join(", ") : null,
     p.cities.length ? `serves ${p.cities.slice(0, 3).join(", ")}` : null,
   ].filter(Boolean);
@@ -126,24 +125,14 @@ export default async function PanditProfilePage({ params }: { params: Promise<{ 
               <span className="font-ui inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-700">
                 <ShieldCheck size={14} /> Identity verified by PujariDekho
               </span>
+              <span className="font-ui ml-2 inline-flex rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
+                Featured Pandit
+              </span>
               <h1 className="font-heading mt-3 text-3xl font-bold sm:text-4xl">{pandit.fullName}</h1>
               {pandit.specializations.length ? (
                 <p className="mt-2 text-lg text-muted-foreground">{pandit.specializations.join(" · ")}</p>
               ) : null}
             </div>
-
-            <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              <Stat icon={Award} label="Experience" value={pandit.experienceYears ? `${pandit.experienceYears} years` : "—"} />
-              <Stat
-                icon={Star}
-                label="Rating"
-                value={
-                  pandit.rating > 0
-                    ? `${pandit.rating.toFixed(1)} ★${pandit.reviewCount > 0 ? ` (${pandit.reviewCount})` : ""}`
-                    : "—"
-                }
-              />
-            </dl>
 
             {pandit.bio ? (
               <div>
@@ -176,17 +165,6 @@ export default async function PanditProfilePage({ params }: { params: Promise<{ 
         </Container>
       </section>
     </>
-  );
-}
-
-function Stat({ icon: Icon, label, value }: { icon: React.ComponentType<{ size?: number; className?: string }>; label: string; value: string }) {
-  return (
-    <div className="rounded-xl border border-border bg-card p-3">
-      <dt className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-muted-foreground">
-        <Icon size={13} className="text-primary" /> {label}
-      </dt>
-      <dd className="font-heading mt-1 text-base font-bold">{value}</dd>
-    </div>
   );
 }
 

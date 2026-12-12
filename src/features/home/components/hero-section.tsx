@@ -1,13 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { CheckCircle2, Flame, Package, ShieldCheck, Star, User } from "lucide-react";
+import { Flame, Package, ShieldCheck, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BookingWidget, type BookingOption } from "@/components/shared/booking-widget";
 import { usePublicCities } from "@/features/cities/api/use-cities";
 import { usePoojas } from "@/features/poojas/api/use-poojas";
-import { plus } from "@/features/home/stats-format";
-import type { SiteStats } from "@/features/home/site-stats";
 
 // The hero photo is the largest thing on screen. It is pre-encoded (public/hero)
 // so the server never has to convert it while a visitor waits.
@@ -21,27 +19,20 @@ const heroPoints = [
   "Noida, Greater Noida, Ghaziabad, Delhi & Gurugram",
 ];
 
-function buildHeroBadges(stats: SiteStats | null) {
-  return [
-    stats && stats.verifiedPandits > 0 ? { icon: ShieldCheck, label: `${plus(stats.verifiedPandits)} Verified Pandits`, iconClassName: "text-primary" } : null,
-    stats?.rating ? { icon: Star, label: `${stats.rating.value.toFixed(1)} Rated by Families`, iconClassName: "fill-accent text-accent" } : null,
-    { icon: Package, label: "Optional Samagri Kits", iconClassName: "text-primary" },
-    // Only once it is a number worth showing.
-    stats && stats.poojasLast30Days >= 10 ? { icon: CheckCircle2, label: `${plus(stats.poojasLast30Days)} Puja Completed Last Month`, iconClassName: "text-accent" } : null,
-  ].filter((b): b is { icon: typeof ShieldCheck; label: string; iconClassName: string } => !!b);
-}
+// No counts or ratings here on purpose: the owner doesn't want business numbers on the homepage.
+const heroBadges = [
+  { icon: ShieldCheck, label: "Verified Pandits", iconClassName: "text-primary" },
+  { icon: Package, label: "Optional Samagri Kits", iconClassName: "text-primary" },
+];
 
 export function HeroSection({
-  stats,
   poojas,
   cities,
 }: {
-  stats: SiteStats | null;
   /** Booking-form options from the server; fetched in the browser only if missing. */
   poojas?: BookingOption[];
   cities?: string[];
 }) {
-  const heroBadges = buildHeroBadges(stats);
   const { data: poojasData } = usePoojas({ limit: 100 }, { enabled: !poojas });
   const poojaOptions: BookingOption[] =
     poojas ?? poojasData?.items.map((p) => ({ label: p.name, value: p.slug })) ?? [];
@@ -71,18 +62,16 @@ export function HeroSection({
 
       <div className="home_ui relative mx-auto grid w-full max-w-[1280px] grid-cols-1 gap-12 py-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
         <div>
-          <div className="sliderss overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_2rem,black_calc(100%-2rem),transparent)]">
-            <div className="animate-hero-badge-marquee flex w-max gap-2.5">
-              {[...heroBadges, ...heroBadges].map((badge, i) => (
-                <span
-                  key={i}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-bold text-secondary shadow-sm"
-                >
-                  <badge.icon size={15} className={`shrink-0 ${badge.iconClassName}`} />
-                  {badge.label}
-                </span>
-              ))}
-            </div>
+          <div className="flex flex-wrap gap-2.5">
+            {heroBadges.map((badge) => (
+              <span
+                key={badge.label}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-xs font-bold text-secondary shadow-sm"
+              >
+                <badge.icon size={15} className={`shrink-0 ${badge.iconClassName}`} />
+                {badge.label}
+              </span>
+            ))}
           </div>
 
           <h1 className="mt-6 text-balance">
@@ -138,7 +127,7 @@ export function HeroSection({
                 </span>
               ))}
             </div>
-            {stats && stats.familiesServed > 0 ? `Trusted by ${plus(stats.familiesServed)} families across Delhi NCR` : "Trusted by families across Delhi NCR"}
+            Trusted by families across Delhi NCR
           </div>
         </div>
 

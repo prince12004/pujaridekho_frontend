@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Smartphone } from "lucide-react";
 import { Container } from "@/components/shared/container";
 import { cn } from "@/lib/utils";
-import { promoVisible, useAppOffer, type AppOffer } from "@/features/app-promo/use-app-offer";
+import { campaignOf, promoVisible, useAppOffer, usePromoDismissed, type AppOffer } from "@/features/app-promo/use-app-offer";
 
 type Device = "android" | "ios" | "other";
 function detectDevice(): Device {
@@ -69,7 +69,8 @@ export function OpenInAppButton({ offer, path }: { offer: AppOffer; path: string
 /** "Get 20% OFF" promotion. `location` must be one the admin has switched on. */
 export function AppPromoBanner({ location, openPath, className, wrap = true }: { location: string; openPath?: string; className?: string; wrap?: boolean }) {
   const { data: offer } = useAppOffer();
-  if (!offer || !promoVisible(offer, location)) return null;
+  const dismissed = usePromoDismissed(campaignOf(offer));
+  if (!offer || dismissed || !promoVisible(offer, location)) return null;
   const { promo } = offer;
 
   const card = (

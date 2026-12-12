@@ -45,13 +45,6 @@ function PanditPhoto({ photo, name }: { photo?: string; name: string }) {
     );
 }
 
-function ratingSummary(pandit: PublicPandit) {
-    const reviewCount = pandit.reviewCount ?? 0;
-    if (pandit.rating <= 0) return "Rating: —";
-    const reviews = reviewCount > 0 ? ` (${reviewCount} review${reviewCount === 1 ? "" : "s"})` : "";
-    return `Rating: ${pandit.rating.toFixed(1)} ★${reviews}`;
-}
-
 export function PanditsListingClient({ initialData }: { initialData?: PublicPanditListResult }) {
     const [search, setSearch] = useState("");
     const [page, setPage] = useState(1);
@@ -91,14 +84,13 @@ export function PanditsListingClient({ initialData }: { initialData?: PublicPand
                                     <h3 className="font-heading text-lg leading-snug">
                                         <Link href={`/pandits/${pandit.slug}`} className="hover:text-primary">{pandit.fullName}</Link>
                                     </h3>
+                                    <span className="text-xs font-semibold text-primary">Featured Pandit</span>
                                     <p className="text-sm text-muted-foreground">
                                         {pandit.specializations.length > 0 ? pandit.specializations.join(", ") : "Verified ritual specialist"}
                                     </p>
                                     <div className="mt-3 space-y-1 text-xs text-muted-foreground">
                                         {pandit.cities.length > 0 && <div>Serves: {pandit.cities.join(", ")}</div>}
                                         {pandit.languages.length > 0 && <div>Languages: {pandit.languages.join(", ")}</div>}
-                                        {pandit.experienceYears ? <div>Experience: {pandit.experienceYears} years</div> : null}
-                                        <div>{ratingSummary(pandit)}</div>
                                     </div>
                                     <MediaCardFooter>
                                         <Link href={`/pandits/${pandit.slug}`} className="flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline">
