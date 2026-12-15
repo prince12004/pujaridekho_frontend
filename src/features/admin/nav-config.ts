@@ -114,6 +114,15 @@ export const ADMIN_NAV: AdminNavSection[] = [
     ],
   },
   {
+    title: "Pandit Store",
+    items: [
+      { label: "Store Products", href: "/admin/store/products", icon: Store, permission: "ecommerce:manage" },
+      { label: "Store Categories", href: "/admin/store/categories", icon: Tags, permission: "ecommerce:manage" },
+      { label: "Store Orders", href: "/admin/store/orders", icon: PackageCheck, permission: "ecommerce:manage" },
+      { label: "Partner Shops", href: "/admin/store/shops", icon: Building2, permission: "ecommerce:manage" },
+    ],
+  },
+  {
     title: "Content",
     items: [
       { label: "Blogs", href: "/admin/blogs", icon: Newspaper, permission: "content:manage" },
