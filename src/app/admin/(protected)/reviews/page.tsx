@@ -93,7 +93,10 @@ export default function ReviewsPage() {
                   {pageItems.map((review, index) => (
                     <TableRow key={review._id}>
                       <TableCell className="text-muted-foreground">{serialNumber(page, index)}</TableCell>
-                      <TableCell className="font-medium">{review.customerName}</TableCell>
+                      <TableCell className="font-medium">
+                        {review.customerName}
+                        {review.source === "admin" && <span className="ml-2 text-xs font-normal text-muted-foreground">(added by admin)</span>}
+                      </TableCell>
                       <TableCell className="text-muted-foreground capitalize">{review.entityType}</TableCell>
                       <TableCell>
                         <span className="flex items-center gap-1 text-sm">

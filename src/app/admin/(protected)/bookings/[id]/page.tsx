@@ -32,6 +32,7 @@ import { ADVANCE_AMOUNT } from "@/components/shared/payment-option-selector";
 import { DeleteBookingDialog } from "@/features/admin/components/delete-booking-dialog";
 import { useAdminAuth } from "@/features/admin/auth/admin-auth-context";
 import { BookingRequestsCard } from "@/features/admin/components/booking-requests-card";
+import { BookingReviewCard } from "@/features/admin/components/booking-review-card";
 import { getPaymentState, paymentStateBadgeClass, paymentStateLabel } from "@/features/admin/lib/payment-state";
 
 const CONFIRMABLE_STATUSES = ["pending_payment", "payment_received"];
@@ -615,6 +616,7 @@ export default function BookingDetailPage() {
 
         <div className="space-y-4">
           <BookingRequestsCard booking={booking} />
+          <BookingReviewCard bookingId={params.id} />
           <Card>
             <CardHeader>
               <CardTitle>Booking Status</CardTitle>
