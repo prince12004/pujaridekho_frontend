@@ -18,6 +18,7 @@ import { crmApiClient } from "@/lib/crm-api-client";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
 import { useCrmInquiries } from "@/features/admin/api/use-crm-inquiries";
 import { useCrmSalespeople } from "@/features/admin/api/use-crm-salespeople";
+import { serialNumber } from "@/features/admin/components/admin-pagination";
 
 const STATUS_LABELS: Record<string, string> = {
   inquiry: "Open",
@@ -136,6 +137,7 @@ export default function CrmInquiriesPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
+                    <TableHead className="w-14">S.No</TableHead>
                     <TableHead>Client</TableHead>
                     <TableHead>Phone</TableHead>
                     <TableHead>Puja</TableHead>
@@ -150,13 +152,14 @@ export default function CrmInquiriesPage() {
                 <TableBody>
                   {data?.data.length === 0 && (
                     <TableRow>
-                      <TableCell colSpan={9} className="text-center text-muted-foreground">
+                      <TableCell colSpan={10} className="text-center text-muted-foreground">
                         No enquiries found.
                       </TableCell>
                     </TableRow>
                   )}
-                  {data?.data.map((inquiry) => (
+                  {data?.data.map((inquiry, index) => (
                     <TableRow key={inquiry.id}>
+                      <TableCell className="text-muted-foreground">{serialNumber(page, index, data?.limit)}</TableCell>
                       <TableCell>
                         <Link href={`/admin/crm/inquiries/${inquiry.id}`} className="font-medium text-primary">
                           {inquiry.clientName}

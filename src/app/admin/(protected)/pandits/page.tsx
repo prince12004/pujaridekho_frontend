@@ -10,7 +10,7 @@ import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { AdminPagination } from "@/features/admin/components/admin-pagination";
+import { AdminPagination, serialNumber } from "@/features/admin/components/admin-pagination";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
 import { useDeletePandit, usePandits } from "@/features/admin/api/use-pandits";
 import { getErrorMessage } from "@/features/admin/lib/get-error-message";
@@ -66,6 +66,7 @@ export default function PanditsListPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
+                    <TableHead className="w-14">S.No</TableHead>
                     <TableHead>Pandit</TableHead>
                     <TableHead>Mobile</TableHead>
                     <TableHead>Cities</TableHead>
@@ -78,13 +79,14 @@ export default function PanditsListPage() {
                 <TableBody>
                   {data?.items.length === 0 && (
                     <TableRow>
-                      <TableCell colSpan={7} className="text-center text-muted-foreground">
+                      <TableCell colSpan={8} className="text-center text-muted-foreground">
                         No pandits found.
                       </TableCell>
                     </TableRow>
                   )}
-                  {data?.items.map((pandit) => (
+                  {data?.items.map((pandit, index) => (
                     <TableRow key={pandit._id}>
+                      <TableCell className="text-muted-foreground">{serialNumber(page, index, data?.limit)}</TableCell>
                       <TableCell>
                         <div className="flex items-center gap-2.5">
                           <Avatar className="size-8">

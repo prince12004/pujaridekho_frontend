@@ -5,7 +5,7 @@ import { Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { AdminPagination } from "@/features/admin/components/admin-pagination";
+import { AdminPagination, serialNumber } from "@/features/admin/components/admin-pagination";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
 import { useAuditLogs } from "@/features/admin/api/use-audit-log";
 
@@ -28,6 +28,7 @@ export default function AuditLogPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
+                    <TableHead className="w-14">S.No</TableHead>
                     <TableHead>When</TableHead>
                     <TableHead>Admin</TableHead>
                     <TableHead>Action</TableHead>
@@ -38,13 +39,14 @@ export default function AuditLogPage() {
                 <TableBody>
                   {data?.items.length === 0 && (
                     <TableRow>
-                      <TableCell colSpan={5} className="text-center text-muted-foreground">
+                      <TableCell colSpan={6} className="text-center text-muted-foreground">
                         No activity recorded yet.
                       </TableCell>
                     </TableRow>
                   )}
-                  {data?.items.map((log) => (
+                  {data?.items.map((log, index) => (
                     <TableRow key={log._id}>
+                      <TableCell className="text-muted-foreground">{serialNumber(page, index, data?.limit)}</TableCell>
                       <TableCell className="text-muted-foreground">{new Date(log.createdAt).toLocaleString("en-IN")}</TableCell>
                       <TableCell>{log.adminName}</TableCell>
                       <TableCell>

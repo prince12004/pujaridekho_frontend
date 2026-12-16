@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { AdminPagination, paginateClient } from "@/features/admin/components/admin-pagination";
+import { AdminPagination, paginateClient, serialNumber } from "@/features/admin/components/admin-pagination";
 import { DeleteRecordButton } from "@/features/admin/components/delete-record-button";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
 import {
@@ -79,6 +79,7 @@ export default function PanditApplicationsPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
+                    <TableHead className="w-14">S.No</TableHead>
                     <TableHead>Name</TableHead>
                     <TableHead>Mobile</TableHead>
                     <TableHead>City</TableHead>
@@ -90,13 +91,14 @@ export default function PanditApplicationsPage() {
                 <TableBody>
                   {applications?.length === 0 && (
                     <TableRow>
-                      <TableCell colSpan={6} className="text-center text-muted-foreground">
+                      <TableCell colSpan={7} className="text-center text-muted-foreground">
                         No applications found.
                       </TableCell>
                     </TableRow>
                   )}
-                  {pageItems.map((app) => (
+                  {pageItems.map((app, index) => (
                     <TableRow key={app._id}>
+                      <TableCell className="text-muted-foreground">{serialNumber(page, index)}</TableCell>
                       <TableCell className="font-medium">{app.fullName}</TableCell>
                       <TableCell className="text-muted-foreground">{app.mobile}</TableCell>
                       <TableCell className="text-muted-foreground">{app.city ?? "—"}</TableCell>

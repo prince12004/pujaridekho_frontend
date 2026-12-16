@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { AdminPagination } from "@/features/admin/components/admin-pagination";
+import { AdminPagination, serialNumber } from "@/features/admin/components/admin-pagination";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
 import { getErrorMessage } from "@/features/admin/lib/get-error-message";
 import { useStoreOrders, useUpdateStoreOrder, type StoreOrder } from "@/features/admin/api/use-store";
@@ -76,6 +76,7 @@ export default function StoreOrdersPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
+                    <TableHead className="w-14">S.No</TableHead>
                     <TableHead>Order</TableHead>
                     <TableHead>Pandit</TableHead>
                     <TableHead>Items</TableHead>
@@ -89,16 +90,17 @@ export default function StoreOrdersPage() {
                 <TableBody>
                   {data?.data.length === 0 && (
                     <TableRow>
-                      <TableCell colSpan={8} className="text-center text-muted-foreground">
+                      <TableCell colSpan={9} className="text-center text-muted-foreground">
                         No orders yet.
                       </TableCell>
                     </TableRow>
                   )}
-                  {data?.data.map((o) => {
+                  {data?.data.map((o, index) => {
                     const canReady = (o.status === "PLACED" || o.status === "PAID") && (o.payment_method === "PAY_AT_SHOP" || o.payment_status === "paid");
                     const canCancel = ["PLACED", "PAID", "READY_FOR_PICKUP"].includes(o.status);
                     return (
                       <TableRow key={o.id}>
+                        <TableCell className="text-muted-foreground">{serialNumber(page, index, 20)}</TableCell>
                         <TableCell className="font-medium">
                           {o.id}
                           <div className="text-xs font-normal text-muted-foreground">{new Date(o.created_at).toLocaleDateString("en-IN")}</div>

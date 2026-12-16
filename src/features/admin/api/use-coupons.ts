@@ -82,7 +82,7 @@ export function useRedemptions(params: RedemptionParams) {
   return useQuery({
     queryKey: ["admin", "coupons", "redemptions", params],
     queryFn: async () =>
-      (await adminApiClient.get<{ data: { items: Redemption[]; total: number; totalPages: number } }>("/coupons/redemptions", { params })).data.data,
+      (await adminApiClient.get<{ data: { items: Redemption[]; total: number; totalPages: number; limit: number } }>("/coupons/redemptions", { params })).data.data,
   });
 }
 

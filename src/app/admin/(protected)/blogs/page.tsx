@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { AdminPagination } from "@/features/admin/components/admin-pagination";
+import { AdminPagination, serialNumber } from "@/features/admin/components/admin-pagination";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
 import { useBlogs, useDeleteBlog } from "@/features/admin/api/use-blogs";
 import { getErrorMessage } from "@/features/admin/lib/get-error-message";
@@ -65,6 +65,7 @@ export default function BlogsListPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
+                    <TableHead className="w-14">S.No</TableHead>
                     <TableHead>Title</TableHead>
                     <TableHead>Category</TableHead>
                     <TableHead>Status</TableHead>
@@ -74,13 +75,14 @@ export default function BlogsListPage() {
                 <TableBody>
                   {data?.items.length === 0 && (
                     <TableRow>
-                      <TableCell colSpan={4} className="text-center text-muted-foreground">
+                      <TableCell colSpan={5} className="text-center text-muted-foreground">
                         No blog posts found.
                       </TableCell>
                     </TableRow>
                   )}
-                  {data?.items.map((blog) => (
+                  {data?.items.map((blog, index) => (
                     <TableRow key={blog._id}>
+                      <TableCell className="text-muted-foreground">{serialNumber(page, index, data?.limit)}</TableCell>
                       <TableCell className="font-medium">{blog.title}</TableCell>
                       <TableCell className="text-muted-foreground">
                         {typeof blog.category === "object" ? blog.category?.name : "—"}

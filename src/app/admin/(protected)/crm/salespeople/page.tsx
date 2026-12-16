@@ -112,6 +112,7 @@ export default function CrmSalespeoplePage() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-14">S.No</TableHead>
                   <TableHead>Name</TableHead>
                   <TableHead>Phone</TableHead>
                   <TableHead>Status</TableHead>
@@ -122,13 +123,14 @@ export default function CrmSalespeoplePage() {
               <TableBody>
                 {data?.length === 0 && (
                   <TableRow>
-                    <TableCell colSpan={5} className="text-center text-muted-foreground">
+                    <TableCell colSpan={6} className="text-center text-muted-foreground">
                       No salespeople yet.
                     </TableCell>
                   </TableRow>
                 )}
-                {data?.map((sp) => (
+                {data?.map((sp, index) => (
                   <TableRow key={sp.id}>
+                    <TableCell className="text-muted-foreground">{index + 1}</TableCell>
                     <TableCell className="font-medium">{sp.name}</TableCell>
                     <TableCell className="text-muted-foreground">{sp.phone}</TableCell>
                     <TableCell>

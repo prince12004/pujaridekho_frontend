@@ -74,6 +74,7 @@ export default function StoreShopsPage() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-14">S.No</TableHead>
                   <TableHead>Shop</TableHead>
                   <TableHead>Key</TableHead>
                   <TableHead>Status</TableHead>
@@ -83,13 +84,14 @@ export default function StoreShopsPage() {
               <TableBody>
                 {data?.length === 0 && (
                   <TableRow>
-                    <TableCell colSpan={4} className="text-center text-muted-foreground">
+                    <TableCell colSpan={5} className="text-center text-muted-foreground">
                       No partner shops yet.
                     </TableCell>
                   </TableRow>
                 )}
-                {data?.map((s) => (
+                {data?.map((s, index) => (
                   <TableRow key={s.id}>
+                    <TableCell className="text-muted-foreground">{index + 1}</TableCell>
                     <TableCell className="font-medium">{s.name}</TableCell>
                     <TableCell className="font-mono text-xs text-muted-foreground">{s.key_preview}</TableCell>
                     <TableCell>{s.is_active ? <Badge>Active</Badge> : <Badge variant="outline">Disabled</Badge>}</TableCell>

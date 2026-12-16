@@ -164,6 +164,7 @@ export default function CouponsPage() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-14">S.No</TableHead>
                   <TableHead>Code</TableHead>
                   <TableHead>Discount</TableHead>
                   <TableHead>Where</TableHead>
@@ -177,15 +178,16 @@ export default function CouponsPage() {
               <TableBody>
                 {coupons?.length === 0 && (
                   <TableRow>
-                    <TableCell colSpan={8} className="text-center text-muted-foreground">
+                    <TableCell colSpan={9} className="text-center text-muted-foreground">
                       No coupons yet.
                     </TableCell>
                   </TableRow>
                 )}
-                {coupons?.map((c) => {
+                {coupons?.map((c, index) => {
                   const expired = c.validTo && new Date(c.validTo) < new Date();
                   return (
                     <TableRow key={c._id}>
+                      <TableCell className="text-muted-foreground">{index + 1}</TableCell>
                       <TableCell>
                         <div className="font-medium">{c.code}</div>
                         {c.isAppOffer ? <Badge variant="secondary">App offer</Badge> : null}

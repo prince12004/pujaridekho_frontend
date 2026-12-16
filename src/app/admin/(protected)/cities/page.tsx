@@ -107,6 +107,7 @@ export default function CitiesPage() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-14">S.No</TableHead>
                   <TableHead>Name</TableHead>
                   <TableHead>State</TableHead>
                   <TableHead>Serviceable</TableHead>
@@ -117,13 +118,14 @@ export default function CitiesPage() {
               <TableBody>
                 {cities?.length === 0 && (
                   <TableRow>
-                    <TableCell colSpan={5} className="text-center text-muted-foreground">
+                    <TableCell colSpan={6} className="text-center text-muted-foreground">
                       No cities yet.
                     </TableCell>
                   </TableRow>
                 )}
-                {cities?.map((city) => (
+                {cities?.map((city, index) => (
                   <TableRow key={city._id}>
+                    <TableCell className="text-muted-foreground">{index + 1}</TableCell>
                     <TableCell className="font-medium">{city.name}</TableCell>
                     <TableCell className="text-muted-foreground">{city.state ?? "—"}</TableCell>
                     <TableCell>

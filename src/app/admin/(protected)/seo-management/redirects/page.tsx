@@ -66,6 +66,7 @@ export default function RedirectsPage() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-14">S.No</TableHead>
                   <TableHead>From</TableHead>
                   <TableHead>To</TableHead>
                   <TableHead>Type</TableHead>
@@ -76,10 +77,11 @@ export default function RedirectsPage() {
               </TableHeader>
               <TableBody>
                 {redirects?.length === 0 ? (
-                  <TableRow><TableCell colSpan={6} className="text-center text-muted-foreground">No redirects.</TableCell></TableRow>
+                  <TableRow><TableCell colSpan={7} className="text-center text-muted-foreground">No redirects.</TableCell></TableRow>
                 ) : null}
-                {redirects?.map((r) => (
+                {redirects?.map((r, index) => (
                   <TableRow key={r._id}>
+                    <TableCell className="text-muted-foreground">{index + 1}</TableCell>
                     <TableCell className="font-mono text-xs">{r.fromPath}</TableCell>
                     <TableCell className="font-mono text-xs">{r.toPath}</TableCell>
                     <TableCell><Badge variant="outline">{r.statusCode}</Badge></TableCell>

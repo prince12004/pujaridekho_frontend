@@ -6,7 +6,7 @@ import { Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { ALL_RECORDS_LIMIT, AdminPagination, paginateClient } from "@/features/admin/components/admin-pagination";
+import { ALL_RECORDS_LIMIT, AdminPagination, paginateClient, serialNumber } from "@/features/admin/components/admin-pagination";
 import { DeleteRecordButton } from "@/features/admin/components/delete-record-button";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
 import { useConsultations, useUpdateConsultation } from "@/features/admin/api/use-consultations";
@@ -78,6 +78,7 @@ export default function ConsultationsPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
+                    <TableHead className="w-14">S.No</TableHead>
                     <TableHead>Name</TableHead>
                     <TableHead>Mobile</TableHead>
                     <TableHead>Topic</TableHead>
@@ -91,13 +92,14 @@ export default function ConsultationsPage() {
                 <TableBody>
                   {consultations?.length === 0 && (
                     <TableRow>
-                      <TableCell colSpan={8} className="text-center text-muted-foreground">
+                      <TableCell colSpan={9} className="text-center text-muted-foreground">
                         No consultation requests yet.
                       </TableCell>
                     </TableRow>
                   )}
-                  {pageItems.map((c) => (
+                  {pageItems.map((c, index) => (
                     <TableRow key={c._id}>
+                      <TableCell className="text-muted-foreground">{serialNumber(page, index)}</TableCell>
                       <TableCell className="font-medium">{c.name}</TableCell>
                       <TableCell className="text-muted-foreground">{c.mobile}</TableCell>
                       <TableCell className="text-muted-foreground">{c.topic ?? "—"}</TableCell>

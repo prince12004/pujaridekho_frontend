@@ -151,7 +151,7 @@ export function PanditContactsCard({ panditId, panditName }: { panditId: string;
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="w-14">#</TableHead>
+                    <TableHead className="w-14">S.No</TableHead>
                     <TableHead>Name</TableHead>
                     <TableHead>Mobile</TableHead>
                     <TableHead>Uploaded</TableHead>

@@ -108,6 +108,7 @@ export function PanditFinancialDetails({ panditId }: { panditId: string }) {
               <Table>
                 <TableHeader>
                   <TableRow>
+                    <TableHead className="w-14">S.No</TableHead>
                     <TableHead>Puja / booking</TableHead>
                     <TableHead>Customer</TableHead>
                     <TableHead>Completed</TableHead>
@@ -123,8 +124,9 @@ export function PanditFinancialDetails({ panditId }: { panditId: string }) {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {data.bookings.items.map((row) => (
+                  {data.bookings.items.map((row, index) => (
                     <TableRow key={row.id}>
+                      <TableCell className="text-muted-foreground">{index + 1}</TableCell>
                       <TableCell className="max-w-56">
                         <p className="truncate font-medium">{row.pujaName}</p>
                         <p className="text-xs text-muted-foreground">{row.bookingId}</p>
@@ -146,7 +148,7 @@ export function PanditFinancialDetails({ panditId }: { panditId: string }) {
                       </TableCell>
                     </TableRow>
                   ))}
-                  {data.bookings.items.length === 0 && <TableRow><TableCell colSpan={12} className="py-6 text-center text-muted-foreground">No completed bookings.</TableCell></TableRow>}
+                  {data.bookings.items.length === 0 && <TableRow><TableCell colSpan={13} className="py-6 text-center text-muted-foreground">No completed bookings.</TableCell></TableRow>}
                 </TableBody>
               </Table>
             </div>
@@ -156,6 +158,7 @@ export function PanditFinancialDetails({ panditId }: { panditId: string }) {
               <Table>
                 <TableHeader>
                   <TableRow>
+                    <TableHead className="w-14">S.No</TableHead>
                     <TableHead>Date</TableHead>
                     <TableHead>Amount</TableHead>
                     <TableHead>Mode</TableHead>
@@ -166,8 +169,9 @@ export function PanditFinancialDetails({ panditId }: { panditId: string }) {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {data.settlements.items.map((settlement) => (
+                  {data.settlements.items.map((settlement, index) => (
                     <TableRow key={settlement.id}>
+                      <TableCell className="text-muted-foreground">{index + 1}</TableCell>
                       <TableCell>{new Date(settlement.paidAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}</TableCell>
                       <TableCell className="font-semibold">{formatCurrency(settlement.amount)}</TableCell>
                       <TableCell className="capitalize">{settlement.method.replace(/_/g, " ")}</TableCell>
@@ -179,7 +183,7 @@ export function PanditFinancialDetails({ panditId }: { panditId: string }) {
                       <TableCell className="max-w-48 truncate">{settlement.remarks || "—"}</TableCell>
                     </TableRow>
                   ))}
-                  {data.settlements.items.length === 0 && <TableRow><TableCell colSpan={7} className="py-6 text-center text-muted-foreground">No settlements recorded.</TableCell></TableRow>}
+                  {data.settlements.items.length === 0 && <TableRow><TableCell colSpan={8} className="py-6 text-center text-muted-foreground">No settlements recorded.</TableCell></TableRow>}
                 </TableBody>
               </Table>
             </div>

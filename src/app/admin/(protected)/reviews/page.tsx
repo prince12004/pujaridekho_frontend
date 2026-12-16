@@ -6,7 +6,7 @@ import { Loader2, Star, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { AdminPagination, paginateClient } from "@/features/admin/components/admin-pagination";
+import { AdminPagination, paginateClient, serialNumber } from "@/features/admin/components/admin-pagination";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
 import { useDeleteReview, useReviews, useUpdateReviewStatus } from "@/features/admin/api/use-reviews";
 import { getErrorMessage } from "@/features/admin/lib/get-error-message";
@@ -73,6 +73,7 @@ export default function ReviewsPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
+                    <TableHead className="w-14">S.No</TableHead>
                     <TableHead>Customer</TableHead>
                     <TableHead>Entity</TableHead>
                     <TableHead>Rating</TableHead>
@@ -84,13 +85,14 @@ export default function ReviewsPage() {
                 <TableBody>
                   {reviews?.length === 0 && (
                     <TableRow>
-                      <TableCell colSpan={6} className="text-center text-muted-foreground">
+                      <TableCell colSpan={7} className="text-center text-muted-foreground">
                         No reviews yet.
                       </TableCell>
                     </TableRow>
                   )}
-                  {pageItems.map((review) => (
+                  {pageItems.map((review, index) => (
                     <TableRow key={review._id}>
+                      <TableCell className="text-muted-foreground">{serialNumber(page, index)}</TableCell>
                       <TableCell className="font-medium">{review.customerName}</TableCell>
                       <TableCell className="text-muted-foreground capitalize">{review.entityType}</TableCell>
                       <TableCell>

@@ -343,6 +343,7 @@ export default function BookingDetailPage() {
                   <table className="w-full min-w-[480px] text-sm">
                     <thead>
                       <tr className="text-left text-xs text-muted-foreground">
+                        <th className="px-3 py-2 font-semibold">S.No</th>
                         <th className="px-3 py-2 font-semibold">Puja</th>
                         <th className="px-3 py-2 font-semibold">Package</th>
                         <th className="px-3 py-2 text-right font-semibold">Qty</th>
@@ -351,8 +352,9 @@ export default function BookingDetailPage() {
                       </tr>
                     </thead>
                     <tbody>
-                      {booking.pujaItems!.map((p) => (
+                      {booking.pujaItems!.map((p, index) => (
                         <tr key={p._id} className="border-t border-border">
+                          <td className="px-3 py-2 text-muted-foreground">{index + 1}</td>
                           <td className="px-3 py-2 font-medium">{p.name}</td>
                           <td className="px-3 py-2 text-muted-foreground">{p.packageName ?? "—"}</td>
                           <td className="px-3 py-2 text-right">{p.quantity}</td>

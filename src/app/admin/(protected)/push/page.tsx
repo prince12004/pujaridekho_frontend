@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { AdminPagination } from "@/features/admin/components/admin-pagination";
+import { AdminPagination, serialNumber } from "@/features/admin/components/admin-pagination";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
 import { useBookingCities } from "@/features/admin/api/use-bookings";
 import { type PushCampaignInput, usePushCampaigns, usePushCustomerSearch, useSendPush } from "@/features/admin/api/use-push";
@@ -186,6 +186,7 @@ export default function PushNotificationsPage() {
                 <Table>
                   <TableHeader>
                     <TableRow>
+                      <TableHead className="w-14">S.No</TableHead>
                       <TableHead>Date</TableHead>
                       <TableHead>Audience</TableHead>
                       <TableHead>Title</TableHead>
@@ -197,13 +198,14 @@ export default function PushNotificationsPage() {
                   <TableBody>
                     {history?.items.length === 0 ? (
                       <TableRow>
-                        <TableCell colSpan={6} className="text-center text-muted-foreground">
+                        <TableCell colSpan={7} className="text-center text-muted-foreground">
                           Nothing sent yet.
                         </TableCell>
                       </TableRow>
                     ) : null}
-                    {history?.items.map((c) => (
+                    {history?.items.map((c, index) => (
                       <TableRow key={c._id}>
+                        <TableCell className="text-muted-foreground">{serialNumber(page, index, history?.limit)}</TableCell>
                         <TableCell className="whitespace-nowrap text-muted-foreground">
                           {new Date(c.createdAt).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}
                         </TableCell>

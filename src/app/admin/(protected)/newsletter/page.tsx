@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { AdminPagination, paginateClient } from "@/features/admin/components/admin-pagination";
+import { AdminPagination, paginateClient, serialNumber } from "@/features/admin/components/admin-pagination";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
 import { useDeleteNewsletterSubscriber, useNewsletterSubscribers } from "@/features/admin/api/use-newsletter-subscribers";
 import { getErrorMessage } from "@/features/admin/lib/get-error-message";
@@ -46,6 +46,7 @@ export default function NewsletterSubscribersPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
+                    <TableHead className="w-14">S.No</TableHead>
                     <TableHead>Email</TableHead>
                     <TableHead>Status</TableHead>
                     <TableHead>Subscribed On</TableHead>
@@ -53,8 +54,9 @@ export default function NewsletterSubscribersPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {pageItems.map((sub) => (
+                  {pageItems.map((sub, index) => (
                     <TableRow key={sub._id}>
+                      <TableCell className="text-muted-foreground">{serialNumber(page, index)}</TableCell>
                       <TableCell className="font-medium">{sub.email}</TableCell>
                       <TableCell>
                         <Badge variant={sub.status === "active" ? "default" : "outline"} className="capitalize">

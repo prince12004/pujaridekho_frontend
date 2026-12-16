@@ -211,6 +211,7 @@ export default function AdminMuhuratsPage() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-14">S.No</TableHead>
                   <TableHead>Pooja</TableHead>
                   <TableHead>Date</TableHead>
                   <TableHead>Slots</TableHead>
@@ -222,16 +223,17 @@ export default function AdminMuhuratsPage() {
               <TableBody>
                 {muhurats?.length === 0 && (
                   <TableRow>
-                    <TableCell colSpan={6} className="text-center text-muted-foreground">
+                    <TableCell colSpan={7} className="text-center text-muted-foreground">
                       No Muhurat schedules yet.
                     </TableCell>
                   </TableRow>
                 )}
-                {muhurats?.map((muhurat) => {
+                {muhurats?.map((muhurat, index) => {
                   const totalBooked = muhurat.slots.reduce((sum, s) => sum + s.bookedCount, 0);
                   const totalCapacity = muhurat.slots.reduce((sum, s) => (s.capacity != null ? sum + s.capacity : sum), 0);
                   return (
                     <TableRow key={muhurat._id}>
+                      <TableCell className="text-muted-foreground">{index + 1}</TableCell>
                       <TableCell className="font-medium">{poojaLabel(muhurat.pooja)}</TableCell>
                       <TableCell className="text-muted-foreground">{formatDate(muhurat.date)}</TableCell>
                       <TableCell className="text-muted-foreground">{muhurat.slots.length}</TableCell>

@@ -165,6 +165,7 @@ export default function TeamMembersPage() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-14">S.No</TableHead>
                   <TableHead className="w-20">Order</TableHead>
                   <TableHead>Member</TableHead>
                   <TableHead>Group</TableHead>
@@ -175,13 +176,14 @@ export default function TeamMembersPage() {
               <TableBody>
                 {members?.length === 0 && (
                   <TableRow>
-                    <TableCell colSpan={5} className="text-center text-muted-foreground">
+                    <TableCell colSpan={6} className="text-center text-muted-foreground">
                       No team members yet. The section is hidden on the website until you add one.
                     </TableCell>
                   </TableRow>
                 )}
                 {members?.map((m, i) => (
                   <TableRow key={m._id} className={m.isActive ? "" : "opacity-60"}>
+                    <TableCell className="text-muted-foreground">{i + 1}</TableCell>
                     <TableCell>
                       <div className="flex items-center gap-0.5">
                         <Button variant="ghost" size="icon-sm" aria-label="Move up" disabled={i === 0 || reorderMutation.isPending} onClick={() => move(i, -1)}>

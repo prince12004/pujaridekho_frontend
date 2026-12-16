@@ -112,6 +112,7 @@ export default function AdvancedSeoPage() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-14">S.No</TableHead>
                   <TableHead>Slug</TableHead>
                   <TableHead>City</TableHead>
                   <TableHead>Pooja</TableHead>
@@ -122,13 +123,14 @@ export default function AdvancedSeoPage() {
               <TableBody>
                 {entries?.length === 0 && (
                   <TableRow>
-                    <TableCell colSpan={5} className="text-center text-muted-foreground">
+                    <TableCell colSpan={6} className="text-center text-muted-foreground">
                       No city × pooja SEO entries yet.
                     </TableCell>
                   </TableRow>
                 )}
-                {entries?.map((entry) => (
+                {entries?.map((entry, index) => (
                   <TableRow key={entry._id}>
+                    <TableCell className="text-muted-foreground">{index + 1}</TableCell>
                     <TableCell className="font-medium">{entry.slug}</TableCell>
                     <TableCell>{entry.city.name}</TableCell>
                     <TableCell>{entry.pooja.name}</TableCell>

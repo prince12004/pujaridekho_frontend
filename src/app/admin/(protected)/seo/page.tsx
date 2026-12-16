@@ -109,6 +109,7 @@ export default function SeoManagerPage() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-14">S.No</TableHead>
                   <TableHead>Path</TableHead>
                   <TableHead>Title</TableHead>
                   <TableHead>Description</TableHead>
@@ -118,13 +119,14 @@ export default function SeoManagerPage() {
               <TableBody>
                 {settings?.length === 0 && (
                   <TableRow>
-                    <TableCell colSpan={4} className="text-center text-muted-foreground">
+                    <TableCell colSpan={5} className="text-center text-muted-foreground">
                       No SEO overrides yet — pages fall back to their default metadata.
                     </TableCell>
                   </TableRow>
                 )}
-                {settings?.map((setting) => (
+                {settings?.map((setting, index) => (
                   <TableRow key={setting._id}>
+                    <TableCell className="text-muted-foreground">{index + 1}</TableCell>
                     <TableCell className="font-medium">{setting.pagePath}</TableCell>
                     <TableCell className="max-w-xs truncate">{setting.title ?? "—"}</TableCell>
                     <TableCell className="max-w-sm truncate text-muted-foreground">{setting.description ?? "—"}</TableCell>

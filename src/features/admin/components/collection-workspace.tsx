@@ -157,6 +157,7 @@ function PanditTable({ rows }: { rows: CollectionPanditSummary[] }) {
     <Table>
       <TableHeader>
         <TableRow>
+          <TableHead className="w-14">S.No</TableHead>
           <TableHead>Pandit</TableHead>
           <TableHead>Bookings</TableHead>
           <TableHead>Completed pujas</TableHead>
@@ -169,8 +170,9 @@ function PanditTable({ rows }: { rows: CollectionPanditSummary[] }) {
         </TableRow>
       </TableHeader>
       <TableBody>
-        {rows.map((row) => (
+        {rows.map((row, index) => (
           <TableRow key={row.panditId}>
+            <TableCell className="text-muted-foreground">{index + 1}</TableCell>
             <TableCell>
               <p className="font-medium">{row.panditName}</p>
               <p className="text-xs text-muted-foreground">{row.mobile}</p>
@@ -189,17 +191,18 @@ function PanditTable({ rows }: { rows: CollectionPanditSummary[] }) {
             </TableCell>
           </TableRow>
         ))}
-        {rows.length === 0 && <TableRow><TableCell colSpan={9} className="py-8 text-center text-muted-foreground">No completed puja collections match these filters.</TableCell></TableRow>}
+        {rows.length === 0 && <TableRow><TableCell colSpan={10} className="py-8 text-center text-muted-foreground">No completed puja collections match these filters.</TableCell></TableRow>}
       </TableBody>
     </Table>
   );
 }
 
-function BookingTable({ rows }: { rows: CollectionBooking[] }) {
+function BookingTable({ rows, start }: { rows: CollectionBooking[]; start: number }) {
   return (
     <Table>
       <TableHeader>
         <TableRow>
+          <TableHead className="w-14">S.No</TableHead>
           <TableHead>Pandit</TableHead>
           <TableHead>Puja / service</TableHead>
           <TableHead>Quantity</TableHead>
@@ -223,8 +226,9 @@ function BookingTable({ rows }: { rows: CollectionBooking[] }) {
         </TableRow>
       </TableHeader>
       <TableBody>
-        {rows.map((row) => (
+        {rows.map((row, index) => (
           <TableRow key={row.id}>
+            <TableCell className="text-muted-foreground">{start + index + 1}</TableCell>
             <TableCell>{row.panditName}</TableCell>
             <TableCell className="max-w-48 truncate">{row.pujaName}</TableCell>
             <TableCell>{row.quantity}</TableCell>
@@ -247,17 +251,18 @@ function BookingTable({ rows }: { rows: CollectionBooking[] }) {
             <TableCell><StatusBadge status={row.settlementStatus} /></TableCell>
           </TableRow>
         ))}
-        {rows.length === 0 && <TableRow><TableCell colSpan={20} className="py-8 text-center text-muted-foreground">No completed puja collections match these filters.</TableCell></TableRow>}
+        {rows.length === 0 && <TableRow><TableCell colSpan={21} className="py-8 text-center text-muted-foreground">No completed puja collections match these filters.</TableCell></TableRow>}
       </TableBody>
     </Table>
   );
 }
 
-function SettlementTable({ rows }: { rows: CollectionSettlement[] }) {
+function SettlementTable({ rows, start }: { rows: CollectionSettlement[]; start: number }) {
   return (
     <Table>
       <TableHeader>
         <TableRow>
+          <TableHead className="w-14">S.No</TableHead>
           <TableHead>Date</TableHead>
           <TableHead>Pandit</TableHead>
           <TableHead>Amount</TableHead>
@@ -270,8 +275,9 @@ function SettlementTable({ rows }: { rows: CollectionSettlement[] }) {
         </TableRow>
       </TableHeader>
       <TableBody>
-        {rows.map((row) => (
+        {rows.map((row, index) => (
           <TableRow key={row.id}>
+            <TableCell className="text-muted-foreground">{start + index + 1}</TableCell>
             <TableCell>{new Date(row.paidAt).toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })}</TableCell>
             <TableCell>{row.panditName}</TableCell>
             <TableCell className="font-semibold">{formatCurrency(row.amount)}</TableCell>
@@ -283,7 +289,7 @@ function SettlementTable({ rows }: { rows: CollectionSettlement[] }) {
             <TableCell className="max-w-56 truncate">{row.remarks || "—"}</TableCell>
           </TableRow>
         ))}
-        {rows.length === 0 && <TableRow><TableCell colSpan={9} className="py-8 text-center text-muted-foreground">No settlements found.</TableCell></TableRow>}
+        {rows.length === 0 && <TableRow><TableCell colSpan={10} className="py-8 text-center text-muted-foreground">No settlements found.</TableCell></TableRow>}
       </TableBody>
     </Table>
   );
@@ -365,9 +371,9 @@ export function CollectionWorkspace({ section, initialPanditId }: { section: Sec
             {isOverview ? (
               <PanditTable rows={overview.data?.pandits ?? []} />
             ) : section === "settlements" ? (
-              <SettlementTable rows={settlements.data?.items ?? []} />
+              <SettlementTable rows={settlements.data?.items ?? []} start={((filters.page ?? 1) - 1) * (filters.limit ?? 25)} />
             ) : (
-              <BookingTable rows={bookings.data?.items ?? []} />
+              <BookingTable rows={bookings.data?.items ?? []} start={((filters.page ?? 1) - 1) * (filters.limit ?? 25)} />
             )}
           </CardContent>
           {activePage && (

@@ -76,6 +76,7 @@ export default function DirectoryManagementPage() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-14">S.No</TableHead>
                   <TableHead>Group</TableHead>
                   <TableHead>Page</TableHead>
                   <TableHead>Show</TableHead>
@@ -85,10 +86,11 @@ export default function DirectoryManagementPage() {
               </TableHeader>
               <TableBody>
                 {rows.length === 0 ? (
-                  <TableRow><TableCell colSpan={5} className="text-center text-muted-foreground">No published pages yet.</TableCell></TableRow>
+                  <TableRow><TableCell colSpan={6} className="text-center text-muted-foreground">No published pages yet.</TableCell></TableRow>
                 ) : null}
-                {rows.map((r) => (
+                {rows.map((r, index) => (
                   <TableRow key={r._id}>
+                    <TableCell className="text-muted-foreground">{index + 1}</TableCell>
                     <TableCell className="text-muted-foreground">{r.city}</TableCell>
                     <TableCell>
                       <div className="font-medium">{r.name}</div>

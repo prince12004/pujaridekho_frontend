@@ -18,6 +18,11 @@ export function paginateClient<T>(items: T[] | undefined, page: number) {
   };
 }
 
+// Row number shown in the S.No column; keeps counting across pages.
+export function serialNumber(page: number, index: number, pageSize: number = CLIENT_PAGE_SIZE) {
+  return (page - 1) * pageSize + index + 1;
+}
+
 export function AdminPagination({
   page,
   totalPages,

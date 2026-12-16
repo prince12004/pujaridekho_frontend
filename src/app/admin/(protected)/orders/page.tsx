@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { AdminPagination } from "@/features/admin/components/admin-pagination";
+import { AdminPagination, serialNumber } from "@/features/admin/components/admin-pagination";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
 import { useAdminAuth } from "@/features/admin/auth/admin-auth-context";
 import { type Order, useDeleteOrder, useOrders, useResolveOrderCancelRequest, useUpdateOrderStatus } from "@/features/admin/api/use-orders";
@@ -104,6 +104,7 @@ export default function OrdersPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
+                    <TableHead className="w-14">S.No</TableHead>
                     <TableHead>Order ID</TableHead>
                     <TableHead>Customer</TableHead>
                     <TableHead>Items</TableHead>
@@ -116,13 +117,14 @@ export default function OrdersPage() {
                 <TableBody>
                   {data?.items.length === 0 && (
                     <TableRow>
-                      <TableCell colSpan={isSuperAdmin ? 7 : 6} className="text-center text-muted-foreground">
+                      <TableCell colSpan={isSuperAdmin ? 8 : 7} className="text-center text-muted-foreground">
                         No orders yet.
                       </TableCell>
                     </TableRow>
                   )}
-                  {data?.items.map((order) => (
+                  {data?.items.map((order, index) => (
                     <TableRow key={order._id}>
+                      <TableCell className="text-muted-foreground">{serialNumber(page, index, data?.limit)}</TableCell>
                       <TableCell className="font-medium">{order.orderId}</TableCell>
                       <TableCell>
                         <p>{order.customerSnapshot?.name}</p>

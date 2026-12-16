@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { AdminPagination } from "@/features/admin/components/admin-pagination";
+import { AdminPagination, serialNumber } from "@/features/admin/components/admin-pagination";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
 import { SingleImageUpload } from "@/features/admin/components/single-image-upload";
 import { getErrorMessage } from "@/features/admin/lib/get-error-message";
@@ -139,6 +139,7 @@ export default function StoreProductsPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
+                    <TableHead className="w-14">S.No</TableHead>
                     <TableHead>Product</TableHead>
                     <TableHead>Category</TableHead>
                     <TableHead>Price</TableHead>
@@ -150,13 +151,14 @@ export default function StoreProductsPage() {
                 <TableBody>
                   {data?.data.length === 0 && (
                     <TableRow>
-                      <TableCell colSpan={6} className="text-center text-muted-foreground">
+                      <TableCell colSpan={7} className="text-center text-muted-foreground">
                         No products yet. Add the first one.
                       </TableCell>
                     </TableRow>
                   )}
-                  {data?.data.map((p) => (
+                  {data?.data.map((p, index) => (
                     <TableRow key={p.id} className={p.is_active ? "" : "opacity-50"}>
+                      <TableCell className="text-muted-foreground">{serialNumber(page, index, 20)}</TableCell>
                       <TableCell>
                         <div className="flex items-center gap-3">
                           {p.image_url ? (

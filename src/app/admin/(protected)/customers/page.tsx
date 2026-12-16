@@ -13,7 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { AdminPagination } from "@/features/admin/components/admin-pagination";
+import { AdminPagination, serialNumber } from "@/features/admin/components/admin-pagination";
 import { DeleteRecordButton } from "@/features/admin/components/delete-record-button";
 import { useAdminAuth } from "@/features/admin/auth/admin-auth-context";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
@@ -87,6 +87,7 @@ export default function CustomersPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
+                    <TableHead className="w-14">S.No</TableHead>
                     <TableHead>Name</TableHead>
                     <TableHead>Mobile</TableHead>
                     <TableHead>Email</TableHead>
@@ -98,13 +99,14 @@ export default function CustomersPage() {
                 <TableBody>
                   {data?.items.length === 0 && (
                     <TableRow>
-                      <TableCell colSpan={6} className="text-center text-muted-foreground">
+                      <TableCell colSpan={7} className="text-center text-muted-foreground">
                         No customers found.
                       </TableCell>
                     </TableRow>
                   )}
-                  {data?.items.map((customer) => (
+                  {data?.items.map((customer, index) => (
                     <TableRow key={customer._id}>
+                      <TableCell className="text-muted-foreground">{serialNumber(page, index, data?.limit)}</TableCell>
                       <TableCell className="font-medium">{customer.name}</TableCell>
                       <TableCell className="text-muted-foreground">{customer.mobile}</TableCell>
                       <TableCell className="text-muted-foreground">{customer.email ?? "—"}</TableCell>

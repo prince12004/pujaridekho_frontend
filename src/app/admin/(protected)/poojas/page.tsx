@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { AdminPagination } from "@/features/admin/components/admin-pagination";
+import { AdminPagination, serialNumber } from "@/features/admin/components/admin-pagination";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
 import { useDeletePooja, usePoojas, useUpdatePooja } from "@/features/admin/api/use-poojas";
 import { getErrorMessage } from "@/features/admin/lib/get-error-message";
@@ -100,6 +100,7 @@ export default function PoojasListPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
+                    <TableHead className="w-14">S.No</TableHead>
                     <TableHead>Order</TableHead>
                     <TableHead>Name</TableHead>
                     <TableHead>Category</TableHead>
@@ -111,13 +112,14 @@ export default function PoojasListPage() {
                 <TableBody>
                   {data?.items.length === 0 && (
                     <TableRow>
-                      <TableCell colSpan={6} className="text-center text-muted-foreground">
+                      <TableCell colSpan={7} className="text-center text-muted-foreground">
                         No poojas found.
                       </TableCell>
                     </TableRow>
                   )}
-                  {data?.items.map((pooja) => (
+                  {data?.items.map((pooja, index) => (
                     <TableRow key={pooja._id}>
+                      <TableCell className="text-muted-foreground">{serialNumber(page, index, data?.limit)}</TableCell>
                       <TableCell>
                         <OrderCell id={pooja._id} value={pooja.sortOrder ?? 0} />
                       </TableCell>

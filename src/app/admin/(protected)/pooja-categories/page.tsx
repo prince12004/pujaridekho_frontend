@@ -126,6 +126,7 @@ export default function PoojaCategoriesPage() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-14">S.No</TableHead>
                   <TableHead>Name</TableHead>
                   <TableHead>Slug</TableHead>
                   <TableHead>Status</TableHead>
@@ -135,13 +136,14 @@ export default function PoojaCategoriesPage() {
               <TableBody>
                 {categories?.length === 0 && (
                   <TableRow>
-                    <TableCell colSpan={4} className="text-center text-muted-foreground">
+                    <TableCell colSpan={5} className="text-center text-muted-foreground">
                       No categories yet. Create your first one.
                     </TableCell>
                   </TableRow>
                 )}
-                {categories?.map((category) => (
+                {categories?.map((category, index) => (
                   <TableRow key={category._id}>
+                    <TableCell className="text-muted-foreground">{index + 1}</TableCell>
                     <TableCell className="font-medium">{category.name}</TableCell>
                     <TableCell className="text-muted-foreground">{category.slug}</TableCell>
                     <TableCell>

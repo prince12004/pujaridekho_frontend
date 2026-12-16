@@ -115,6 +115,7 @@ export default function TestimonialsPage() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-14">S.No</TableHead>
                   <TableHead>Name</TableHead>
                   <TableHead>Rating</TableHead>
                   <TableHead>Quote</TableHead>
@@ -125,13 +126,14 @@ export default function TestimonialsPage() {
               <TableBody>
                 {testimonials?.length === 0 && (
                   <TableRow>
-                    <TableCell colSpan={5} className="text-center text-muted-foreground">
+                    <TableCell colSpan={6} className="text-center text-muted-foreground">
                       No testimonials yet.
                     </TableCell>
                   </TableRow>
                 )}
-                {testimonials?.map((t) => (
+                {testimonials?.map((t, index) => (
                   <TableRow key={t._id}>
+                    <TableCell className="text-muted-foreground">{index + 1}</TableCell>
                     <TableCell className="font-medium">{t.name}</TableCell>
                     <TableCell>
                       <span className="flex items-center gap-1 text-sm">

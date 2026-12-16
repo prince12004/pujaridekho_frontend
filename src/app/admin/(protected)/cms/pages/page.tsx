@@ -116,6 +116,7 @@ export default function PagesCmsPage() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-14">S.No</TableHead>
                   <TableHead>Title</TableHead>
                   <TableHead>Slug</TableHead>
                   <TableHead>Status</TableHead>
@@ -125,13 +126,14 @@ export default function PagesCmsPage() {
               <TableBody>
                 {pages?.length === 0 && (
                   <TableRow>
-                    <TableCell colSpan={4} className="text-center text-muted-foreground">
+                    <TableCell colSpan={5} className="text-center text-muted-foreground">
                       No pages yet.
                     </TableCell>
                   </TableRow>
                 )}
-                {pages?.map((page) => (
+                {pages?.map((page, index) => (
                   <TableRow key={page._id}>
+                    <TableCell className="text-muted-foreground">{index + 1}</TableCell>
                     <TableCell className="font-medium">{page.title}</TableCell>
                     <TableCell className="text-muted-foreground">/pages/{page.slug}</TableCell>
                     <TableCell>

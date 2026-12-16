@@ -165,6 +165,7 @@ function LocationsPageInner() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-14">S.No</TableHead>
                   <TableHead>Name</TableHead>
                   {type !== "city" ? <TableHead>City</TableHead> : null}
                   {type !== "city" ? <TableHead>Inside</TableHead> : null}
@@ -176,15 +177,16 @@ function LocationsPageInner() {
               <TableBody>
                 {locations?.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={6} className="text-center text-muted-foreground">
+                    <TableCell colSpan={7} className="text-center text-muted-foreground">
                       Nothing here yet.
                     </TableCell>
                   </TableRow>
                 ) : null}
-                {locations?.map((l) => {
+                {locations?.map((l, index) => {
                   const page = l.pages?.find((p) => p.pageType === "location");
                   return (
                     <TableRow key={l._id}>
+                      <TableCell className="text-muted-foreground">{index + 1}</TableCell>
                       <TableCell>
                         <div className="font-medium">{l.name}</div>
                         <div className="text-xs text-muted-foreground">{l.slug}</div>

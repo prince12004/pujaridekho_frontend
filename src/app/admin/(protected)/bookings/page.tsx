@@ -15,7 +15,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { ALL_RECORDS_LIMIT, AdminPagination } from "@/features/admin/components/admin-pagination";
+import { ALL_RECORDS_LIMIT, AdminPagination, serialNumber } from "@/features/admin/components/admin-pagination";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
 import { useBookingCities, useBookings } from "@/features/admin/api/use-bookings";
 import { usePoojas } from "@/features/admin/api/use-poojas";
@@ -244,6 +244,7 @@ export default function BookingsListPage() {
                 <Table>
                   <TableHeader>
                     <TableRow>
+                      <TableHead className="w-14">S.No</TableHead>
                       <TableHead>Booking ID</TableHead>
                       <TableHead>Booked On</TableHead>
                       <TableHead>Customer</TableHead>
@@ -261,15 +262,16 @@ export default function BookingsListPage() {
                     {data?.items.length === 0 && (
                       <TableRow>
                         <TableCell
-                          colSpan={11}
+                          colSpan={12}
                           className="text-center text-muted-foreground"
                         >
                           No bookings found.
                         </TableCell>
                       </TableRow>
                     )}
-                    {data?.items.map((booking) => (
+                    {data?.items.map((booking, index) => (
                       <TableRow key={booking._id} className="cursor-pointer">
+                        <TableCell className="text-muted-foreground">{serialNumber(page, index, data?.limit)}</TableCell>
                         <TableCell>
                           <Link
                             href={`/admin/bookings/${booking._id}`}

@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { AdminPagination, paginateClient } from "@/features/admin/components/admin-pagination";
+import { AdminPagination, paginateClient, serialNumber } from "@/features/admin/components/admin-pagination";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
 import { SEO_PAGE_TYPES, type SeoPageType, useSeoLocations, useSeoPages } from "@/features/admin/api/use-seo-management";
 import { env } from "@/lib/env";
@@ -112,6 +112,7 @@ function SeoPagesListInner() {
               <Table>
                 <TableHeader>
                   <TableRow>
+                    <TableHead className="w-14">S.No</TableHead>
                     <TableHead>Page</TableHead>
                     {pageType !== "service" ? <TableHead>Location</TableHead> : null}
                     <TableHead>Content</TableHead>
@@ -123,13 +124,14 @@ function SeoPagesListInner() {
                 <TableBody>
                   {pageItems.length === 0 ? (
                     <TableRow>
-                      <TableCell colSpan={6} className="text-center text-muted-foreground">
+                      <TableCell colSpan={7} className="text-center text-muted-foreground">
                         No pages found.
                       </TableCell>
                     </TableRow>
                   ) : null}
-                  {pageItems.map((p) => (
+                  {pageItems.map((p, index) => (
                     <TableRow key={p._id}>
+                      <TableCell className="text-muted-foreground">{serialNumber(page, index)}</TableCell>
                       <TableCell>
                         <Link href={`/admin/seo-management/pages/${p._id}`} className="font-medium text-primary">
                           {p.name}

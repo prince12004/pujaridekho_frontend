@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { AdminPagination } from "@/features/admin/components/admin-pagination";
+import { AdminPagination, serialNumber } from "@/features/admin/components/admin-pagination";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
 import { useDeleteFestival, useFestivals } from "@/features/admin/api/use-festivals";
 import { getErrorMessage } from "@/features/admin/lib/get-error-message";
@@ -65,6 +65,7 @@ export default function FestivalsListPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
+                    <TableHead className="w-14">S.No</TableHead>
                     <TableHead>Name</TableHead>
                     <TableHead>Date</TableHead>
                     <TableHead>Starting Price</TableHead>
@@ -75,13 +76,14 @@ export default function FestivalsListPage() {
                 <TableBody>
                   {data?.items.length === 0 && (
                     <TableRow>
-                      <TableCell colSpan={5} className="text-center text-muted-foreground">
+                      <TableCell colSpan={6} className="text-center text-muted-foreground">
                         No festivals yet.
                       </TableCell>
                     </TableRow>
                   )}
-                  {data?.items.map((festival) => (
+                  {data?.items.map((festival, index) => (
                     <TableRow key={festival._id}>
+                      <TableCell className="text-muted-foreground">{serialNumber(page, index, data?.limit)}</TableCell>
                       <TableCell className="font-medium">{festival.name}</TableCell>
                       <TableCell className="text-muted-foreground">{festival.dateLabel ?? "—"}</TableCell>
                       <TableCell>₹{festival.startingPrice.toLocaleString("en-IN")}</TableCell>

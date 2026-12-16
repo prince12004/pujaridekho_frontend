@@ -57,6 +57,7 @@ export default function StoreCategoriesPage() {
             <Table>
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-14">S.No</TableHead>
                   <TableHead>Category</TableHead>
                   <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
@@ -64,13 +65,14 @@ export default function StoreCategoriesPage() {
               <TableBody>
                 {data?.length === 0 && (
                   <TableRow>
-                    <TableCell colSpan={2} className="text-center text-muted-foreground">
+                    <TableCell colSpan={3} className="text-center text-muted-foreground">
                       No categories yet. They are also created when you add a product.
                     </TableCell>
                   </TableRow>
                 )}
-                {data?.map((c) => (
+                {data?.map((c, index) => (
                   <TableRow key={c.id}>
+                    <TableCell className="text-muted-foreground">{index + 1}</TableCell>
                     <TableCell className="font-medium">{c.name}</TableCell>
                     <TableCell className="text-right">
                       <Button variant="ghost" size="icon-sm" onClick={() => remove(c.id, c.name)} aria-label={`Delete ${c.name}`}>

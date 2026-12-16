@@ -115,6 +115,7 @@ export function SelectedPujas({
             <Table className="min-w-[640px]">
               <TableHeader>
                 <TableRow>
+                  <TableHead className="w-14">S.No</TableHead>
                   <TableHead>Puja Name</TableHead>
                   <TableHead>Package</TableHead>
                   <TableHead className="w-24">Quantity</TableHead>
@@ -124,12 +125,13 @@ export function SelectedPujas({
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {rows.map((row) => {
+                {rows.map((row, index) => {
                   const packages = row.pooja?.packages ?? [];
                   const name = rowName(row);
                   const listed = catalogPrice(row, city);
                   return (
                     <TableRow key={row.key}>
+                      <TableCell className="text-muted-foreground">{index + 1}</TableCell>
                       <TableCell className="font-medium whitespace-normal">
                         {row.pooja ? (
                           row.pooja.name
@@ -213,7 +215,7 @@ export function SelectedPujas({
                   );
                 })}
                 <TableRow>
-                  <TableCell colSpan={4} className="text-right font-semibold">
+                  <TableCell colSpan={5} className="text-right font-semibold">
                     Pooja total
                   </TableCell>
                   <TableCell className="text-right font-bold">{rupees(total)}</TableCell>

@@ -6,7 +6,7 @@ import { Inbox, Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { AdminPagination, paginateClient } from "@/features/admin/components/admin-pagination";
+import { AdminPagination, paginateClient, serialNumber } from "@/features/admin/components/admin-pagination";
 import { DeleteRecordButton } from "@/features/admin/components/delete-record-button";
 import { useHomeLeads } from "@/features/admin/api/use-leads";
 
@@ -53,6 +53,7 @@ export function IncompleteCheckouts() {
               <Table>
                 <TableHeader>
                   <TableRow>
+                    <TableHead className="w-14">S.No</TableHead>
                     <TableHead>Submitted On</TableHead>
                     <TableHead>Customer</TableHead>
                     <TableHead>City</TableHead>
@@ -65,8 +66,9 @@ export function IncompleteCheckouts() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {pageItems.map((lead) => (
+                  {pageItems.map((lead, index) => (
                     <TableRow key={lead._id}>
+                      <TableCell className="text-muted-foreground">{serialNumber(page, index)}</TableCell>
                       <TableCell className="whitespace-nowrap text-muted-foreground">
                         {new Date(lead.updatedAt ?? lead.createdAt).toLocaleString("en-IN", {
                           day: "2-digit",

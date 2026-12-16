@@ -32,7 +32,8 @@ export function usePushCampaigns(page = 1) {
     queryFn: async () =>
       (
         await adminApiClient.get<{
-          data: { items: PushCampaign[]; total: number; totalPages: number; pushConfigured: boolean };
+          data: { items: PushCampaign[]; total: number; totalPages: number;
+  limit: number; pushConfigured: boolean };
         }>("/push", { params: { page } })
       ).data.data,
   });

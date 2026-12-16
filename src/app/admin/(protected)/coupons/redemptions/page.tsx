@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { AdminPagination } from "@/features/admin/components/admin-pagination";
+import { AdminPagination, serialNumber } from "@/features/admin/components/admin-pagination";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
 import { DateFilter, EMPTY_DATE_FILTER } from "@/features/admin/components/date-filter";
 import { dateRangeFor } from "@/features/admin/lib/date-presets";
@@ -140,6 +140,7 @@ export default function CouponUsagePage() {
               <Table>
                 <TableHeader>
                   <TableRow>
+                    <TableHead className="w-14">S.No</TableHead>
                     <TableHead>Date</TableHead>
                     <TableHead>Customer</TableHead>
                     <TableHead>Coupon</TableHead>
@@ -153,13 +154,14 @@ export default function CouponUsagePage() {
                 <TableBody>
                   {data?.items.length === 0 && (
                     <TableRow>
-                      <TableCell colSpan={8} className="text-center text-muted-foreground">
+                      <TableCell colSpan={9} className="text-center text-muted-foreground">
                         No redemptions found.
                       </TableCell>
                     </TableRow>
                   )}
-                  {data?.items.map((r) => (
+                  {data?.items.map((r, index) => (
                     <TableRow key={r._id}>
+                      <TableCell className="text-muted-foreground">{serialNumber(page, index, data?.limit)}</TableCell>
                       <TableCell className="whitespace-nowrap text-muted-foreground">{new Date(r.redeemedAt ?? r.createdAt).toLocaleDateString("en-IN")}</TableCell>
                       <TableCell>
                         <div className="font-medium capitalize">{r.customerName ?? "—"}</div>

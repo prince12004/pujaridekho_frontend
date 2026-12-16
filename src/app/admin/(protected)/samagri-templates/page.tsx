@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { AdminPagination } from "@/features/admin/components/admin-pagination";
+import { AdminPagination, serialNumber } from "@/features/admin/components/admin-pagination";
 import { AdminPageHeader } from "@/features/admin/components/page-header";
 import { useDeleteSamagriTemplate, useSamagriTemplates } from "@/features/admin/api/use-samagri-templates";
 import { getErrorMessage } from "@/features/admin/lib/get-error-message";
@@ -64,6 +64,7 @@ export default function SamagriTemplatesPage() {
               <Table>
                 <TableHeader>
                   <TableRow>
+                    <TableHead className="w-14">S.No</TableHead>
                     <TableHead>Template Name</TableHead>
                     <TableHead>Linked Pooja</TableHead>
                     <TableHead>Included Items</TableHead>
@@ -74,13 +75,14 @@ export default function SamagriTemplatesPage() {
                 <TableBody>
                   {data?.items.length === 0 && (
                     <TableRow>
-                      <TableCell colSpan={5} className="text-center text-muted-foreground">
+                      <TableCell colSpan={6} className="text-center text-muted-foreground">
                         No samagri templates yet.
                       </TableCell>
                     </TableRow>
                   )}
-                  {data?.items.map((template) => (
+                  {data?.items.map((template, index) => (
                     <TableRow key={template._id}>
+                      <TableCell className="text-muted-foreground">{serialNumber(page, index, data?.limit)}</TableCell>
                       <TableCell className="font-medium">{template.samagriTemplateName}</TableCell>
                       <TableCell className="text-muted-foreground">
                         {typeof template.pooja === "object" ? template.pooja.name : "—"}
