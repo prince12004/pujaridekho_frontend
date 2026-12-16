@@ -9,6 +9,7 @@ import { fetchContactSettings, fetchFooterGroups, fetchSeoSettings } from "@/fea
 import "./globals.css";
 import { NetworkStatus } from "@/components/shared/network-status";
 import { ClarityAnalytics } from "@/components/shared/clarity-analytics";
+import { GoogleAnalytics } from "@/components/shared/google-analytics";
 import { HOME_DESCRIPTION, HOME_TITLE } from "@/lib/constants";
 
 const geistMono = Geist_Mono({
@@ -71,6 +72,7 @@ export default async function RootLayout({
           <NetworkStatus />
         </AppProviders>
         <ClarityAnalytics />
+        <GoogleAnalytics />
       </body>
     </html>
   );
