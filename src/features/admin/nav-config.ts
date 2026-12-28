@@ -49,6 +49,8 @@ export interface AdminNavItem {
   icon: LucideIcon;
   permission?: string;
   comingSoon?: boolean;
+  // Which "new in the last 24 hours" count to show next to the label.
+  badge?: "bookings" | "enquiries" | "homeLeads";
 }
 
 export interface AdminNavSection {
@@ -64,13 +66,13 @@ export const ADMIN_NAV: AdminNavSection[] = [
   {
     title: "Bookings",
     items: [
-      { label: "All Bookings", href: "/admin/bookings", icon: CalendarCheck, permission: "bookings:view" },
+      { label: "All Bookings", href: "/admin/bookings", icon: CalendarCheck, permission: "bookings:view", badge: "bookings" },
       { label: "Create Offline Booking", href: "/admin/bookings/offline/new", icon: CalendarPlus, permission: "bookings:create" },
     ],
   },
   {
     title: "Enquiries",
-    items: [{ label: "Enquiries", href: "/admin/crm/inquiries", icon: Contact, permission: "crm:view" }],
+    items: [{ label: "Enquiries", href: "/admin/crm/inquiries", icon: Contact, permission: "crm:view", badge: "enquiries" }],
   },
   {
     title: "Pujas",
@@ -94,7 +96,7 @@ export const ADMIN_NAV: AdminNavSection[] = [
     items: [
       { label: "Customers", href: "/admin/customers", icon: Users, permission: "customers:view" },
       { label: "Consultations", href: "/admin/consultations", icon: MessageCircleQuestion, permission: "consultations:manage" },
-      { label: "Homepage Form Leads", href: "/admin/leads", icon: Inbox, permission: "consultations:manage" },
+      { label: "Homepage Form Leads", href: "/admin/leads", icon: Inbox, permission: "consultations:manage", badge: "homeLeads" },
     ],
   },
   {

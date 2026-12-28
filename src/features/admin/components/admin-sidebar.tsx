@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { ADMIN_NAV } from "@/features/admin/nav-config";
 import { useAdminAuth } from "@/features/admin/auth/admin-auth-context";
 import { Badge } from "@/components/ui/badge";
+import { useSidebarCounts } from "@/features/admin/api/use-sidebar-counts";
 import { LogoMark } from "@/components/layout/logo";
 
 interface AdminSidebarProps {
@@ -18,6 +19,7 @@ interface AdminSidebarProps {
 export function AdminSidebar({ collapsed, onToggleCollapsed, onNavigate }: AdminSidebarProps) {
   const pathname = usePathname();
   const { hasPermission } = useAdminAuth();
+  const { data: counts } = useSidebarCounts();
 
   return (
     <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
@@ -47,6 +49,7 @@ export function AdminSidebar({ collapsed, onToggleCollapsed, onNavigate }: Admin
                 if (item.permission && !hasPermission(item.permission) && !item.comingSoon) return null;
                 const isActive = pathname === item.href || (pathname?.startsWith(item.href + "/") ?? false);
                 const Icon = item.icon;
+                const count = item.badge ? counts?.[item.badge] ?? 0 : 0;
                 return (
                   <li key={item.href}>
                     <Link
@@ -63,6 +66,14 @@ export function AdminSidebar({ collapsed, onToggleCollapsed, onNavigate }: Admin
                     >
                       <Icon className="size-4 shrink-0" />
                       {!collapsed && <span className="truncate">{item.label}</span>}
+                      {!collapsed && count > 0 && (
+                        <span
+                          title="New in the last 24 hours"
+                          className="ml-auto min-w-5 shrink-0 rounded-full bg-orange-500 px-1.5 py-0.5 text-center text-[10px] leading-none font-semibold text-white"
+                        >
+                          {count > 99 ? "99+" : count}
+                        </span>
+                      )}
                       {!collapsed && item.comingSoon && (
                         <Badge variant="outline" className="ml-auto shrink-0 border-sidebar-foreground/20 text-[10px] text-sidebar-foreground/50">
                           Soon
