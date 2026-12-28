@@ -7,6 +7,8 @@ import { images } from "@/lib/images";
 import type { Pooja } from "@/features/home/types";
 import type { ImageKey } from "@/lib/images";
 import { ADVANCE_AMOUNT } from "@/lib/booking-fees";
+import { CityPrice } from "@/components/shared/city-price";
+import type { PriceablePackage } from "@/lib/pooja-pricing";
 
 function resolveImage(src: string) {
   return (src in images ? images[src as ImageKey] : src) || images.bowlWoodenTable;
@@ -30,6 +32,8 @@ export function PoojaCard({
         tag?: string;
         /** More than one package: the price shown is the lowest one. */
         startsFrom?: boolean;
+        /** Lets the price follow the visitor's city. */
+        packages?: PriceablePackage[];
       };
   hrefBase?: string;
   comingSoon?: boolean;
@@ -75,11 +79,11 @@ export function PoojaCard({
               {"startsFrom" in pooja && pooja.startsFrom ? (
                 <span className="text-[11px] font-semibold text-muted-foreground">From</span>
               ) : null}
-              <span className="font-heading text-lg text-secondary">₹{pooja.price.toLocaleString("en-IN")}</span>
+              <span className="font-heading text-lg text-secondary">₹<CityPrice startingPrice={pooja.price} packages={"packages" in pooja ? pooja.packages : undefined} /></span>
               <span className="text-[11px] font-semibold text-muted-foreground">+ ₹{ADVANCE_AMOUNT} booking fee</span>
             </div>
             <div className="text-[11px] font-semibold text-muted-foreground">
-              {"startsFrom" in pooja && pooja.startsFrom ? "Starting total" : "Total"} ₹{(pooja.price + ADVANCE_AMOUNT).toLocaleString("en-IN")} · Samagri optional
+              {"startsFrom" in pooja && pooja.startsFrom ? "Starting total" : "Total"} ₹<CityPrice startingPrice={pooja.price} packages={"packages" in pooja ? pooja.packages : undefined} extra={ADVANCE_AMOUNT} /> · Samagri optional
             </div>
           </div>
           {comingSoon ? (

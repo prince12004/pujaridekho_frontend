@@ -5,17 +5,16 @@ import { Check, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { PoojaPackage } from "@/features/poojas/types";
 import { usePoojaBookingSelection } from "@/features/poojas/components/pooja-booking-context";
-import { readCheckoutPrefill } from "@/features/checkout/checkout-storage";
+import { useUserCity } from "@/providers/user-city-provider";
 import { resolvePackagePrice } from "@/lib/pooja-pricing";
 import { ADVANCE_AMOUNT } from "@/lib/booking-fees";
 
 export function PoojaPackages({ packages }: { packages: PoojaPackage[] }) {
   const { selectedPackage, setSelectedPackage } = usePoojaBookingSelection();
-  // Best-effort — only known this early if the customer already picked a
-  // city on the homepage widget earlier in this session. Checkout re-resolves
-  // authoritatively once the city is guaranteed to be known.
-  const sessionCity = typeof window !== "undefined" ? readCheckoutPrefill()?.city : undefined;
-  const priceFor = (pkg: PoojaPackage) => resolvePackagePrice(pkg, sessionCity);
+  // The visitor's city (from their location or the header selector). The server
+  // still works out the final price from the city on the booking.
+  const { city: userCity } = useUserCity();
+  const priceFor = (pkg: PoojaPackage) => resolvePackagePrice(pkg, userCity);
 
   // Pre-select the first package on load so the price estimate and booking
   // widget always have a package to work with — guarded by a ref so it only
@@ -30,6 +29,16 @@ export function PoojaPackages({ packages }: { packages: PoojaPackage[] }) {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [packages, selectedPackage, setSelectedPackage]);
+
+  // City changed after a package was picked: keep its price in step with the new city.
+  useEffect(() => {
+    if (!selectedPackage) return;
+    const pkg = packages.find((x) => x.name === selectedPackage.name);
+    if (!pkg) return;
+    const next = resolvePackagePrice(pkg, userCity);
+    if (next !== selectedPackage.price) setSelectedPackage({ name: pkg.name, price: next });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userCity]);
 
   return (
     <div className="flex flex-col gap-4">

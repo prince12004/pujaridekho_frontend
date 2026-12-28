@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/layout/logo";
 import { MegaMenuContent } from "@/components/layout/mega-menu-content";
 import { MobileNav } from "@/components/layout/mobile-nav";
+import { CitySelector } from "@/components/layout/city-selector";
 import { SearchOverlay } from "@/components/shared/search-overlay";
 import { useAuthModal } from "@/providers/auth-modal-provider";
 import { useCart } from "@/features/cart/cart-context";
@@ -123,6 +124,7 @@ export function SiteHeader() {
         </NavigationMenu>
 
         <div className="flex items-center gap-1">
+          <CitySelector />
           <Button
             variant="ghost"
             size="icon"

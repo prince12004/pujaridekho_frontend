@@ -12,7 +12,7 @@ interface PublicPooja {
   name: string;
   featuredImage?: string;
   startingPrice: number;
-  packages?: { price: number }[];
+  packages?: { price: number; cityPrices?: { city: string; price: number }[] }[];
   marketPrice?: number;
   category?: { name: string };
 }
@@ -55,6 +55,7 @@ export async function FeaturedPoojas() {
                   marketPrice: pooja.marketPrice,
                   image: pooja.featuredImage ?? "bowlWoodenTable",
                   startsFrom: (pooja.packages?.length ?? 0) > 1,
+                  packages: pooja.packages,
                 }}
               />
             </Reveal>
