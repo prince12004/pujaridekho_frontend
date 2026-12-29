@@ -12,18 +12,26 @@ export interface SamagriIncludedItem {
   estimatedPrice: number;
   mrp?: number;
   image?: string;
+  /** Only shown when one of these packages is selected; empty = every package. */
+  forPackages?: string[];
 }
 
 export function SamagriSelector({
   basePrice,
-  includedItems,
+  includedItems: allItems,
   estimatedSamagriMrp,
 }: {
   basePrice: number;
   includedItems: SamagriIncludedItem[];
   estimatedSamagriMrp?: number;
 }) {
-  const { setSelectedSamagri } = usePoojaBookingSelection();
+  const { setSelectedSamagri, selectedPackage } = usePoojaBookingSelection();
+  // Items tied to a package (the Havan items) show only when that package is selected.
+  const packageName = selectedPackage?.name;
+  const includedItems = useMemo(
+    () => allItems.filter((item) => !item.forPackages?.length || (packageName ? item.forPackages.includes(packageName) : false)),
+    [allItems, packageName],
+  );
   const [expanded, setExpanded] = useState(false);
   const [checkedNames, setCheckedNames] = useState<Set<string>>(new Set());
 
@@ -34,6 +42,12 @@ export function SamagriSelector({
   useEffect(() => {
     setSelectedSamagri(checkedItems.map((item) => ({ name: item.itemName, price: item.estimatedPrice })));
   }, [checkedItems, setSelectedSamagri]);
+
+  // Package switched while the kit is open: keep every item that applies ticked.
+  useEffect(() => {
+    if (expanded) setCheckedNames(new Set(includedItems.map((item) => item.itemName)));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [packageName]);
 
   const toggleExpanded = () => {
     if (expanded) {

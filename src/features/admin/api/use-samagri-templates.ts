@@ -26,6 +26,7 @@ export interface IncludedItem {
   arrangedBy?: string;
   required?: boolean;
   image?: string;
+  forPackages?: string[];
 }
 
 export interface SamagriTemplate {

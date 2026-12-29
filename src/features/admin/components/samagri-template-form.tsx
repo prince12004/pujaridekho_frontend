@@ -32,6 +32,8 @@ const includedItemSchema = z.object({
   category: z.string().optional(),
   required: z.boolean().optional(),
   image: z.string().optional(),
+  // Kept as-is when the template is saved (not edited here): packages this item is limited to.
+  forPackages: z.array(z.string()).optional(),
 });
 
 const formSchema = z.object({
