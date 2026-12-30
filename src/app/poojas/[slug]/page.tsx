@@ -1,3 +1,4 @@
+import { PoojaHeroImage } from "@/features/poojas/components/pooja-hero-image";
 import { AppPromoBanner } from "@/features/app-promo/app-promo-banner";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -132,7 +133,7 @@ export default async function PoojaDetailPage({ params }: { params: Promise<{ sl
         <Container className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_380px]">
           <div>
             <div className="relative hidden h-[420px] overflow-hidden rounded-3xl lg:block">
-              <img src={headingImage} alt={pooja.name} fetchPriority="high" className="h-full w-full object-cover" />
+              <PoojaHeroImage src={headingImage} alt={pooja.name} />
             </div>
             {galleryItems.length > 0 ? <PoojaGallery images={galleryItems} alt={pooja.name} /> : null}
 
