@@ -16,6 +16,7 @@ export function CheckoutCta({
   basePrice,
   title,
   packages = [],
+  bookingFee = ADVANCE_AMOUNT,
 }: {
   slug: string;
   name: string;
@@ -23,6 +24,8 @@ export function CheckoutCta({
   basePrice: number;
   title?: string;
   packages?: { name: string; price: number }[];
+  /** This puja's booking fee (0 = none). */
+  bookingFee?: number;
 }) {
   const router = useRouter();
   const { selectedPackage, selectedSamagri } = usePoojaBookingSelection();
@@ -31,7 +34,7 @@ export function CheckoutCta({
   const bookingPrice = selectedPackage?.price ?? basePrice;
 
   // Same total the checkout charges: package + samagri + booking fee.
-  const estimatedTotal = bookingPrice + samagriTotal + ADVANCE_AMOUNT;
+  const estimatedTotal = bookingPrice + samagriTotal + bookingFee;
 
   function handleBookNow() {
     readCheckoutPrefillForSlug(slug);
@@ -83,10 +86,12 @@ export function CheckoutCta({
             <span className="font-semibold text-foreground">₹{samagriTotal.toLocaleString("en-IN")}</span>
           </div>
         ) : null}
-        <div className="flex items-center justify-between">
-          <span className="text-muted-foreground">Booking fee</span>
-          <span className="font-semibold text-foreground">₹{ADVANCE_AMOUNT}</span>
-        </div>
+        {bookingFee > 0 ? (
+          <div className="flex items-center justify-between">
+            <span className="text-muted-foreground">Booking fee</span>
+            <span className="font-semibold text-foreground">₹{bookingFee}</span>
+          </div>
+        ) : null}
         <div className="mt-1 flex items-center justify-between border-t border-dashed border-border pt-2">
           <span className="font-semibold text-foreground">Estimated Total</span>
           <span className="font-heading text-lg text-primary">₹{estimatedTotal.toLocaleString("en-IN")}</span>

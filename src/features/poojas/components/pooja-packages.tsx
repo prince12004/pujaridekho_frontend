@@ -9,7 +9,17 @@ import { useUserCity } from "@/providers/user-city-provider";
 import { resolvePackagePrice } from "@/lib/pooja-pricing";
 import { ADVANCE_AMOUNT } from "@/lib/booking-fees";
 
-export function PoojaPackages({ packages }: { packages: PoojaPackage[] }) {
+export function PoojaPackages({
+  packages,
+  bookingFee = ADVANCE_AMOUNT,
+  samagriIncluded = false,
+}: {
+  packages: PoojaPackage[];
+  bookingFee?: number;
+  /** Every package already covers the samagri. */
+  samagriIncluded?: boolean;
+}) {
+  const fee = bookingFee;
   const { selectedPackage, setSelectedPackage } = usePoojaBookingSelection();
   // The visitor's city (from their location or the header selector). The server
   // still works out the final price from the city on the booking.
@@ -44,8 +54,17 @@ export function PoojaPackages({ packages }: { packages: PoojaPackage[] }) {
     <div className="flex flex-col gap-4">
     <p className="rounded-xl border border-border bg-muted/40 px-4 py-3 text-sm text-muted-foreground">
       {packages.length > 1 ? "Packages differ in the rituals performed, duration and number of pandits. " : ""}
-      Package prices are for the pandit&apos;s service. <strong className="text-foreground">Samagri is not included</strong> — add the
-      optional kit below or arrange it yourself. A non-refundable ₹{ADVANCE_AMOUNT} booking fee is added at checkout.
+      {samagriIncluded ? (
+        <>
+          Package price <strong className="text-foreground">includes all the required puja samagri</strong>.
+        </>
+      ) : (
+        <>
+          Package prices are for the pandit&apos;s service. <strong className="text-foreground">Samagri is not included</strong> — add the
+          optional kit below or arrange it yourself.
+        </>
+      )}
+      {fee > 0 ? ` A non-refundable ₹${fee} booking fee is added at checkout.` : " No booking fee is charged on this puja."}
     </p>
     <div className={`grid grid-cols-1 gap-5 ${packages.length > 1 ? "sm:grid-cols-2" : ""}`}>
       {packages.map((pkg) => {
@@ -65,7 +84,7 @@ export function PoojaPackages({ packages }: { packages: PoojaPackage[] }) {
             <div>
               <div className="font-heading text-3xl text-secondary">₹{price.toLocaleString("en-IN")}</div>
               <span className="block text-xs text-muted-foreground">
-                + ₹{ADVANCE_AMOUNT} booking fee = ₹{(price + ADVANCE_AMOUNT).toLocaleString("en-IN")} total · samagri not included
+                {fee > 0 ? `+ ₹${fee} booking fee = ₹${(price + fee).toLocaleString("en-IN")} total` : "No booking fee"} · samagri {pkg.samagriIncluded ? "included" : "not included"}
               </span>
             </div>
             <ul className="flex flex-col gap-2.5">

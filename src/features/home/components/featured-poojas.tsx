@@ -15,6 +15,7 @@ interface PublicPooja {
   packages?: { price: number; cityPrices?: { city: string; price: number }[] }[];
   marketPrice?: number;
   category?: { name: string };
+  bookingFee?: number | null;
 }
 
 async function fetchFeaturedPoojas(): Promise<PublicPooja[]> {
@@ -56,6 +57,7 @@ export async function FeaturedPoojas() {
                   image: pooja.featuredImage ?? "bowlWoodenTable",
                   startsFrom: (pooja.packages?.length ?? 0) > 1,
                   packages: pooja.packages,
+                  bookingFee: pooja.bookingFee,
                 }}
               />
             </Reveal>

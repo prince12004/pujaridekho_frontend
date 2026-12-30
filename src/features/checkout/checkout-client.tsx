@@ -10,6 +10,7 @@ import { CalendarDays, ChevronDown, ChevronUp, Loader2, MapPinned, Pencil, Spark
 import { Container } from "@/components/shared/container";
 import { Breadcrumb } from "@/components/shared/breadcrumb";
 import { PaymentOptionSelector, ADVANCE_AMOUNT, type PaymentOption } from "@/components/shared/payment-option-selector";
+import { bookingFeeOf } from "@/lib/booking-fees";
 import { BookingPolicyNote } from "@/components/shared/booking-policy-note";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -242,7 +243,7 @@ export function CheckoutClient() {
     : (prefill?.selectedPackage?.price ?? Number(service?.startingPrice ?? 0));
   const distanceCharge = 0;
 
-  const platformFee = ADVANCE_AMOUNT;
+  const platformFee = bookingFeeOf(service);
   const couponDiscount = coupon?.discount ?? 0;
   const estimatedTotal = poojaPrice + samagriTotal + distanceCharge + platformFee - couponDiscount;
 
@@ -306,6 +307,9 @@ export function CheckoutClient() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [requoteKey]);
   const advanceAmount = ADVANCE_AMOUNT;
+  // A puja with no booking fee is paid in full: there is no "₹99 now" option for it.
+  const advanceAvailable = platformFee > 0;
+  const chosenOption: PaymentOption = advanceAvailable ? paymentOption : "full";
 
   async function captureDetails(details: CheckoutPrefill) {
     if (!slug || !service || !hasRequiredDetails(details)) return;
@@ -364,7 +368,7 @@ export function CheckoutClient() {
 
   async function proceedToPayment(details: CheckoutPrefill) {
     setIsBooking(true);
-    const amountToPay = paymentOption === "advance" ? advanceAmount : estimatedTotal;
+    const amountToPay = chosenOption === "advance" ? advanceAmount : estimatedTotal;
     const signature = detailsSignature(details, [type, slug, coupon?.code]);
     let bookingId = createdBookingRef.current?.signature === signature ? createdBookingRef.current.id : undefined;
 
@@ -541,17 +545,23 @@ export function CheckoutClient() {
               ) : (
                 <div className="flex items-center justify-between">
                   <span className="text-muted-foreground">Samagri Price</span>
-                  <span className="text-xs font-semibold text-muted-foreground">Not Included</span>
+                  {servicePackage?.samagriIncluded ? (
+                    <span className="text-xs font-semibold text-emerald-600">Included</span>
+                  ) : (
+                    <span className="text-xs font-semibold text-muted-foreground">Not Included</span>
+                  )}
                 </div>
               )}
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">Travel Charge</span>
                 <span className="font-semibold text-emerald-600">Free</span>
               </div>
-              <div className="flex items-center justify-between">
-                <span className="text-muted-foreground">Booking fee</span>
-                <span className="font-semibold text-foreground">₹{platformFee.toLocaleString("en-IN")}</span>
-              </div>
+              {platformFee > 0 ? (
+                <div className="flex items-center justify-between">
+                  <span className="text-muted-foreground">Booking fee</span>
+                  <span className="font-semibold text-foreground">₹{platformFee.toLocaleString("en-IN")}</span>
+                </div>
+              ) : null}
               {coupon ? (
                 <div className="flex items-center justify-between text-emerald-700">
                   <span>
@@ -617,14 +627,20 @@ export function CheckoutClient() {
 
             <div className="mt-5 flex flex-col gap-1.5">
               <Label className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Payment</Label>
-              <PaymentOptionSelector
-                value={paymentOption}
-                onChange={setPaymentOption}
-                fullAmountLabel={estimatedTotal > 0 ? `₹${estimatedTotal.toLocaleString("en-IN")}` : "Full Amount"}
-              />
+              {advanceAvailable ? (
+                <PaymentOptionSelector
+                  value={paymentOption}
+                  onChange={setPaymentOption}
+                  fullAmountLabel={estimatedTotal > 0 ? `₹${estimatedTotal.toLocaleString("en-IN")}` : "Full Amount"}
+                />
+              ) : (
+                <p className="rounded-lg border border-input bg-background px-3 py-2 text-sm font-semibold">
+                  Pay full amount ₹{estimatedTotal.toLocaleString("en-IN")} now
+                </p>
+              )}
             </div>
 
-            <BookingPolicyNote className="mt-5" />
+            <BookingPolicyNote className="mt-5" showBookingFee={platformFee > 0} />
 
             <Button
               type="button"
@@ -638,7 +654,7 @@ export function CheckoutClient() {
                   <Loader2 size={16} className="animate-spin" /> Redirecting to payment…
                 </>
               ) : (
-                `Book Now — Pay ₹${(paymentOption === "advance" ? advanceAmount : estimatedTotal).toLocaleString("en-IN")}`
+                `Book Now — Pay ₹${(chosenOption === "advance" ? advanceAmount : estimatedTotal).toLocaleString("en-IN")}`
               )}
             </Button>
           </div>

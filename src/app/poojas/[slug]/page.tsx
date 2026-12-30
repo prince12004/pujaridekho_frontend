@@ -15,6 +15,7 @@ import { PoojaGallery } from "@/features/poojas/components/pooja-gallery";
 import { CityPrice } from "@/components/shared/city-price";
 import { PoojaPackages } from "@/features/poojas/components/pooja-packages";
 import { SamagriSelector } from "@/features/poojas/components/samagri-selector";
+import { IncludedSamagri } from "@/features/poojas/components/included-samagri";
 import { CheckoutCta } from "@/features/poojas/components/checkout-cta";
 import { PoojaBookingProvider } from "@/features/poojas/components/pooja-booking-context";
 import { blogPosts } from "@/features/blog/data";
@@ -23,7 +24,7 @@ import { buildMetadata } from "@/lib/seo";
 import { images } from "@/lib/images";
 import { env } from "@/lib/env";
 import { SERVER_API_URL } from "@/lib/server-env";
-import { ADVANCE_AMOUNT } from "@/lib/booking-fees";
+import { bookingFeeOf } from "@/lib/booking-fees";
 
 // Pages are built on first visit and then served from the cache (ISR,
 // refreshed in the background) instead of being rendered on every request.
@@ -73,6 +74,10 @@ export default async function PoojaDetailPage({ params }: { params: Promise<{ sl
   const { slug } = await params;
   const pooja = await fetchPooja(slug);
   if (!pooja) notFound();
+
+  // Every package already covers the samagri: show it as included, not as a paid kit.
+  const samagriInPrice =
+    (pooja.packages ?? []).length > 0 && (pooja.packages as { samagriIncluded?: boolean }[]).every((pkg) => pkg.samagriIncluded);
 
   const relatedBlogs = blogPosts.filter((b) => (pooja.relatedBlogSlugs ?? []).includes(b.slug));
   const relatedProducts = religiousProducts.filter((p) => (pooja.relatedProductSlugs ?? []).includes(p.slug));
@@ -148,10 +153,19 @@ export default async function PoojaDetailPage({ params }: { params: Promise<{ sl
                 ) : null}
                 <div className="font-heading text-3xl text-secondary">₹<CityPrice startingPrice={Number(pooja.startingPrice)} packages={pooja.packages} /></div>
                 <div className="text-xs font-semibold text-muted-foreground">
-                  {(pooja.packages ?? []).length > 1 ? "Basic package · " : ""}+ ₹{ADVANCE_AMOUNT} booking fee = ₹
-                  <CityPrice startingPrice={Number(pooja.startingPrice)} packages={pooja.packages} extra={ADVANCE_AMOUNT} /> total
+                  {(pooja.packages ?? []).length > 1 ? "Basic package · " : ""}
+                  {bookingFeeOf(pooja) > 0 ? (
+                    <>
+                      + ₹{bookingFeeOf(pooja)} booking fee = ₹
+                      <CityPrice startingPrice={Number(pooja.startingPrice)} packages={pooja.packages} extra={bookingFeeOf(pooja)} /> total
+                    </>
+                  ) : (
+                    "No booking fee — pay only this price"
+                  )}
                 </div>
-                <div className="text-xs font-semibold text-muted-foreground">Samagri not included — optional kit at checkout</div>
+                <div className="text-xs font-semibold text-muted-foreground">
+                  {samagriInPrice ? "All required puja samagri included" : "Samagri not included — optional kit at checkout"}
+                </div>
               </div>
             </div>
 
@@ -160,17 +174,21 @@ export default async function PoojaDetailPage({ params }: { params: Promise<{ sl
                 <Reveal>
                   <div id="packages" className="scroll-mt-24">
                     <h2 className="font-heading mb-6 text-2xl">Packages &amp; Pricing</h2>
-                    <PoojaPackages packages={pooja.packages ?? []} />
+                    <PoojaPackages packages={pooja.packages ?? []} bookingFee={bookingFeeOf(pooja)} samagriIncluded={samagriInPrice} />
                   </div>
                 </Reveal>
               ) : null}
 
               <Reveal>
-                <SamagriSelector
-                  basePrice={Number(pooja.startingPrice)}
-                  includedItems={pooja.samagriTemplate?.includedItems ?? []}
-                  estimatedSamagriMrp={pooja.samagriTemplate?.estimatedSamagriMrp}
-                />
+                {samagriInPrice ? (
+                  <IncludedSamagri items={pooja.samagriTemplate?.includedItems ?? []} />
+                ) : (
+                  <SamagriSelector
+                    basePrice={Number(pooja.startingPrice)}
+                    includedItems={pooja.samagriTemplate?.includedItems ?? []}
+                    estimatedSamagriMrp={pooja.samagriTemplate?.estimatedSamagriMrp}
+                  />
+                )}
               </Reveal>
 
               {(pooja.samagriTemplate?.customerArrangeItems ?? []).length > 0 ? (
@@ -196,6 +214,7 @@ export default async function PoojaDetailPage({ params }: { params: Promise<{ sl
 
             <div id="book" className="mt-10 scroll-mt-24 lg:hidden">
               <CheckoutCta
+                bookingFee={bookingFeeOf(pooja)}
                 slug={pooja.slug}
                 name={pooja.name}
                 serviceType="pooja"
@@ -300,6 +319,7 @@ export default async function PoojaDetailPage({ params }: { params: Promise<{ sl
           <div className="hidden lg:block">
             <div className="sticky top-24">
               <CheckoutCta
+                bookingFee={bookingFeeOf(pooja)}
                 slug={pooja.slug}
                 name={pooja.name}
                 serviceType="pooja"

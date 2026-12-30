@@ -6,7 +6,7 @@ import { MediaCard, MediaCardBody, MediaCardFooter, MediaCardImage } from "@/com
 import { images } from "@/lib/images";
 import type { Pooja } from "@/features/home/types";
 import type { ImageKey } from "@/lib/images";
-import { ADVANCE_AMOUNT } from "@/lib/booking-fees";
+import { bookingFeeOf } from "@/lib/booking-fees";
 import { CityPrice } from "@/components/shared/city-price";
 import type { PriceablePackage } from "@/lib/pooja-pricing";
 
@@ -34,10 +34,13 @@ export function PoojaCard({
         startsFrom?: boolean;
         /** Lets the price follow the visitor's city. */
         packages?: PriceablePackage[];
+        /** Own booking fee; empty = standard, 0 = none. */
+        bookingFee?: number | null;
       };
   hrefBase?: string;
   comingSoon?: boolean;
 }) {
+  const cardFee = bookingFeeOf("bookingFee" in pooja ? pooja : null);
   return (
     <MediaCard>
       <MediaCardImage
@@ -80,10 +83,10 @@ export function PoojaCard({
                 <span className="text-[11px] font-semibold text-muted-foreground">From</span>
               ) : null}
               <span className="font-heading text-lg text-secondary">₹<CityPrice startingPrice={pooja.price} packages={"packages" in pooja ? pooja.packages : undefined} /></span>
-              <span className="text-[11px] font-semibold text-muted-foreground">+ ₹{ADVANCE_AMOUNT} booking fee</span>
+              {cardFee > 0 ? <span className="text-[11px] font-semibold text-muted-foreground">+ ₹{cardFee} booking fee</span> : null}
             </div>
             <div className="text-[11px] font-semibold text-muted-foreground">
-              {"startsFrom" in pooja && pooja.startsFrom ? "Starting total" : "Total"} ₹<CityPrice startingPrice={pooja.price} packages={"packages" in pooja ? pooja.packages : undefined} extra={ADVANCE_AMOUNT} /> · Samagri optional
+              {"startsFrom" in pooja && pooja.startsFrom ? "Starting total" : "Total"} ₹<CityPrice startingPrice={pooja.price} packages={"packages" in pooja ? pooja.packages : undefined} extra={cardFee} /> · Samagri optional
             </div>
           </div>
           {comingSoon ? (

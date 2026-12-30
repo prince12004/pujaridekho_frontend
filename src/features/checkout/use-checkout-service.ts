@@ -7,9 +7,11 @@ export interface CheckoutService {
   name: string;
   startingPrice: number;
   marketPrice?: number;
+  /** Own booking fee for this puja; empty = standard ₹99, 0 = no fee. */
+  bookingFee?: number | null;
   duration?: string;
   location?: string;
-  packages?: { name: string; price: number; cityPrices?: { city: string; price: number }[] }[];
+  packages?: { name: string; price: number; samagriIncluded?: boolean; cityPrices?: { city: string; price: number }[] }[];
 }
 
 export function useCheckoutService(type: "pooja" | "festival", slug: string | undefined) {
