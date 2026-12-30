@@ -3,6 +3,7 @@ import {
   LayoutDashboard,
   CalendarCheck,
   CalendarPlus,
+  Hourglass,
   Sparkles,
   PartyPopper,
   Users,
@@ -50,7 +51,7 @@ export interface AdminNavItem {
   permission?: string;
   comingSoon?: boolean;
   // Which "new in the last 24 hours" count to show next to the label.
-  badge?: "bookings" | "enquiries" | "homeLeads";
+  badge?: "bookings" | "enquiries" | "homeLeads" | "awaitingPayment";
 }
 
 export interface AdminNavSection {
@@ -67,6 +68,7 @@ export const ADMIN_NAV: AdminNavSection[] = [
     title: "Bookings",
     items: [
       { label: "All Bookings", href: "/admin/bookings", icon: CalendarCheck, permission: "bookings:view", badge: "bookings" },
+      { label: "Awaiting Payment", href: "/admin/bookings?view=awaiting", icon: Hourglass, permission: "bookings:view", badge: "awaitingPayment" },
       { label: "Create Offline Booking", href: "/admin/bookings/offline/new", icon: CalendarPlus, permission: "bookings:create" },
     ],
   },

@@ -68,7 +68,7 @@ export function AdminSidebar({ collapsed, onToggleCollapsed, onNavigate }: Admin
                       {!collapsed && <span className="truncate">{item.label}</span>}
                       {!collapsed && count > 0 && (
                         <span
-                          title="New in the last 24 hours"
+                          title={item.badge === "awaitingPayment" ? "Bookings awaiting payment" : "New in the last 24 hours"}
                           className="ml-auto min-w-5 shrink-0 rounded-full bg-orange-500 px-1.5 py-0.5 text-center text-[10px] leading-none font-semibold text-white"
                         >
                           {count > 99 ? "99+" : count}

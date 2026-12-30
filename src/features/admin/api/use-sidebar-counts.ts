@@ -6,6 +6,8 @@ export interface SidebarCounts {
   bookings: number | null;
   enquiries: number | null;
   homeLeads: number | null;
+  // All bookings still waiting for payment (not limited to 24 hours).
+  awaitingPayment: number | null;
 }
 
 // New items from the last 24 hours, refreshed every minute while the admin is open.

@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Eye, Loader2, Plus, Search, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -29,6 +30,7 @@ import {
   paymentStateBadgeClass,
   paymentStateLabel,
 } from "@/features/admin/lib/payment-state";
+import { useSidebarCounts } from "@/features/admin/api/use-sidebar-counts";
 import { IncompleteCheckouts } from "@/features/admin/components/incomplete-checkouts";
 import { DateFilter, EMPTY_DATE_FILTER } from "@/features/admin/components/date-filter";
 import { dateRangeFor } from "@/features/admin/lib/date-presets";
@@ -48,6 +50,17 @@ function formatDateTime(value: string) {
 }
 
 export default function BookingsListPage() {
+  return (
+    <Suspense fallback={null}>
+      <BookingsListContent />
+    </Suspense>
+  );
+}
+
+function BookingsListContent() {
+  const router = useRouter();
+  const urlView = useSearchParams().get("view");
+  const { data: sidebarCounts } = useSidebarCounts();
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("");
   const [channel, setChannel] = useState("");
@@ -56,6 +69,11 @@ export default function BookingsListPage() {
   const [paymentState, setPaymentState] = useState("");
   const [view, setView] = useState<"bookings" | "awaiting" | "incomplete">("bookings");
   const [page, setPage] = useState(1);
+  // The sidebar "Awaiting Payment" link opens this tab through ?view=awaiting.
+  useEffect(() => {
+    setView(urlView === "awaiting" ? "awaiting" : "bookings");
+    setPage(1);
+  }, [urlView]);
   const [toDelete, setToDelete] = useState<BookingToDelete | null>(null);
   const [dates, setDates] = useState(EMPTY_DATE_FILTER);
   const [dateField, setDateField] = useState<"poojaDate" | "createdAt">("poojaDate");
@@ -98,6 +116,7 @@ export default function BookingsListPage() {
           onClick={() => {
             setView("bookings");
             setPage(1);
+            router.replace("/admin/bookings");
           }}
         >
           Confirmed Bookings{data && view === "bookings" ? ` (${data.total})` : ""}
@@ -109,9 +128,10 @@ export default function BookingsListPage() {
           onClick={() => {
             setView("awaiting");
             setPage(1);
+            router.replace("/admin/bookings?view=awaiting");
           }}
         >
-          Awaiting Payment{data && view === "awaiting" ? ` (${data.total})` : ""}
+          Awaiting Payment{view === "awaiting" && data ? ` (${data.total})` : sidebarCounts?.awaitingPayment != null ? ` (${sidebarCounts.awaitingPayment})` : ""}
         </Button>
         <Button
           type="button"
