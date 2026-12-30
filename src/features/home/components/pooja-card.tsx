@@ -76,7 +76,7 @@ export function PoojaCard({
             )}
           </div>
         )}
-        <MediaCardFooter>
+        <MediaCardFooter className="lg:flex-col lg:items-stretch lg:gap-3">
           <div>
             <div className="flex items-baseline gap-1.5">
               {"startsFrom" in pooja && pooja.startsFrom ? (
@@ -90,11 +90,11 @@ export function PoojaCard({
             </div>
           </div>
           {comingSoon ? (
-            <Button size="sm" className="font-ui font-bold" variant="outline" disabled>
+            <Button size="sm" className="font-ui font-bold lg:w-full" variant="outline" disabled>
               Coming Soon
             </Button>
           ) : (
-            <Button size="sm" className="main_books font-ui font-bold" asChild>
+            <Button size="sm" className="main_books font-ui font-bold lg:w-full" asChild>
               <Link href={`${hrefBase}/${pooja.slug}`}>Book Now</Link>
             </Button>
           )}

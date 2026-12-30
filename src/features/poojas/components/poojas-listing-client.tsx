@@ -86,7 +86,7 @@ export function PoojasListingClient({ initialData }: { initialData?: PublicPooja
       ) : filtered.length === 0 ? (
         <p className="py-16 text-center text-muted-foreground">No poojas match your filters.</p>
       ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {filtered.map((pooja, i) => (
             <Reveal key={pooja._id} delay={(i % 3) * 0.08}>
               <PoojaCard
