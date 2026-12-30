@@ -128,7 +128,7 @@ export function SiteHeader() {
           <Button
             variant="ghost"
             size="icon"
-            className="hidden text-secondary sm:inline-flex"
+            className="text-secondary"
             aria-label="Search"
             onClick={() => setSearchOpen(true)}
           >

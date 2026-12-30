@@ -40,6 +40,8 @@ export function AdminHeader({ onOpenMobileNav }: { onOpenMobileNav: () => void }
   const crumbs = useBreadcrumb();
   const [searchQuery, setSearchQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
+  // On phones the search box is hidden until the search icon is tapped.
+  const [mobileSearch, setMobileSearch] = useState(false);
   const { data: searchResults, isFetching: isSearching } = useAdminSearch(searchQuery);
   const { data: notificationData } = useNotifications();
   const markReadMutation = useMarkNotificationRead();
@@ -54,7 +56,7 @@ export function AdminHeader({ onOpenMobileNav }: { onOpenMobileNav: () => void }
     : "AD";
 
   return (
-    <header className="flex h-16 items-center gap-3 border-b border-border bg-card px-4 md:px-6">
+    <header className="relative flex h-16 items-center gap-3 border-b border-border bg-card px-4 md:px-6">
       <Button variant="ghost" size="icon" className="md:hidden" onClick={onOpenMobileNav}>
         <Menu className="size-5" />
       </Button>
@@ -74,13 +76,29 @@ export function AdminHeader({ onOpenMobileNav }: { onOpenMobileNav: () => void }
       </div>
 
       <div className="ml-auto flex items-center gap-2">
+        <Button
+          variant="ghost"
+          size="icon"
+          className="md:hidden"
+          title="Search"
+          onClick={() => setMobileSearch((open) => !open)}
+        >
+          <Search className="size-4.5" />
+        </Button>
         <Popover open={searchOpen} onOpenChange={setSearchOpen}>
           <PopoverTrigger asChild>
-            <div className="relative hidden md:block">
-              <Search className="absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
+            <div
+              className={
+                mobileSearch
+                  ? "absolute inset-x-0 top-full z-30 block border-b border-border bg-card p-2 md:static md:z-auto md:border-0 md:bg-transparent md:p-0"
+                  : "relative hidden md:block"
+              }
+            >
+              <Search className="absolute left-5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground md:left-2.5" />
               <Input
                 placeholder="Search Poojas, Pandits, Bookings..."
-                className="w-56 pl-8"
+                className="w-full pl-8 md:w-56"
+                autoFocus={mobileSearch}
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
@@ -90,7 +108,7 @@ export function AdminHeader({ onOpenMobileNav }: { onOpenMobileNav: () => void }
               />
             </div>
           </PopoverTrigger>
-          <PopoverContent align="start" className="w-80 p-1.5">
+          <PopoverContent align="start" className="w-[calc(100vw-1rem)] max-w-80 p-1.5 md:w-80">
             {isSearching ? (
               <p className="px-2.5 py-2 text-sm text-muted-foreground">Searching…</p>
             ) : searchResults && searchResults.length > 0 ? (
@@ -101,6 +119,7 @@ export function AdminHeader({ onOpenMobileNav }: { onOpenMobileNav: () => void }
                       href={result.href}
                       onClick={() => {
                         setSearchOpen(false);
+                        setMobileSearch(false);
                         setSearchQuery("");
                       }}
                       className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-sm hover:bg-muted"
