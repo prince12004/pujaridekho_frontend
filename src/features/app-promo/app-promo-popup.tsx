@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Smartphone, X } from "lucide-react";
 import { campaignOf, dismissPromo, promoVisible, useAppOffer, usePromoDismissed } from "@/features/app-promo/use-app-offer";
 import { StoreButtons } from "@/features/app-promo/app-promo-banner";
+import { useFlyerPending } from "@/features/new-year-promo/flyer-state";
 
 const DELAY_MS = 2000;
 
@@ -18,7 +19,9 @@ export function AppPromoPopup() {
   const { data: offer } = useAppOffer();
   const [open, setOpen] = useState(false);
   const onPage = pathname === "/" || pathname === "/poojas";
-  const eligible = onPage && promoVisible(offer, "popup");
+  // The New Year flyer goes first; this pop-up waits until it has been closed.
+  const flyerPending = useFlyerPending();
+  const eligible = onPage && !flyerPending && promoVisible(offer, "popup");
   const campaign = campaignOf(offer);
   const dismissed = usePromoDismissed(campaign);
 
